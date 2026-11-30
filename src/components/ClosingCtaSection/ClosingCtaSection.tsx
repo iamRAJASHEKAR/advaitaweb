@@ -1,12 +1,13 @@
 import "./ClosingCtaSection.css";
 import { strings } from "../../comms/strings";
+import { buildWhatsAppUrl } from "../../lib/whatsapp";
 
 type ClosingCtaSectionProps = {
   onPrimaryCta: () => void;
 };
 
 export function ClosingCtaSection({ onPrimaryCta }: ClosingCtaSectionProps) {
-  const whatsappUrl = `https://wa.me/${strings.header.phone.replace(/\D/g, "")}`;
+  const whatsappUrl = buildWhatsAppUrl("your products");
 
   return (
     <section className="shell section section--closing">

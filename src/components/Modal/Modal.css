@@ -10,6 +10,7 @@
 }
 
 .modal-content {
+  position: relative;
   background: var(--color-bg-main);
   border: 2px solid var(--color-primary);
   border-radius: 12px;
@@ -39,10 +40,11 @@
   border: none;
   color: var(--color-text-muted);
   font-size: 32px;
+  line-height: 1;
   cursor: pointer;
   padding: 0;
-  width: 32px;
-  height: 32px;
+  width: 36px;
+  height: 36px;
   display: grid;
   place-items: center;
   transition: color 0.2s ease;
@@ -50,4 +52,17 @@
 
 .modal-close:hover {
   color: var(--color-primary);
+}
+
+.modal-content--no-header {
+  padding-top: 8px;
+}
+
+.modal-close--floating {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  z-index: 2;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.95);
 }

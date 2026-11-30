@@ -207,6 +207,19 @@
       ],
       "lead": "Lead time: 3-5 days for standard orders",
       "availability": "Wholesale pricing for hospitals, clinics & labs"
+    },
+    {
+      "id": "commercial-kitchen-solutions",
+      "name": "Commercial Kitchen Solutions",
+      "tagline": "Stainless steel commercial kitchen equipment, kitchen utility products and cutlery & tableware for hotels, hospitals, restaurants and institutional kitchens.",
+      "items": [
+        "SS304 work tables, prep tables & commercial sinks",
+        "SS storage racks, wall shelves & kitchen trolleys",
+        "Kitchen utility products, GN pans & containers",
+        "Stainless steel cutlery, tableware & buffet serving"
+      ],
+      "lead": "Lead time: confirmed at quotation based on product mix",
+      "availability": "Bulk & institutional supply for commercial kitchens"
     }
   ],
   "products": [

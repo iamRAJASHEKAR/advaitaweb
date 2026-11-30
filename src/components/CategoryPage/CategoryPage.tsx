@@ -17,6 +17,7 @@ const categoryIcons: Record<string, string> = {
   "feminine-hygiene": "🌸",
   "pvc-curtains": "🚪",
   "bio-medical-waste-solutions": "🏥",
+  "commercial-kitchen-solutions": "👨‍🍳",
 };
 
 const MOBILE_BREAKPOINT = "(max-width: 900px)";

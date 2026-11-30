@@ -54,6 +54,24 @@
   display: block;
 }
 
+/* Wide banner artwork (kitchen & cutlery) — keep headline + kitchen in frame */
+.category-grid-card--banner .category-grid-card__image-wrap {
+  aspect-ratio: 16 / 10;
+  min-height: 188px;
+  background: #eef2f6;
+}
+
+.category-grid-card--banner .category-grid-card__img {
+  object-fit: cover;
+  object-position: left center;
+  transform: scale(1.02);
+}
+
+.category-grid-card--banner:hover .category-grid-card__img {
+  transform: scale(1.05);
+  transition: transform 0.35s ease;
+}
+
 .category-grid-card__content {
   padding: 24px 28px 32px;
   display: flex;
@@ -107,6 +125,15 @@
 
   .category-grid-card__image-wrap {
     min-height: 180px;
+  }
+
+  .category-grid-card--banner .category-grid-card__image-wrap {
+    aspect-ratio: 16 / 9;
+    min-height: 160px;
+  }
+
+  .category-grid-card--banner .category-grid-card__img {
+    object-position: 20% center;
   }
 
   .category-grid-card__content {

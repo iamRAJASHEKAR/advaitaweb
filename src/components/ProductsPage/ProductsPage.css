@@ -101,6 +101,32 @@
   text-decoration: underline;
 }
 
+.products-page__category--landing {
+  padding: 18px 20px;
+  border: 1px solid var(--color-border-light);
+  border-radius: 12px;
+  background: var(--color-bg-light);
+}
+
+.products-page__landing-cta {
+  align-self: flex-start;
+  margin-top: 4px;
+  padding: 10px 16px;
+  border: 1px solid var(--color-border-primary);
+  border-radius: 8px;
+  background: var(--color-cta-light);
+  color: var(--color-cta);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.products-page__landing-cta:hover {
+  background: var(--color-cta);
+  color: var(--color-text-inverse);
+}
+
 .products-page__rail {
   display: flex;
   gap: 12px;

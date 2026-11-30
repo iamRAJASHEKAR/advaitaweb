@@ -2,6 +2,7 @@ import { useMemo, useState } from "react";
 import { strings } from "../../comms/strings";
 import type { Product } from "../../comms/types";
 import { submitProjectInterest } from "../../lib/supabaseClient";
+import { buildWhatsAppUrl, whatsappProductTopic } from "../../lib/whatsapp";
 import "./LeadCapture.css";
 import { LegalIdentityNotice } from "../LegalIdentityNotice/LegalIdentityNotice";
 import { FormLeadConsent } from "../FormLeadConsent/FormLeadConsent";
@@ -18,11 +19,6 @@ const trustSignals = ["Bulk Orders", "GST Billing Available", "PAN India Deliver
 const normalizePhone = (value: string) => value.replace(/[()\s-]/g, "");
 const phoneRegex = /^(?:\+91|91)?[6-9]\d{9}$/;
 
-const buildWhatsAppUrl = (message: string) => {
-  const phone = strings.header.phone.replace(/\D/g, "");
-  return `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
-};
-
 export function LeadCaptureForm({ variant = "section", product }: LeadCaptureFormProps) {
   const isHomepage = variant === "homepage";
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -37,10 +33,7 @@ export function LeadCaptureForm({ variant = "section", product }: LeadCaptureFor
       : "Talk to sales for commercial supply, dealer pricing, and bulk order support.";
 
   const whatsappMessage = useMemo(
-    () =>
-      product
-        ? `Hi, I need pricing for ${product.name}.`
-        : "Hi, I need pricing for hygiene products.",
+    () => (product ? whatsappProductTopic(product.name) : "your products"),
     [product],
   );
 
@@ -198,7 +191,7 @@ export function MobileStickyActions() {
       </a>
       <a
         className="mobile-sticky-actions__whatsapp"
-        href={buildWhatsAppUrl("Hi, I need pricing for hygiene products.")}
+        href={buildWhatsAppUrl("your products")}
         target="_blank"
         rel="noreferrer"
       >

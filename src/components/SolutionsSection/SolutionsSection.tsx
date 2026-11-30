@@ -18,6 +18,8 @@ const categoryIcons: Record<string, string> = {
   outdoor: "🛒",
   "feminine-hygiene": "🌸",
   "pvc-curtains": "🚪",
+  "bio-medical-waste-solutions": "🏥",
+  "commercial-kitchen-solutions": "👨‍🍳",
 };
 
 export function SolutionsSection({

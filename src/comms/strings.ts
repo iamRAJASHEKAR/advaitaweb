@@ -2,7 +2,7 @@ export const strings = {
   brand: {
     name: "Advaita Hygiene Solutions",
     subtitleLine1: "Wholesaler & Distributor of",
-    subtitleLine2: "Washroom • Cleaning • Waste Management Solutions",
+    subtitleLine2: "Commercial Hygiene | Kitchen Equipment | Facility Solutions",
     logoAlt: "Advaita Hygiene logo",
   },
   company: {
@@ -356,9 +356,9 @@ export const strings = {
     allProductsTitle: "Products by category",
     menuExpand: "Expand category",
     menuCollapse: "Collapse category",
-    quoteCta: "Get Wholesale Quote",
+    quoteCta: "Get Quote",
     callCta: "Call us now",
-    pricePill: "Get Latest Price",
+    pricePill: "Get Quote",
     minOrderLabel: "Minimum order quantity:",
     minOrderUnit: "Piece",
     descriptionTitle: "Product Description",

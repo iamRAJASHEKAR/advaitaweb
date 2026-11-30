@@ -12,15 +12,16 @@
 
 .site-footer__grid {
   display: grid;
-  grid-template-columns: 1.4fr 1.2fr minmax(0, 1fr);
-  gap: 32px 24px;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr) minmax(0, 1.2fr);
+  gap: 28px 32px;
   align-items: start;
+  width: 100%;
 }
 
-.site-footer__nav-group {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 24px 20px;
+.site-footer__brand,
+.site-footer__nav,
+.site-footer__contact {
+  min-width: 0;
 }
 
 .site-footer__name {
@@ -35,7 +36,6 @@
   font-size: 14px;
   line-height: 1.6;
   color: rgba(255, 255, 255, 0.78);
-  max-width: 420px;
 }
 
 .site-footer__service-area {
@@ -43,7 +43,6 @@
   font-size: 13px;
   line-height: 1.55;
   color: rgba(255, 255, 255, 0.75);
-  max-width: 420px;
 }
 
 .site-footer__service-area strong {
@@ -125,7 +124,6 @@ a.site-footer__link {
   font-size: 12px;
   line-height: 1.5;
   color: rgba(255, 255, 255, 0.62);
-  max-width: 900px;
 }
 
 @media (max-width: 900px) {
@@ -133,22 +131,10 @@ a.site-footer__link {
     grid-template-columns: 1fr;
     gap: 24px;
   }
-
-  .site-footer__brand,
-  .site-footer__contact {
-    grid-column: 1 / -1;
-  }
-
-  .site-footer__nav-group {
-    grid-column: 1 / -1;
-    grid-template-columns: 1fr 1fr;
-    gap: 20px 24px;
-  }
 }
 
 @media (max-width: 560px) {
-  .site-footer__nav-group {
-    grid-template-columns: 1fr 1fr;
-    gap: 16px 20px;
+  .site-footer__grid {
+    grid-template-columns: 1fr;
   }
 }
