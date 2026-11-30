@@ -6,9 +6,10 @@ import { paths } from "../../routes/paths";
 import { CompanyFactsheet } from "../CompanyFactsheet/CompanyFactsheet";
 import { GetDirectionsLink } from "../GetDirectionsLink/GetDirectionsLink";
 import { ContactForm } from "../Forms/ContactForm";
+import { buildWhatsAppUrl } from "../../lib/whatsapp";
 
 export function ContactPage() {
-  const whatsappUrl = `https://wa.me/${strings.header.phone.replace(/\D/g, "")}`;
+  const whatsappUrl = buildWhatsAppUrl("your products");
 
   return (
     <section className="shell privacy-policy" id="contact-us">

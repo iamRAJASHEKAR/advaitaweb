@@ -23,9 +23,13 @@ import { WhyChooseSection } from "./components/WhyChooseSection/WhyChooseSection
 import { TrustSection } from "./components/TrustSection/TrustSection";
 import { Modal } from "./components/Modal/Modal";
 import { QuoteForm } from "./components/Forms/QuoteForm";
+import { CommercialKitchenPage } from "./components/CommercialKitchenPage/CommercialKitchenPage";
+import { KitchenSeoLandingPage } from "./components/KitchenSeoLandingPage/KitchenSeoLandingPage";
 import { paths, categoryUrl, categoryProductUrl } from "./routes/paths";
+import { kitchenLandingPageList } from "./comms/kitchenLandingPages";
 import { getRouteSeo } from "./seo/pageSeo";
 import { usePageSeo } from "./seo/usePageSeo";
+import { buildWhatsAppUrl, whatsappTopicFromPath } from "./lib/whatsapp";
 
 type ProductPageProps = {
   onGetQuote: () => void;
@@ -154,7 +158,9 @@ function App() {
                 />
                 <IndustriesSection industries={catalogData.industries} />
                 <CategoryGridSection
-                  categories={catalogData.categories}
+                  categories={catalogData.categories.filter(
+                    (category) => category.id !== "chemicals",
+                  )}
                   onSelectCategory={(categoryId) => {
                     navigate(categoryUrl(categoryId));
                     window.scrollTo(0, 0);
@@ -191,6 +197,28 @@ function App() {
                 onGetQuote={() => setShowQuoteModal(true)}
               />
             }
+          />
+          <Route
+            path={paths.commercialKitchenSolutions}
+            element={
+              <CommercialKitchenPage onEnquire={() => setShowQuoteModal(true)} />
+            }
+          />
+          {kitchenLandingPageList.map((page) => (
+            <Route
+              key={page.id}
+              path={page.path}
+              element={
+                <KitchenSeoLandingPage
+                  pageId={page.id}
+                  onEnquire={() => setShowQuoteModal(true)}
+                />
+              }
+            />
+          ))}
+          <Route
+            path="/category/commercial-kitchen-solutions"
+            element={<Navigate to={paths.commercialKitchenSolutions} replace />}
           />
           <Route
             path="/category/:id"
@@ -258,7 +286,7 @@ function App() {
       {!isComingSoonPage && (
         <>
           <a
-            href={`https://wa.me/${strings.header.phone.replace(/\D/g, "")}`}
+            href={buildWhatsAppUrl(whatsappTopicFromPath(location.pathname))}
             target="_blank"
             rel="noopener noreferrer"
             className="whatsapp-fab"

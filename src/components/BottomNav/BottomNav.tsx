@@ -80,7 +80,14 @@ export function BottomNav({
     pathname.startsWith("/category/") ||
     pathname.startsWith("/product/") ||
     pathname === paths.bioMedicalWasteSolutions ||
-    pathname === paths.bioMedicalWasteBin;
+    pathname === paths.bioMedicalWasteBin ||
+    pathname === paths.commercialKitchenSolutions ||
+    pathname.includes("kitchen") ||
+    pathname.includes("cutlery") ||
+    pathname.includes("glassware") ||
+    pathname.includes("dishwasher") ||
+    pathname.includes("spoon-sterilizer") ||
+    pathname.includes("utensils");
 
   useEffect(() => {
     setAboutMenuOpen(false);

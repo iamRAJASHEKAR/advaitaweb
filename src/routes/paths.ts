@@ -8,7 +8,63 @@ export const paths = {
   termsAndConditions: "/terms-and-conditions",
   bioMedicalWasteBin: "/bio-medical-waste-bin.html",
   bioMedicalWasteSolutions: "/bio-medical-waste-solutions.html",
+  commercialKitchenSolutions: "/commercial-kitchen-solutions.html",
+  commercialKitchenEquipmentBengaluru:
+    "/commercial-kitchen-equipment-supplier-bengaluru.html",
+  stainlessSteelKitchenEquipmentBengaluru:
+    "/stainless-steel-kitchen-equipment-bengaluru.html",
+  customCommercialKitchenEquipment: "/custom-commercial-kitchen-equipment.html",
+  hotelKitchenEquipmentBengaluru: "/hotel-kitchen-equipment-bengaluru.html",
+  stainlessSteelCutlerySupplierBengaluru:
+    "/stainless-steel-cutlery-supplier-bengaluru.html",
+  hotelGlasswareSupplierBengaluru: "/hotel-glassware-supplier-bengaluru.html",
+  commercialKitchenUtilityEquipment: "/commercial-kitchen-utility-equipment.html",
+  commercialDishwasherSupplierBengaluru:
+    "/commercial-dishwasher-supplier-bengaluru.html",
+  spoonSterilizerSupplierBengaluru: "/spoon-sterilizer-supplier-bengaluru.html",
+  commercialKitchenUtensilsSupplier: "/commercial-kitchen-utensils-supplier.html",
 } as const;
+
+/** Nav labels for Commercial Kitchen & Food Service dropdown */
+export const kitchenNavLinks = [
+  {
+    path: paths.commercialKitchenEquipmentBengaluru,
+    label: "Commercial Kitchen Equipment",
+  },
+  {
+    path: paths.stainlessSteelKitchenEquipmentBengaluru,
+    label: "Stainless Steel Kitchen Equipment",
+  },
+  {
+    path: paths.customCommercialKitchenEquipment,
+    label: "Custom Kitchen Equipment",
+  },
+  {
+    path: paths.hotelKitchenEquipmentBengaluru,
+    label: "Hotel Kitchen Equipment",
+  },
+  {
+    path: paths.stainlessSteelCutlerySupplierBengaluru,
+    label: "Cutlery & Tableware",
+  },
+  { path: paths.hotelGlasswareSupplierBengaluru, label: "Glassware" },
+  {
+    path: paths.commercialKitchenUtilityEquipment,
+    label: "Kitchen Utility Equipment",
+  },
+  {
+    path: paths.commercialDishwasherSupplierBengaluru,
+    label: "Commercial Dishwashers",
+  },
+  {
+    path: paths.spoonSterilizerSupplierBengaluru,
+    label: "Spoon Sterilizers",
+  },
+  {
+    path: paths.commercialKitchenUtensilsSupplier,
+    label: "Kitchen Utensils",
+  },
+] as const;
 
 const dedicatedProductPages: Record<string, string> = {
   "bio-medical-waste-bin": paths.bioMedicalWasteBin,
@@ -16,6 +72,7 @@ const dedicatedProductPages: Record<string, string> = {
 
 const dedicatedCategoryPages: Record<string, string> = {
   "bio-medical-waste-solutions": paths.bioMedicalWasteSolutions,
+  "commercial-kitchen-solutions": paths.commercialKitchenSolutions,
 };
 
 export function productPath(productId: string): string {

@@ -11,6 +11,7 @@ const categoryIcons: Record<string, string> = {
   "feminine-hygiene": "🌸",
   "pvc-curtains": "🚪",
   "bio-medical-waste-solutions": "🏥",
+  "commercial-kitchen-solutions": "👨‍🍳",
 };
 
 type ProductsPageProps = {
@@ -44,7 +45,51 @@ export function ProductsPage({
             (product) => product.categoryId === category.id,
           );
 
-          if (categoryProducts.length === 0) return null;
+          if (categoryProducts.length === 0) {
+            return (
+              <section
+                key={category.id}
+                className="products-page__category products-page__category--landing"
+                aria-labelledby={`products-cat-${category.id}`}
+              >
+                <div className="products-page__category-head">
+                  <h2
+                    id={`products-cat-${category.id}`}
+                    className="products-page__category-title"
+                  >
+                    <button
+                      type="button"
+                      className="products-page__category-title-btn"
+                      onClick={() => onSelectCategory(category.id)}
+                    >
+                      <span className="products-page__category-icon" aria-hidden>
+                        {categoryIcons[category.id] ?? "📦"}
+                      </span>
+                      <span className="products-page__category-name">{category.name}</span>
+                    </button>
+                  </h2>
+                  <button
+                    type="button"
+                    className="products-page__view-all"
+                    onClick={() => onSelectCategory(category.id)}
+                    aria-label={`View ${category.name}`}
+                  >
+                    View solutions
+                  </button>
+                </div>
+                {category.tagline ? (
+                  <p className="products-page__category-tagline">{category.tagline}</p>
+                ) : null}
+                <button
+                  type="button"
+                  className="products-page__landing-cta"
+                  onClick={() => onSelectCategory(category.id)}
+                >
+                  Explore {category.name} →
+                </button>
+              </section>
+            );
+          }
 
           return (
             <section

@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import "../ProductDetailPage/ProductDetailPage.css";
 import type { Product } from "../../comms/types";
 import { strings } from "../../comms/strings";
+import { buildWhatsAppUrl, whatsappProductTopic } from "../../lib/whatsapp";
 
 type ProductDetailsPanelProps = {
   product: Product;
@@ -13,6 +14,8 @@ type ProductDetailsPanelProps = {
   className?: string;
 };
 
+type SpecRow = { label: string; value: string };
+
 export function ProductDetailsPanel({
   product,
   onGetQuote,
@@ -21,8 +24,7 @@ export function ProductDetailsPanel({
   className = "",
 }: ProductDetailsPanelProps) {
   const [mainImage, setMainImage] = useState(product.images[0]);
-  const whatsappMessage = `Hi, I need pricing for ${product.name}.`;
-  const whatsappUrl = `https://wa.me/${strings.header.phone.replace(/\D/g, "")}?text=${encodeURIComponent(whatsappMessage)}`;
+  const whatsappUrl = buildWhatsAppUrl(whatsappProductTopic(product.name));
   const TitleTag = titleAs;
 
   useEffect(() => {
@@ -42,11 +44,34 @@ export function ProductDetailsPanel({
       <a href={`tel:${strings.header.phone}`} className="btn btn--outline">
         {strings.productDetail.callCta}
       </a>
-      <button type="button" onClick={onGetQuote} className="btn btn--primary">
-        {strings.productDetail.quoteCta}
-      </button>
     </>
   );
+
+  const detailSpecs: SpecRow[] = [
+    { label: strings.productDetail.specLabels.usage, value: product.usage },
+    { label: strings.productDetail.specLabels.size, value: product.size },
+    {
+      label: strings.productDetail.specLabels.capacity,
+      value: product.capacity,
+    },
+    {
+      label: strings.productDetail.specLabels.material,
+      value: product.material,
+    },
+    { label: strings.productDetail.specLabels.color, value: product.color },
+    {
+      label: strings.productDetail.specLabels.structure,
+      value: product.structure,
+    },
+    ...(product.grade
+      ? [
+          {
+            label: strings.productDetail.specLabels.grade,
+            value: product.grade,
+          },
+        ]
+      : []),
+  ].filter((row) => Boolean(row.value));
 
   return (
     <div
@@ -109,70 +134,16 @@ export function ProductDetailsPanel({
           </button>
         </div>
 
-        <div className="specs-grid">
-          <div className="spec-item">
-            <span className="spec-label">
-              {strings.productDetail.specLabels.capacity}
-            </span>
-            <span className="spec-value">{product.capacity}</span>
+        {detailSpecs.length > 0 ? (
+          <div className="specs-grid">
+            {detailSpecs.map((row) => (
+              <div className="spec-item" key={row.label}>
+                <span className="spec-label">{row.label}</span>
+                <span className="spec-value">{row.value}</span>
+              </div>
+            ))}
           </div>
-          <div className="spec-item">
-            <span className="spec-label">
-              {strings.productDetail.specLabels.material}
-            </span>
-            <span className="spec-value">{product.material}</span>
-          </div>
-          <div className="spec-item">
-            <span className="spec-label">
-              {strings.productDetail.specLabels.color}
-            </span>
-            <span className="spec-value">{product.color}</span>
-          </div>
-          <div className="spec-item">
-            <span className="spec-label">
-              {strings.productDetail.specLabels.structure}
-            </span>
-            <span className="spec-value">{product.structure}</span>
-          </div>
-          <div className="spec-item">
-            <span className="spec-label">
-              {strings.productDetail.specLabels.usage}
-            </span>
-            <span className="spec-value">{product.usage}</span>
-          </div>
-          <div className="spec-item">
-            <span className="spec-label">
-              {strings.productDetail.specLabels.size}
-            </span>
-            <span className="spec-value">{product.size}</span>
-          </div>
-          {product.grade && (
-            <div className="spec-item">
-              <span className="spec-label">
-                {strings.productDetail.specLabels.grade}
-              </span>
-              <span className="spec-value">{product.grade}</span>
-            </div>
-          )}
-          {product.finish && (
-            <div className="spec-item">
-              <span className="spec-label">
-                {strings.productDetail.specLabels.finish}
-              </span>
-              <span className="spec-value">{product.finish}</span>
-            </div>
-          )}
-          {product.minimumOrder && (
-            <div className="spec-item">
-              <span className="spec-label">
-                {strings.productDetail.specLabels.minOrder}
-              </span>
-              <span className="spec-value">
-                {product.minimumOrder} {strings.productDetail.minOrderUnit}
-              </span>
-            </div>
-          )}
-        </div>
+        ) : null}
       </div>
 
       <div className="product-extra">

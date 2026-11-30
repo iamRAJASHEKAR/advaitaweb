@@ -21,6 +21,14 @@ document
   .getElementById("crawlable-about-page")
   ?.classList.add("crawlable-legal-page--mounted");
 
+document
+  .getElementById("crawlable-commercial-kitchen-solutions-page")
+  ?.classList.add("crawlable-legal-page--mounted");
+
+document.querySelectorAll("[data-crawlable-kitchen-path]").forEach((el) => {
+  el.classList.add("crawlable-legal-page--mounted");
+});
+
 const rootElement = document.getElementById("root");
 
 if (!rootElement) {

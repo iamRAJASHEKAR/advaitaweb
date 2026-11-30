@@ -57,7 +57,11 @@ export function HeroSlider({ slides, onPrimaryCta }: HeroSliderProps) {
                 <img src={slide.image} alt={slide.title} />
               </div>
               <div className="hero-content">
-                <h1 className="hero__title">{slide.title}</h1>
+                {index === 0 ? (
+                  <h1 className="hero__title">{slide.title}</h1>
+                ) : (
+                  <h2 className="hero__title">{slide.title}</h2>
+                )}
                 <p className="hero__subtitle">{slide.subtitle}</p>
                 <div className="hero__cta" onClick={(e) => e.stopPropagation()}>
                   <button

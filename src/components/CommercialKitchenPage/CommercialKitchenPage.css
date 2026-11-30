@@ -1,0 +1,383 @@
+/* Commercial Kitchen — wholesale catalogue style (matches Advaita B2B sections) */
+
+.cks-page {
+  display: flex;
+  flex-direction: column;
+  background: var(--color-bg-main);
+}
+
+/* Middle content inset — keep carousel + closing enquiry fuller width */
+.cks-page > .shell.section {
+  padding-left: max(40px, calc((100vw - 1200px) / 2));
+  padding-right: max(40px, calc((100vw - 1200px) / 2));
+}
+
+/* Hero — home HeroSlider layout; extra side margin on the whole carousel */
+.cks-hero.hero.shell {
+  padding-left: max(36px, calc((100vw - 1400px) / 2 + 12px));
+  padding-right: max(36px, calc((100vw - 1400px) / 2 + 12px));
+}
+
+.cks-hero .hero-image {
+  padding: 0;
+  background: var(--color-primary-lighter);
+}
+
+.cks-hero .hero-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+}
+
+.cks-hero .cks-hero-image--kitchen img {
+  object-position: right center;
+}
+
+.cks-hero .cks-hero-image--cutlery img {
+  object-position: center center;
+}
+
+.cks-hero .cks-hero-image--utility img {
+  object-position: center center;
+}
+
+.cks-hero .hero__cta .btn {
+  cursor: pointer;
+}
+
+@media (max-width: 900px) {
+  .cks-page > .shell.section {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+
+  .cks-hero.hero.shell {
+    padding-left: 24px;
+    padding-right: 24px;
+  }
+}
+
+@media (max-width: 600px) {
+  .cks-page > .shell.section {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  .cks-hero.hero.shell {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+}
+
+/* Intro */
+.cks-intro .section__body {
+  max-width: 760px;
+}
+
+.cks-intro__second {
+  margin-top: 12px;
+}
+
+/* Categories — catalogue rows (spec list, not shop cards) */
+.cks-categories {
+  gap: 20px;
+}
+
+.cks-categories .section__header > div {
+  width: 100%;
+}
+
+.cks-categories .section__body {
+  max-width: none;
+}
+
+.cks-category-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  background: var(--color-bg-main);
+  border: 1px solid var(--color-border-light);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.cks-category {
+  display: grid;
+  /* Width +10% only (1.38 → 1.52); height handled via shorter aspect-ratio */
+  grid-template-columns: minmax(0, 1.52fr) minmax(0, 2.48fr);
+  gap: 44px;
+  align-items: start;
+  padding: 20px;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  border-bottom: 1px solid var(--color-border-light);
+}
+
+.cks-category:last-child {
+  border-bottom: none;
+}
+
+.cks-category__thumb {
+  width: 100%;
+  /* Was 4/3; height −10% → ~40/27 (~1.48), use 3/2 */
+  aspect-ratio: 3 / 2;
+  min-height: 223px;
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--color-primary-lighter);
+  border: 1px solid var(--color-border-light);
+}
+
+.cks-category__thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
+
+.cks-category__body {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  padding-left: 20px;
+}
+
+.cks-category__title {
+  margin: 0;
+  font-size: 16.5px;
+  font-weight: 700;
+  color: var(--color-primary);
+  line-height: 1.3;
+}
+
+.cks-category__desc {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--color-text-secondary);
+}
+
+.cks-product-list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2px 24px;
+  margin: 6px 0 10px;
+  padding-left: 17.6px;
+}
+
+.cks-product-list li {
+  font-size: 13.5px;
+  color: var(--color-text-secondary);
+  line-height: 1.5;
+}
+
+.cks-category__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+.cks-category__actions .btn {
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Why */
+.cks-why__grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.cks-why .card--differentiator {
+  text-align: left;
+  padding: 16px;
+}
+
+.cks-why .card--differentiator:hover {
+  transform: none;
+  box-shadow: 0 2px 8px rgba(10, 37, 64, 0.08);
+}
+
+.cks-why .diff-title {
+  font-size: 15.5px;
+}
+
+.cks-why .diff-description {
+  font-size: 14px;
+}
+
+/* Industries */
+.cks-industries .industry-badge {
+  cursor: default;
+  min-height: 64px;
+  padding: 14px 10px;
+}
+
+.cks-industries .industry-badge:hover {
+  transform: none;
+  box-shadow: none;
+  border-color: var(--color-border-light);
+}
+
+.cks-industries .industry-name {
+  font-size: 13px;
+}
+
+/* Enquiry */
+.cks-enquiry-wrap .section--closing {
+  margin: 0;
+}
+
+.cks-enquiry__call {
+  background: transparent;
+  color: var(--color-text-inverse);
+  border-color: rgba(255, 255, 255, 0.55);
+  text-decoration: none;
+}
+
+.cks-enquiry__call:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--color-text-inverse);
+  border-color: rgba(255, 255, 255, 0.75);
+}
+
+/* Related */
+.cks-related__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 8px;
+}
+
+.cks-related__link {
+  display: block;
+  padding: 12px 14px;
+  background: var(--color-bg-light);
+  border: 1px solid var(--color-border-light);
+  border-radius: 8px;
+  color: var(--color-primary);
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.cks-related__link:hover {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}
+
+/* FAQ — matches kitchen lander compact full-width pattern */
+.cks-faq .section__header > div {
+  width: 100%;
+}
+
+.cks-faq__list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 12px;
+  width: 100%;
+  max-width: none;
+}
+
+.cks-faq__item {
+  background: var(--color-bg-main);
+  border: 1px solid var(--color-border-light);
+  border-radius: 8px;
+  padding: 0 12px;
+  min-width: 0;
+  align-self: start;
+}
+
+.cks-faq__question {
+  cursor: pointer;
+  list-style: none;
+  padding: 11px 0;
+  font-weight: 650;
+  font-size: 14px;
+  line-height: 1.35;
+  color: var(--color-primary);
+}
+
+.cks-faq__question::-webkit-details-marker {
+  display: none;
+}
+
+.cks-faq__question::after {
+  content: "+";
+  float: right;
+  margin-left: 8px;
+  color: var(--color-text-muted);
+  font-weight: 700;
+}
+
+.cks-faq__item[open] .cks-faq__question::after {
+  content: "−";
+}
+
+.cks-faq__answer {
+  margin: 0 0 12px;
+  color: var(--color-text-secondary);
+  line-height: 1.5;
+  font-size: 13.5px;
+}
+
+@media (max-width: 900px) {
+  .cks-category {
+    grid-template-columns: 1fr;
+    gap: 14px;
+    padding: 16px;
+  }
+
+  .cks-category__thumb {
+    max-width: 100%;
+    min-height: 248px;
+  }
+
+  .cks-category__body {
+    padding-left: 0;
+  }
+
+  .cks-category__actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .cks-category__actions .btn {
+    width: 100%;
+  }
+
+  .cks-product-list {
+    grid-template-columns: 1fr;
+  }
+
+  .cks-why__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .cks-enquiry .closing-cta {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .cks-enquiry .closing-cta .btn {
+    width: 100%;
+  }
+
+  .cks-faq__list {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .cks-category__title {
+    font-size: 15.5px;
+  }
+}

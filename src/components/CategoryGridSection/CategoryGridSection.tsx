@@ -4,21 +4,24 @@ import { strings } from "../../comms/strings";
 
 import washingmanageImg from "../../assets/washingmanage.png";
 import wastemanageImg from "../../assets/wastemanage.png";
-import chemicalmanageImg from "../../assets/chemicalmanage.png";
 import outdoormanageImg from "../../assets/outdoormanage.png";
 import femininehygieneImg from "../../assets/feminehygiene.png";
 import pvcCurtainImg from "../../assets/pvccurtain.png";
 import biomedicalWasteImg from "../../assets/bmwcategory.png";
+import commercialKitchenImg from "../../assets/kitchenandcutlery.png";
 
 const categoryImages: Record<string, string> = {
   washroom: washingmanageImg,
   waste: wastemanageImg,
-  chemicals: chemicalmanageImg,
   outdoor: outdoormanageImg,
   "feminine-hygiene": femininehygieneImg,
   "pvc-curtains": pvcCurtainImg,
   "bio-medical-waste-solutions": biomedicalWasteImg,
+  "commercial-kitchen-solutions": commercialKitchenImg,
 };
+
+/** Banner-style artwork that needs a wider crop than product photos */
+const bannerCategoryIds = new Set(["commercial-kitchen-solutions"]);
 
 export type CategoryGridSectionProps = {
   categories: ProductCategory[];
@@ -40,27 +43,32 @@ export function CategoryGridSection({
       </div>
 
       <div className="category-grid">
-        {categories.map((category) => (
-          <button
-            type="button"
-            key={category.id}
-            className="category-grid-card"
-            onClick={() => onSelectCategory(category.id)}
-          >
-            <div className="category-grid-card__image-wrap">
-              <img
-                src={categoryImages[category.id]}
-                alt=""
-                className="category-grid-card__img"
-              />
-            </div>
-            <div className="category-grid-card__content">
-              <h3 className="category-grid-card__title">{category.name}</h3>
-              <p className="category-grid-card__tagline">{category.tagline}</p>
-              <span className="category-grid-card__cta">View products →</span>
-            </div>
-          </button>
-        ))}
+        {categories.map((category) => {
+          const isBanner = bannerCategoryIds.has(category.id);
+
+          return (
+            <button
+              type="button"
+              key={category.id}
+              className={`category-grid-card${isBanner ? " category-grid-card--banner" : ""}`}
+              onClick={() => onSelectCategory(category.id)}
+            >
+              <div className="category-grid-card__image-wrap">
+                <img
+                  src={categoryImages[category.id]}
+                  alt={`${category.name} — stainless steel kitchen equipment, utensils, cutlery and tableware`}
+                  className="category-grid-card__img"
+                  loading="lazy"
+                />
+              </div>
+              <div className="category-grid-card__content">
+                <h3 className="category-grid-card__title">{category.name}</h3>
+                <p className="category-grid-card__tagline">{category.tagline}</p>
+                <span className="category-grid-card__cta">View products →</span>
+              </div>
+            </button>
+          );
+        })}
       </div>
     </section>
   );

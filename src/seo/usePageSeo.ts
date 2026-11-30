@@ -25,9 +25,17 @@ type PageSeoOptions = {
   title?: string;
   description?: string;
   path?: string;
+  keywords?: string;
+  imageUrl?: string;
 };
 
-export function usePageSeo({ title, description, path = "/" }: PageSeoOptions = {}) {
+export function usePageSeo({
+  title,
+  description,
+  path = "/",
+  keywords,
+  imageUrl,
+}: PageSeoOptions = {}) {
   useEffect(() => {
     const pageTitle = title ?? siteMeta.title;
     const pageDescription = description ?? siteMeta.description;
@@ -35,14 +43,21 @@ export function usePageSeo({ title, description, path = "/" }: PageSeoOptions = 
 
     document.title = pageTitle;
     upsertMeta("name", "description", pageDescription);
+    if (keywords) {
+      upsertMeta("name", "keywords", keywords);
+    }
     upsertMeta("property", "og:title", pageTitle);
     upsertMeta("property", "og:description", pageDescription);
     upsertMeta("property", "og:url", canonical);
     upsertMeta("property", "og:type", "website");
     upsertMeta("property", "og:site_name", siteMeta.legalName);
-    upsertMeta("name", "twitter:card", "summary");
+    if (imageUrl) {
+      upsertMeta("property", "og:image", imageUrl);
+      upsertMeta("name", "twitter:image", imageUrl);
+    }
+    upsertMeta("name", "twitter:card", imageUrl ? "summary_large_image" : "summary");
     upsertMeta("name", "twitter:title", pageTitle);
     upsertMeta("name", "twitter:description", pageDescription);
     upsertCanonical(canonical);
-  }, [title, description, path]);
+  }, [title, description, path, keywords, imageUrl]);
 }
