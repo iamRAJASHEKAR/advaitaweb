@@ -1,3 +1,11 @@
+/** Official social profile URLs; every social link on the site reads from here. */
+export const socialLinks = {
+  linkedin: "https://www.linkedin.com/company/advaita-hygiene/posts/",
+  instagram: "https://www.instagram.com/advaitahygienesolutions/",
+  facebook: "https://www.facebook.com/",
+  youtube: "https://www.youtube.com/",
+} as const;
+
 export const strings = {
   brand: {
     name: "Advaita Hygiene Solutions",
@@ -165,22 +173,22 @@ export const strings = {
       {
         id: "linkedin",
         label: "Advaita Hygiene Solutions on LinkedIn",
-        href: "https://www.linkedin.com/",
+        href: socialLinks.linkedin,
       },
       {
         id: "facebook",
         label: "Advaita Hygiene Solutions on Facebook",
-        href: "https://www.facebook.com/",
+        href: socialLinks.facebook,
       },
       {
         id: "instagram",
         label: "Advaita Hygiene Solutions on Instagram",
-        href: "https://www.instagram.com/",
+        href: socialLinks.instagram,
       },
       {
         id: "youtube",
         label: "Advaita Hygiene Solutions on YouTube",
-        href: "https://www.youtube.com/",
+        href: socialLinks.youtube,
       },
     ],
   },

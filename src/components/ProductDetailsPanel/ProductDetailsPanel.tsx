@@ -100,7 +100,12 @@ export function ProductDetailsPanel({
                 className={`thumbnail ${mainImage === img ? "active" : ""}`}
                 onClick={() => setMainImage(img)}
               >
-                <img src={img} alt={`${product.name} view ${idx + 1}`} />
+                <img
+                  src={img}
+                  alt={`${product.name} view ${idx + 1}`}
+                  loading="lazy"
+                  decoding="async"
+                />
               </button>
             ))}
           </div>

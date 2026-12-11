@@ -1,6 +1,6 @@
 import { useState, useMemo, useEffect, useRef } from "react";
 import "./Header.css";
-import logo from "../../assets/advaitnewlogo.png";
+import logo from "../../assets/advaitnewlogo.webp";
 import { strings } from "../../comms/strings";
 import type { Product, ProductCategory } from "../../comms/types";
 
@@ -187,7 +187,14 @@ export function Header({
 
         <div className="brand" onClick={onHome} style={{ cursor: "pointer" }}>
           <div className="brand__mark">
-            <img src={logo} alt={strings.brand.logoAlt} className="brand__logo" />
+            <img
+              src={logo}
+              alt={strings.brand.logoAlt}
+              className="brand__logo"
+              width={320}
+              height={320}
+              fetchPriority="high"
+            />
           </div>
           <div className="brand__text">
             <p className="brand__title">{strings.brand.name}</p>

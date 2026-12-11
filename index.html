@@ -4,6 +4,98 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.ico" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <style>
+      /* Company summary shown until the app mounts (inline so it is styled on first paint) */
+      #crawlable-home-summary {
+        box-sizing: border-box;
+        max-width: 640px;
+        margin: 10vh auto 24px;
+        padding: 32px 24px 28px;
+        background: #ffffff;
+        border: 1px solid #e2e8f0;
+        border-top: 4px solid #0a2540;
+        border-radius: 16px;
+        box-shadow: 0 12px 40px rgba(10, 37, 64, 0.1);
+        font-family: "Montserrat", system-ui, -apple-system, "Segoe UI", sans-serif;
+        color: #475569;
+        font-size: 14px;
+        line-height: 1.6;
+        text-align: center;
+      }
+      #crawlable-home-summary h1 {
+        margin: 0 0 8px;
+        font-size: 22px;
+        font-weight: 700;
+        line-height: 1.3;
+        color: #0a2540;
+      }
+      #crawlable-home-summary p {
+        margin: 0 0 6px;
+      }
+      #crawlable-home-summary p:first-of-type {
+        margin-bottom: 16px;
+        color: #6b7280;
+      }
+      #crawlable-home-summary strong {
+        color: #0a2540;
+        font-weight: 600;
+      }
+      #crawlable-home-summary a {
+        color: #2563eb;
+        text-decoration: none;
+      }
+      #crawlable-home-summary p:last-of-type {
+        margin: 20px 0 0;
+        padding-top: 16px;
+        border-top: 1px solid #e2e8f0;
+        font-size: 0;
+      }
+      #crawlable-home-summary p:last-of-type a {
+        display: inline-block;
+        margin: 4px;
+        padding: 6px 14px;
+        border: 1px solid #dbeafe;
+        border-radius: 999px;
+        background: #f0f4f9;
+        color: #0a2540;
+        font-size: 13px;
+        font-weight: 500;
+      }
+      #crawlable-home-summary::after {
+        content: "";
+        display: block;
+        width: 28px;
+        height: 28px;
+        margin: 20px auto 0;
+        border: 3px solid #dbeafe;
+        border-top-color: #2563eb;
+        border-radius: 50%;
+        animation: crawlable-spin 0.8s linear infinite;
+      }
+      @keyframes crawlable-spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+      #crawlable-home-summary.crawlable-home-summary--mounted {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border: 0;
+        box-shadow: none;
+      }
+    </style>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap"
+    />
     <title>Advaita Hygiene Solutions Private Limited | Wholesale Hygiene Bengaluru</title>
     <meta
       name="description"

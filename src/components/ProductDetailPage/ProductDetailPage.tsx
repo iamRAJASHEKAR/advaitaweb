@@ -42,7 +42,7 @@ export function ProductDetailPage({
                   className="card product-card-mini"
                   onClick={() => onSelectProduct(item.id)}
                 >
-                  <img src={item.images[0]} alt={item.name} />
+                  <img src={item.images[0]} alt={item.name} loading="lazy" decoding="async" />
                   <h4>{item.name}</h4>
                   <p className="price-mini">
                     ₹ {item.price.toLocaleString()} {strings.productCard.priceSuffix}

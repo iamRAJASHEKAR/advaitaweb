@@ -55,7 +55,7 @@ export function ProductGrid({
           onClick={() => onSelect(product.id)}
         >
           <div className="product-card__image">
-            <img src={product.images[0]} alt={product.name} />
+            <img src={product.images[0]} alt={product.name} loading="lazy" decoding="async" />
           </div>
           <div className="product-card__body">
             <p className="product-card__name">{product.name}</p>

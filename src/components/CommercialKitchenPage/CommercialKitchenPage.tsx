@@ -15,9 +15,9 @@ import {
 } from "../../seo/useCommercialKitchenJsonLd";
 import { siteUrl } from "../../seo/siteMeta";
 import { buildWhatsAppUrl } from "../../lib/whatsapp";
-import slideCommercialImg from "../../assets/cutlery-commercial.jpg";
-import slideProfessionalImg from "../../assets/cutlery-proffesiona.png";
-import slideUtilityImg from "../../assets/cutlery_utility.jpg";
+import slideCommercialImg from "../../assets/cutlery-commercial.webp";
+import slideProfessionalImg from "../../assets/cutlery-proffesiona.webp";
+import slideUtilityImg from "../../assets/cutlery_utility.webp";
 
 /** List thumbnails matched to each category’s product range */
 const equipmentImg = slideCommercialImg;

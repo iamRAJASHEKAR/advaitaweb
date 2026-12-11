@@ -140,6 +140,8 @@ export function ProductsPage({
                       <img
                         src={product.thumb ?? product.images[0]}
                         alt={`${product.name} — wholesale hygiene product`}
+                        loading="lazy"
+                        decoding="async"
                       />
                     </span>
                     <span className="products-page__card-body">

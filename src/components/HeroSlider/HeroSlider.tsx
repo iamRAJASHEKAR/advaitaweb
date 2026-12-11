@@ -54,7 +54,12 @@ export function HeroSlider({ slides, onPrimaryCta }: HeroSliderProps) {
           >
             <div className="hero-wrapper">
               <div className="hero-image">
-                <img src={slide.image} alt={slide.title} />
+                <img
+                  src={slide.image}
+                  alt={slide.title}
+                  fetchPriority={index === 0 ? "high" : "low"}
+                  decoding="async"
+                />
               </div>
               <div className="hero-content">
                 {index === 0 ? (

@@ -44,7 +44,12 @@ export function ProductMobileCard({
 
       <div className="product-mobile-card__body">
         <div className="product-mobile-card__image">
-          <img src={product.thumb ?? product.images[0]} alt={product.name} />
+          <img
+            src={product.thumb ?? product.images[0]}
+            alt={product.name}
+            loading="lazy"
+            decoding="async"
+          />
         </div>
 
         <dl className="product-mobile-card__specs">
