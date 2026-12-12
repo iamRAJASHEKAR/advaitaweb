@@ -1,6 +1,7 @@
 import "./SolutionsSection.css";
 import type { Product, ProductCategory } from "../../comms/types";
 import { strings } from "../../comms/strings";
+import type { EnquiryContext } from "../../lib/enquiry";
 import { ProductGrid } from "../ProductGrid/ProductGrid";
 
 type SolutionsSectionProps = {
@@ -8,7 +9,7 @@ type SolutionsSectionProps = {
   products: Product[];
   onSelectProduct: (id: string) => void;
   onSeeAll: () => void;
-  onGetQuote: () => void;
+  onGetQuote: (context?: EnquiryContext) => void;
 };
 
 const categoryIcons: Record<string, string> = {

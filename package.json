@@ -4,11 +4,12 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
-    "dev": "vite",
+    "dev": "node ./scripts/clear-vite-cache.mjs && vite --force",
+    "dev:fresh": "node ./scripts/clear-vite-cache.mjs && vite --force",
     "build": "vite build",
     "lint": "eslint .",
     "optimize-images": "node scripts/optimize-images.mjs --delete-originals",
-    "preview": "vite preview"
+    "preview": "vite preview --force"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.105.4",

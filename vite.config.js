@@ -7,5 +7,13 @@ export default defineConfig({
   server: {
     host: '0.0.0.0',
     port: 5173,
+    strictPort: true,
+    headers: {
+      'Cache-Control': 'no-store',
+    },
+  },
+  preview: {
+    port: 4173,
+    strictPort: true,
   },
 })

@@ -97,7 +97,8 @@
 }
 
 .form-field input,
-.form-field textarea {
+.form-field textarea,
+.form-field select {
   width: 100%;
   box-sizing: border-box;
   background: var(--color-bg-light);
@@ -109,6 +110,29 @@
   font-size: 16px;
   line-height: 1.4;
   transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.form-field--select select {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12' fill='none' stroke='%23666' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 4l4 4 4-4'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+  padding-right: 36px;
+  cursor: pointer;
+}
+
+/* Empty select: hide native blank option text so only the floating label shows */
+.form-field--select:not(.form-field--filled) select {
+  color: transparent;
+}
+
+.form-field--select:not(.form-field--filled) select:focus,
+.form-field--select.form-field--filled select {
+  color: var(--color-text-primary);
+}
+
+.form-field--select select option {
+  color: var(--color-text-primary);
 }
 
 .form-field textarea {
@@ -142,7 +166,8 @@
 }
 
 .form-field input:focus,
-.form-field textarea:focus {
+.form-field textarea:focus,
+.form-field select:focus {
   outline: none;
   border-color: var(--color-cta);
   box-shadow: 0 0 0 3px var(--color-cta-light);
@@ -151,7 +176,9 @@
 .form-field input:focus + label,
 .form-field input:not(:placeholder-shown) + label,
 .form-field textarea:focus + label,
-.form-field textarea:not(:placeholder-shown) + label {
+.form-field textarea:not(:placeholder-shown) + label,
+.form-field--select select:focus + label,
+.form-field--select.form-field--filled label {
   top: 0;
   transform: translateY(-50%);
   font-size: 12px;
@@ -162,7 +189,8 @@
 }
 
 .form-field input:disabled,
-.form-field textarea:disabled {
+.form-field textarea:disabled,
+.form-field select:disabled {
   opacity: 0.65;
   cursor: not-allowed;
 }

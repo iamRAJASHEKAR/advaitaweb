@@ -1,6 +1,7 @@
 import type { Product } from "../../comms/types";
 import { strings } from "../../comms/strings";
 import { getProductSpecs } from "../../comms/productSpecs";
+import type { EnquiryContext } from "../../lib/enquiry";
 import "./ProductMobileCard.css";
 
 const PREVIEW_SPEC_COUNT = 5;
@@ -8,7 +9,7 @@ const PREVIEW_SPEC_COUNT = 5;
 type ProductMobileCardProps = {
   product: Product;
   onViewDetails: () => void;
-  onGetQuote: () => void;
+  onGetQuote: (context?: EnquiryContext) => void;
 };
 
 export function ProductMobileCard({
@@ -79,7 +80,7 @@ export function ProductMobileCard({
           className="btn btn--primary product-mobile-card__action"
           onClick={(event) => {
             stop(event);
-            onGetQuote();
+            onGetQuote({ productId: product.id, categoryId: product.categoryId });
           }}
         >
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>

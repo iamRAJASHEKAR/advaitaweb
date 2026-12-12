@@ -1,11 +1,12 @@
 import { Link } from "react-router-dom";
 import { strings } from "../../comms/strings";
+import type { EnquiryContext } from "../../lib/enquiry";
 import { paths } from "../../routes/paths";
 import { LeadCaptureForm } from "../LeadCapture/LeadCapture";
 import "./HomepageEnquirySection.css";
 
 type HomepageEnquirySectionProps = {
-  onGetQuote?: () => void;
+  onGetQuote?: (context?: EnquiryContext) => void;
 };
 
 export function HomepageEnquirySection({ onGetQuote }: HomepageEnquirySectionProps) {

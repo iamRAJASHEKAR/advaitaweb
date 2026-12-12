@@ -8,6 +8,10 @@ export type ProjectInterestInsert = {
   city?: string;
   project_name?: string;
   project_id?: string;
+  /** Optional category display name; empty string when not selected. */
+  category?: string;
+  /** Optional product display name; empty string when not selected. */
+  product?: string;
   message?: string;
   source_page?: string;
 };
@@ -30,7 +34,20 @@ function getSupabaseClient(): SupabaseClient | null {
   }
 
   if (client === undefined) {
-    client = createClient(import.meta.env.VITE_SUPABASE_URL as string, getSupabaseAnonKey() as string);
+    // Public website must always insert as anon.
+    // Do not reuse an admin Auth session left in localStorage (same localhost origin).
+    client = createClient(
+      import.meta.env.VITE_SUPABASE_URL as string,
+      getSupabaseAnonKey() as string,
+      {
+        auth: {
+          persistSession: false,
+          autoRefreshToken: false,
+          detectSessionInUrl: false,
+          storageKey: "advaitaweb-anon",
+        },
+      },
+    );
   }
 
   return client;
@@ -48,10 +65,30 @@ export async function submitProjectInterest(
     return { ok: false, message: unavailableMessage };
   }
 
-  const { error } = await supabase.from("project_interests").insert(payload);
+  // Ensure we never send an authenticated user JWT from a leftover admin login.
+  try {
+    await supabase.auth.signOut({ scope: "local" });
+  } catch {
+    // ignore
+  }
+
+  const { error } = await supabase.from("project_interests").insert({
+    ...payload,
+    category: payload.category ?? "",
+    product: payload.product ?? "",
+  });
 
   if (error) {
-    return { ok: false, message: error.message || unavailableMessage };
+    console.error("project_interests insert failed", {
+      message: error.message,
+      code: error.code,
+      details: error.details,
+      hint: error.hint,
+    });
+    return {
+      ok: false,
+      message: error.message || unavailableMessage,
+    };
   }
 
   return { ok: true };

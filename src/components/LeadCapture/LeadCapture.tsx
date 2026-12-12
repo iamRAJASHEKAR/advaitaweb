@@ -1,4 +1,5 @@
 import { useMemo, useState } from "react";
+import { catalogData } from "../../comms/comms";
 import { strings } from "../../comms/strings";
 import type { Product } from "../../comms/types";
 import { submitProjectInterest } from "../../lib/supabaseClient";
@@ -75,6 +76,9 @@ export function LeadCaptureForm({ variant = "section", product }: LeadCaptureFor
     setIsSubmitting(true);
 
     try {
+      const categoryName =
+        catalogData.categories.find((category) => category.id === product?.categoryId)?.name || "";
+
       const result = await submitProjectInterest({
         name,
         phone: normalizedPhone,
@@ -82,6 +86,8 @@ export function LeadCaptureForm({ variant = "section", product }: LeadCaptureFor
         city,
         project_name: product?.name || "Bulk Hygiene Products",
         project_id: product?.id || "",
+        category: categoryName,
+        product: product?.name || "",
         message: requirement,
         source_page: window.location.href,
       });

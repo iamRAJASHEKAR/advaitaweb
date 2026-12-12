@@ -2,11 +2,12 @@ import { useEffect, useState } from "react";
 import "../ProductDetailPage/ProductDetailPage.css";
 import type { Product } from "../../comms/types";
 import { strings } from "../../comms/strings";
+import type { EnquiryContext } from "../../lib/enquiry";
 import { buildWhatsAppUrl, whatsappProductTopic } from "../../lib/whatsapp";
 
 type ProductDetailsPanelProps = {
   product: Product;
-  onGetQuote: () => void;
+  onGetQuote: (context?: EnquiryContext) => void;
   /** Use h1 on standalone product pages; h2 when embedded in a category page. */
   titleAs?: "h1" | "h2";
   /** Render title directly above the product image (category page layout). */
@@ -132,7 +133,9 @@ export function ProductDetailsPanel({
           </span>
           <button
             type="button"
-            onClick={onGetQuote}
+            onClick={() =>
+              onGetQuote({ productId: product.id, categoryId: product.categoryId })
+            }
             className="pill pill--active price-section__cta"
           >
             {strings.productDetail.pricePill}

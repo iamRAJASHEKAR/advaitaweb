@@ -294,6 +294,12 @@ export const strings = {
       "Quote request submitted successfully! We'll get back to you soon.",
     callbackSuccess:
       "Callback request received! Our team will contact you within 24 hours.",
+    enquiry: {
+      category: "Category (optional)",
+      product: "Product (optional)",
+      categoryPlaceholder: "Select category",
+      productPlaceholder: "Select product",
+    },
     quote: {
       name: "Name *",
       phone: "Phone Number *",

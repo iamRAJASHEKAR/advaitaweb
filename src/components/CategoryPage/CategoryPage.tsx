@@ -3,6 +3,7 @@ import { useParams, useNavigate, useSearchParams } from "react-router-dom";
 import "./CategoryPage.css";
 import type { Product, ProductCategory } from "../../comms/types";
 import { strings } from "../../comms/strings";
+import type { EnquiryContext } from "../../lib/enquiry";
 import { categoryProductUrl, categoryUrl } from "../../routes/paths";
 import { ProductDetailsPanel } from "../ProductDetailsPanel/ProductDetailsPanel";
 import { ProductMobileCard } from "./ProductMobileCard";
@@ -25,7 +26,7 @@ const MOBILE_BREAKPOINT = "(max-width: 900px)";
 type CategoryPageProps = {
   categories: ProductCategory[];
   products: Product[];
-  onGetQuote: () => void;
+  onGetQuote: (context?: EnquiryContext) => void;
   categoryId?: string;
 };
 

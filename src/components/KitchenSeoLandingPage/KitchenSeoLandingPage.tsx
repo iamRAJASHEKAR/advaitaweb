@@ -16,7 +16,7 @@ import { submitProjectInterest } from "../../lib/supabaseClient";
 
 type KitchenSeoLandingPageProps = {
   pageId: string;
-  onEnquire: () => void;
+  onEnquire: (context?: { categoryId?: string; productId?: string }) => void;
 };
 
 const normalizePhone = (value: string) => value.replace(/[()\s-]/g, "");
@@ -84,12 +84,18 @@ export function KitchenSeoLandingPage({ pageId, onEnquire }: KitchenSeoLandingPa
       .join("\n");
 
     try {
+      const kitchenCategory =
+        catalogData.categories.find((category) => category.id === "commercial-kitchen-solutions")
+          ?.name || "Commercial Kitchen Solutions";
+
       const result = await submitProjectInterest({
         name,
         phone: normalizedPhone,
         email: email || undefined,
         city: city || undefined,
         project_name: page.primaryKeyword,
+        category: kitchenCategory,
+        product: "",
         message: composedMessage || undefined,
         source_page: window.location.href,
       });
@@ -117,7 +123,11 @@ export function KitchenSeoLandingPage({ pageId, onEnquire }: KitchenSeoLandingPa
             <h1 className="ksl-hero__title">{page.h1}</h1>
             <p className="ksl-hero__intro">{page.heroIntro}</p>
             <div className="ksl-hero__cta">
-              <button type="button" className="btn btn--primary btn--lg" onClick={onEnquire}>
+              <button
+                type="button"
+                className="btn btn--primary btn--lg"
+                onClick={() => onEnquire({ categoryId: "commercial-kitchen-solutions" })}
+              >
                 Request a Quotation
               </button>
               <a
@@ -176,7 +186,11 @@ export function KitchenSeoLandingPage({ pageId, onEnquire }: KitchenSeoLandingPa
                 <h3 className="ksl-product-row__title">{product.title}</h3>
                 <p className="ksl-product-row__desc">{product.description}</p>
                 <div className="ksl-product-row__actions">
-                  <button type="button" className="btn btn--ghost btn--sm" onClick={onEnquire}>
+                  <button
+                    type="button"
+                    className="btn btn--ghost btn--sm"
+                    onClick={() => onEnquire({ categoryId: "commercial-kitchen-solutions" })}
+                  >
                     Request quotation
                   </button>
                   <a

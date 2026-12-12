@@ -1,17 +1,23 @@
 import { useState } from "react";
 import "./Forms.css";
 import { strings } from "../../comms/strings";
+import type { EnquiryContext } from "../../lib/enquiry";
 import { submitProjectInterest } from "../../lib/supabaseClient";
 import { FormLeadConsent } from "../FormLeadConsent/FormLeadConsent";
+import {
+  EnquiryCategoryProductFields,
+  resolveEnquirySelection,
+} from "./EnquiryCategoryProductFields";
 
 type FormProps = {
   onClose: () => void;
+  initial?: EnquiryContext;
 };
 
 const normalizePhone = (value: string) => value.replace(/[()\s-]/g, "");
 const phoneRegex = /^(?:\+91|91)?[6-9]\d{9}$/;
 
-export function QuoteForm({ onClose }: FormProps) {
+export function QuoteForm({ onClose, initial }: FormProps) {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [error, setError] = useState("");
@@ -27,6 +33,10 @@ export function QuoteForm({ onClose }: FormProps) {
     const normalizedPhone = normalizePhone(phone);
     const message = String(formData.get("message") || "").trim();
     const consent = formData.get("consent");
+    const selection = resolveEnquirySelection(
+      String(formData.get("categoryId") || "").trim(),
+      String(formData.get("productId") || "").trim(),
+    );
 
     if (!consent) {
       setError(strings.forms.consentRequired);
@@ -44,7 +54,10 @@ export function QuoteForm({ onClose }: FormProps) {
       const result = await submitProjectInterest({
         name,
         phone: normalizedPhone,
-        project_name: "Quote Request",
+        project_name: selection.product || "Quote Request",
+        project_id: selection.productId || "",
+        category: selection.category,
+        product: selection.product,
         message: message || undefined,
         source_page: window.location.href,
       });
@@ -86,6 +99,7 @@ export function QuoteForm({ onClose }: FormProps) {
         <label htmlFor="quote-phone">{strings.forms.quote.phone}</label>
         <input type="tel" id="quote-phone" name="phone" required disabled={isSubmitting} />
       </div>
+      <EnquiryCategoryProductFields initial={initial} disabled={isSubmitting} />
       <div className="form-group">
         <label htmlFor="quote-message">{strings.forms.quote.message}</label>
         <textarea id="quote-message" name="message" rows={4} disabled={isSubmitting} />

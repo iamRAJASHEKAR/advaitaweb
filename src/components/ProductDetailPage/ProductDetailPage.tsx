@@ -2,12 +2,13 @@ import { useEffect } from "react";
 import "./ProductDetailPage.css";
 import type { Product } from "../../comms/types";
 import { strings } from "../../comms/strings";
+import type { EnquiryContext } from "../../lib/enquiry";
 import { ProductDetailsPanel } from "../ProductDetailsPanel/ProductDetailsPanel";
 
 type ProductDetailPageProps = {
   product: Product;
   onBack: () => void;
-  onGetQuote: () => void;
+  onGetQuote: (context?: EnquiryContext) => void;
   onSelectProduct: (id: string) => void;
   relatedProducts: Product[];
 };
