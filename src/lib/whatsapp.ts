@@ -51,6 +51,9 @@ export function whatsappTopicFromPath(pathname: string): string {
   if (path === paths.commercialKitchenUtensilsSupplier) return "Commercial kitchen utensils";
   if (path === paths.bioMedicalWasteSolutions) return "Bio-medical waste solutions";
   if (path === paths.bioMedicalWasteBin) return "Bio-medical waste bin";
+  if (path.includes("biomedical") || path.includes("bio-medical") || path.includes("ss-304-biomedical") || path.includes("foot-operated-hdpe") || path.includes("cpcb-kspcb-nabh")) {
+    return "Bio-medical waste bins & trolleys";
+  }
 
   if (path.startsWith("/category/")) {
     const id = path.slice("/category/".length);

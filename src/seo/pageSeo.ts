@@ -1,5 +1,6 @@
 import { catalogData } from "../comms/comms";
 import { strings } from "../comms/strings";
+import { bioMedicalSeoRoutes } from "../comms/seoRoutesData";
 import { categoryUrl, paths, productUrl } from "../routes/paths";
 import { siteMeta } from "./siteMeta";
 
@@ -7,6 +8,7 @@ export type RouteSeo = {
   title: string;
   description: string;
   path: string;
+  keywords?: string;
 };
 
 const legalName = strings.company.legalName;
@@ -90,6 +92,17 @@ export const routeSeo: Record<string, RouteSeo> = {
       "Bio medical waste solutions — color-coded waste bins, foot-pedal biohazard containers, and hospital-grade disposal units. Wholesale pricing from Bengaluru.",
     path: paths.bioMedicalWasteSolutions,
   },
+  ...Object.fromEntries(
+    bioMedicalSeoRoutes.map((route) => [
+      route.path,
+      {
+        title: route.title,
+        description: route.description,
+        path: route.path,
+        keywords: route.keywords,
+      } satisfies RouteSeo,
+    ]),
+  ),
   [paths.commercialKitchenSolutions]: {
     title: "Commercial Kitchen Equipment & Cutlery Supplier | Advaita Hygiene Solutions",
     description:

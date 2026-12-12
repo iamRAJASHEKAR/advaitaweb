@@ -81,6 +81,11 @@ export function BottomNav({
     pathname.startsWith("/product/") ||
     pathname === paths.bioMedicalWasteSolutions ||
     pathname === paths.bioMedicalWasteBin ||
+    pathname.includes("biomedical") ||
+    pathname.includes("bio-medical") ||
+    pathname.includes("ss-304-biomedical") ||
+    pathname.includes("foot-operated-hdpe") ||
+    pathname.includes("cpcb-kspcb-nabh") ||
     pathname === paths.commercialKitchenSolutions ||
     pathname.includes("kitchen") ||
     pathname.includes("cutlery") ||

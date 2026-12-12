@@ -7,7 +7,20 @@ export const paths = {
   privacyPolicy: "/privacy-policy",
   termsAndConditions: "/terms-and-conditions",
   bioMedicalWasteBin: "/bio-medical-waste-bin.html",
+  /** Existing Google ranking page — do not rename or change this path. */
   bioMedicalWasteSolutions: "/bio-medical-waste-solutions.html",
+  biomedicalWasteBinTrolleyManufacturerBengaluru:
+    "/biomedical-waste-bin-trolley-manufacturer-bengaluru",
+  biomedicalWasteManagementBinsKarnataka:
+    "/biomedical-waste-management-bins-karnataka",
+  bioMedicalWasteBinsManufacturerIndia:
+    "/bio-medical-waste-bins-manufacturer-india",
+  bioMedicalWasteSegregationTrolleyIndia:
+    "/bio-medical-waste-segregation-trolley-india",
+  ss304BiomedicalWasteTrolley: "/ss-304-biomedical-waste-trolley",
+  footOperatedHdpeBiomedicalWasteBin:
+    "/foot-operated-hdpe-biomedical-waste-bin",
+  cpcbKspcbNabhBiomedicalWasteBins: "/cpcb-kspcb-nabh-biomedical-waste-bins",
   commercialKitchenSolutions: "/commercial-kitchen-solutions.html",
   commercialKitchenEquipmentBengaluru:
     "/commercial-kitchen-equipment-supplier-bengaluru.html",
