@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
 import "../ProductDetailPage/ProductDetailPage.css";
 import type { Product } from "../../comms/types";
 import { strings } from "../../comms/strings";
@@ -12,6 +13,8 @@ type ProductDetailsPanelProps = {
   titleAs?: "h1" | "h2";
   /** Render title directly above the product image (category page layout). */
   titleAboveImage?: boolean;
+  /** Canonical product URL — shown when embedded in category UI. */
+  fullPageHref?: string;
   className?: string;
 };
 
@@ -22,6 +25,7 @@ export function ProductDetailsPanel({
   onGetQuote,
   titleAs = "h1",
   titleAboveImage = false,
+  fullPageHref,
   className = "",
 }: ProductDetailsPanelProps) {
   const [mainImage, setMainImage] = useState(product.images[0]);
@@ -141,6 +145,12 @@ export function ProductDetailsPanel({
             {strings.productDetail.pricePill}
           </button>
         </div>
+
+        {fullPageHref ? (
+          <p className="product-full-page-link">
+            <Link to={fullPageHref}>{strings.productDetail.viewFullPage}</Link>
+          </p>
+        ) : null}
 
         {detailSpecs.length > 0 ? (
           <div className="specs-grid">

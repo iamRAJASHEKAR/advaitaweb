@@ -1,0 +1,41 @@
+/**
+ * Build-time content validation.
+ * Usage: npx tsx scripts/validate-content.ts
+ */
+import { readFileSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+import { parseCatalogJson } from "../src/comms/catalogSchema";
+import { validateLanderMetas } from "../src/comms/landerSchema";
+import { kitchenLandingPageList } from "../src/comms/kitchenLandingPages";
+import { bioMedicalSeoRoutes } from "../src/comms/seoRoutesData";
+
+const root = join(dirname(fileURLToPath(import.meta.url)), "..");
+const catalogRaw = JSON.parse(
+  readFileSync(join(root, "src/comms/catalog.json"), "utf8"),
+);
+
+try {
+  const catalog = parseCatalogJson(catalogRaw);
+  console.log(
+    `catalog.json OK (${catalog.categories.length} categories, ${catalog.products.length} products)`,
+  );
+} catch (error) {
+  console.error("catalog.json validation failed:");
+  console.error(error);
+  process.exit(1);
+}
+
+try {
+  validateLanderMetas("kitchenLandingPages", kitchenLandingPageList);
+  validateLanderMetas("bioMedicalSeoRoutes", bioMedicalSeoRoutes);
+  console.log(
+    `landers OK (${kitchenLandingPageList.length} kitchen, ${bioMedicalSeoRoutes.length} BMW)`,
+  );
+} catch (error) {
+  console.error("Lander validation failed:");
+  console.error(error);
+  process.exit(1);
+}
+
+console.log("Content validation passed.");

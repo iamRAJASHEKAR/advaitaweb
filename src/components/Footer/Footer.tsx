@@ -1,22 +1,13 @@
 import { Link } from "react-router-dom";
 import "./Footer.css";
+import { catalogUrl } from "../../comms/comms";
 import { strings } from "../../comms/strings";
 import { paths } from "../../routes/paths";
 import { LegalIdentityNotice } from "../LegalIdentityNotice/LegalIdentityNotice";
 import { FooterSocialLinks } from "./FooterSocialLinks";
 import { GetDirectionsLink } from "../GetDirectionsLink/GetDirectionsLink";
 
-type FooterProps = {
-  onHome: () => void;
-  onCatalog: () => void;
-  onProducts: () => void;
-};
-
-export function Footer({
-  onHome,
-  onCatalog,
-  onProducts,
-}: FooterProps) {
+export function Footer() {
   const year = new Date().getFullYear();
 
   return (
@@ -37,9 +28,9 @@ export function Footer({
             <p className="site-footer__heading">{strings.footer.linksHeading}</p>
             <ul className="site-footer__links">
               <li>
-                <button type="button" className="site-footer__link" onClick={onHome}>
+                <Link to={paths.home} className="site-footer__link">
                   Home
-                </button>
+                </Link>
               </li>
               <li>
                 <Link to={paths.about} className="site-footer__link">
@@ -47,14 +38,19 @@ export function Footer({
                 </Link>
               </li>
               <li>
-                <button type="button" className="site-footer__link" onClick={onProducts}>
+                <Link to={paths.products} className="site-footer__link">
                   {strings.nav.products}
-                </button>
+                </Link>
               </li>
               <li>
-                <button type="button" className="site-footer__link" onClick={onCatalog}>
+                <a
+                  href={catalogUrl}
+                  className="site-footer__link"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
                   {strings.nav.catalogue}
-                </button>
+                </a>
               </li>
               <li>
                 <Link to={paths.contact} className="site-footer__link">

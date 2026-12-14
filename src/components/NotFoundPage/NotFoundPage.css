@@ -1,0 +1,29 @@
+.not-found {
+  max-width: 640px;
+  margin: 0 auto;
+  padding-top: 48px;
+  padding-bottom: 64px;
+  text-align: center;
+}
+
+.not-found__title {
+  margin: 0 0 12px;
+  font-size: clamp(1.6rem, 3vw, 2rem);
+  font-weight: 700;
+  color: var(--color-primary);
+  line-height: 1.25;
+}
+
+.not-found__body {
+  margin: 0 0 28px;
+  color: var(--color-text-secondary);
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+.not-found__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: center;
+}

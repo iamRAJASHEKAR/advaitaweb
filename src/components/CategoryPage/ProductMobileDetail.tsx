@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
 import type { Product } from "../../comms/types";
 import { strings } from "../../comms/strings";
 import { getProductSpecs } from "../../comms/productSpecs";
@@ -9,12 +10,15 @@ type ProductMobileDetailProps = {
   product: Product;
   onClose: () => void;
   onGetQuote: (context?: EnquiryContext) => void;
+  /** Canonical product URL for the dedicated product page. */
+  fullPageHref?: string;
 };
 
 export function ProductMobileDetail({
   product,
   onClose,
   onGetQuote,
+  fullPageHref,
 }: ProductMobileDetailProps) {
   const [activeImageIndex, setActiveImageIndex] = useState(0);
   const specs = getProductSpecs(product);
@@ -87,6 +91,14 @@ export function ProductMobileDetail({
           </ul>
 
           <p className="product-mobile-detail__description">{product.description}</p>
+
+          {fullPageHref ? (
+            <p className="product-mobile-detail__full-page">
+              <Link to={fullPageHref} onClick={onClose}>
+                {strings.productDetail.viewFullPage}
+              </Link>
+            </p>
+          ) : null}
 
           {product.features.length > 0 && (
             <div className="product-mobile-detail__features">

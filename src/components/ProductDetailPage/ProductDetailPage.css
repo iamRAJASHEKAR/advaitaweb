@@ -255,6 +255,18 @@
   font-family: inherit;
 }
 
+.product-full-page-link {
+  margin: 0;
+  font-size: 0.95rem;
+}
+
+.product-full-page-link a {
+  color: var(--color-cta);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
 .specs-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));

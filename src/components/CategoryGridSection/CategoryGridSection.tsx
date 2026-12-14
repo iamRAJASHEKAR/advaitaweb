@@ -1,6 +1,8 @@
+import { Link } from "react-router-dom";
 import "./CategoryGridSection.css";
 import type { ProductCategory } from "../../comms/types";
 import { strings } from "../../comms/strings";
+import { categoryUrl } from "../../routes/paths";
 
 import washingmanageImg from "../../assets/washingmanage.webp";
 import wastemanageImg from "../../assets/wastemanage.webp";
@@ -25,13 +27,9 @@ const bannerCategoryIds = new Set(["commercial-kitchen-solutions"]);
 
 export type CategoryGridSectionProps = {
   categories: ProductCategory[];
-  onSelectCategory: (categoryId: string) => void;
 };
 
-export function CategoryGridSection({
-  categories,
-  onSelectCategory,
-}: CategoryGridSectionProps) {
+export function CategoryGridSection({ categories }: CategoryGridSectionProps) {
   return (
     <section id="solutions" className="shell section category-grid-section">
       <div className="section__header">
@@ -47,11 +45,10 @@ export function CategoryGridSection({
           const isBanner = bannerCategoryIds.has(category.id);
 
           return (
-            <button
-              type="button"
+            <Link
               key={category.id}
+              to={categoryUrl(category.id)}
               className={`category-grid-card${isBanner ? " category-grid-card--banner" : ""}`}
-              onClick={() => onSelectCategory(category.id)}
             >
               <div className="category-grid-card__image-wrap">
                 <img
@@ -66,7 +63,7 @@ export function CategoryGridSection({
                 <p className="category-grid-card__tagline">{category.tagline}</p>
                 <span className="category-grid-card__cta">View products →</span>
               </div>
-            </button>
+            </Link>
           );
         })}
       </div>

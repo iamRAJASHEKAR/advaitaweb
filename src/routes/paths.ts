@@ -79,6 +79,23 @@ export const kitchenNavLinks = [
   },
 ] as const;
 
+/**
+ * Product / category URL policy
+ * -----------------------------
+ * Canonical product URL: productUrl(id) → `/product/:id`
+ *   (or a dedicated path like `/bio-medical-waste-bin.html` when listed below)
+ *
+ * Use productUrl for: header search, /products cards, related products,
+ * share links, sitemap, and any “open this product” navigation.
+ *
+ * Category UI-only URL: categoryProductUrl(categoryId, productId)
+ *   → `/category/:id?product=…` (or dedicated category path + ?product=)
+ *
+ * Use categoryProductUrl only inside CategoryPage master-detail / mobile sheet
+ * to remember which product is selected. That query string is not the
+ * canonical product address and should not be treated as an index target.
+ */
+
 const dedicatedProductPages: Record<string, string> = {
   "bio-medical-waste-bin": paths.bioMedicalWasteBin,
 };
@@ -96,6 +113,7 @@ export function categoryPath(categoryId: string): string {
   return `/category/${categoryId}`;
 }
 
+/** Canonical public URL for a product (SEO / share / global navigation). */
 export function productUrl(productId: string): string {
   return dedicatedProductPages[productId] ?? productPath(productId);
 }
@@ -104,7 +122,10 @@ export function categoryUrl(categoryId: string): string {
   return dedicatedCategoryPages[categoryId] ?? categoryPath(categoryId);
 }
 
-/** Category page with a specific product pre-selected in the master-detail view. */
+/**
+ * Category master-detail UI state only — not the canonical product URL.
+ * Prefer productUrl() when linking to a product from outside CategoryPage.
+ */
 export function categoryProductUrl(categoryId: string, productId: string): string {
   return `${categoryUrl(categoryId)}?product=${encodeURIComponent(productId)}`;
 }

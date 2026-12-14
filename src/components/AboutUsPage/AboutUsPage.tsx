@@ -5,15 +5,13 @@ import { strings } from "../../comms/strings";
 import { paths } from "../../routes/paths";
 import { CompanyFactsheet } from "../CompanyFactsheet/CompanyFactsheet";
 import { useAboutJsonLd } from "../../seo/useAboutJsonLd";
-import { getRouteSeo } from "../../seo/pageSeo";
-import { usePageSeo } from "../../seo/usePageSeo";
 import "../PrivacyPolicyPage/PrivacyPolicyPage.css";
 import "./AboutUsPage.css";
 
 export function AboutUsPage() {
   const { company, aboutPage, companyProfile } = strings;
 
-  usePageSeo(getRouteSeo(paths.about));
+  // Title/description come from App via getRouteSeo.
   useAboutJsonLd();
 
   useEffect(() => {

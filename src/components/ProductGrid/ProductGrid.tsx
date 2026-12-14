@@ -1,7 +1,9 @@
+import { Link } from "react-router-dom";
 import "./ProductGrid.css";
 import type { Product } from "../../comms/types";
 import { strings } from "../../comms/strings";
 import type { EnquiryContext } from "../../lib/enquiry";
+import { paths, productUrl } from "../../routes/paths";
 
 /** Abbreviate material for compact display (e.g. "Stainless Steel" → "SS", "ABS" → "ABS"). */
 function compactMaterial(m: string): string {
@@ -34,59 +36,50 @@ function compactStructure(s: string): string {
 
 type ProductGridProps = {
   products: Product[];
-  onSelect: (id: string) => void;
-  onSeeAll: () => void;
   onGetQuote: (context?: EnquiryContext) => void;
+  /** Optional override for the “see all” destination (defaults to /products). */
+  seeAllTo?: string;
 };
 
 export function ProductGrid({
   products,
-  onSelect,
-  onSeeAll,
   onGetQuote,
+  seeAllTo = paths.products,
 }: ProductGridProps) {
   const visibleProducts = products.slice(0, 9);
 
   return (
     <div className="products-grid">
-      {visibleProducts.map((product) => (
-        <article
-          key={product.id}
-          className="product-card-h"
-          onClick={() => onSelect(product.id)}
-        >
-          <div className="product-card__image">
-            <img src={product.images[0]} alt={product.name} loading="lazy" decoding="async" />
-          </div>
-          <div className="product-card__body">
-            <p className="product-card__name">{product.name}</p>
-            <p className="product-card__price">
-              ₹ {product.price.toLocaleString()}{" "}
-              {product.priceUnit ?? strings.productCard.priceSuffix}
-            </p>
-            <p className="product-card__meta product-card__meta--compact">
-              {compactMaterial(product.material)}.{compactStructure(product.structure)}
-            </p>
-            <p className="product-card__meta product-card__meta--sizes">
-              {product.sizes?.length
-                ? product.sizes.join(" / ")
-                : product.size}
-            </p>
-            <button
-              type="button"
-              className="product-card__more"
-              onClick={(e) => {
-                e.stopPropagation();
-                onSelect(product.id);
-              }}
-            >
-              {strings.productCard.moreCta}
-            </button>
+      {visibleProducts.map((product) => {
+        const href = productUrl(product.id);
+
+        return (
+          <article key={product.id} className="product-card-h">
+            <Link to={href} className="product-card__link-block">
+              <div className="product-card__image">
+                <img src={product.images[0]} alt={product.name} loading="lazy" decoding="async" />
+              </div>
+              <div className="product-card__body">
+                <p className="product-card__name">{product.name}</p>
+                <p className="product-card__price">
+                  ₹ {product.price.toLocaleString()}{" "}
+                  {product.priceUnit ?? strings.productCard.priceSuffix}
+                </p>
+                <p className="product-card__meta product-card__meta--compact">
+                  {compactMaterial(product.material)}.{compactStructure(product.structure)}
+                </p>
+                <p className="product-card__meta product-card__meta--sizes">
+                  {product.sizes?.length
+                    ? product.sizes.join(" / ")
+                    : product.size}
+                </p>
+                <span className="product-card__more">{strings.productCard.moreCta}</span>
+              </div>
+            </Link>
             <div className="product-card__actions">
               <a
                 href={`tel:${strings.header.phone}`}
                 className="btn btn--ghost btn--sm product-card__call-btn"
-                onClick={(e) => e.stopPropagation()}
                 aria-label={`${strings.productCard.detailsCta} ${strings.header.phoneDisplay}`}
               >
                 <svg className="product-card__call-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
@@ -95,19 +88,19 @@ export function ProductGrid({
                 {strings.productCard.detailsCta}
               </a>
               <button
+                type="button"
                 className="btn btn--primary btn--sm"
-                onClick={(e) => {
-                  e.stopPropagation();
-                  onGetQuote({ productId: product.id, categoryId: product.categoryId });
-                }}
+                onClick={() =>
+                  onGetQuote({ productId: product.id, categoryId: product.categoryId })
+                }
               >
                 {strings.productCard.quoteCta}
               </button>
             </div>
-          </div>
-        </article>
-      ))}
-      <button className="product-card-h product-card--cta" onClick={onSeeAll}>
+          </article>
+        );
+      })}
+      <Link to={seeAllTo} className="product-card-h product-card--cta">
         <div className="product-card__image product-card__image--cta">
           <span className="product-card__cta-icon">→</span>
         </div>
@@ -117,7 +110,7 @@ export function ProductGrid({
             {strings.productCard.seeAllSubtitle}
           </p>
         </div>
-      </button>
+      </Link>
     </div>
   );
 }

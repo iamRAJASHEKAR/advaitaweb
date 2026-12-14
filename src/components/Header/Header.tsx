@@ -80,7 +80,7 @@ export function Header({
       );
     }
     return map;
-  }, [productDetailMenu?.categories, productDetailMenu?.allProducts]);
+  }, [productDetailMenu]);
 
   const toggleCategory = (categoryId: string) => {
     setExpandedCategories((prev) => {

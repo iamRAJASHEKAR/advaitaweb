@@ -1,14 +1,25 @@
+/**
+ * Route SEO resolver.
+ * - Static pages: defined once in `staticRouteSeo`
+ * - Kitchen landers: derived from kitchenLandingPages (title/description/keywords/ogImage)
+ * - BMW landers: derived from seoRoutesData
+ * - Products / categories: derived from catalog via getProductSeo / getCategorySeo
+ */
 import { catalogData } from "../comms/comms";
-import { strings } from "../comms/strings";
+import { kitchenLandingPageList } from "../comms/kitchenLandingPages";
 import { bioMedicalSeoRoutes } from "../comms/seoRoutesData";
+import { strings } from "../comms/strings";
 import { categoryUrl, paths, productUrl } from "../routes/paths";
-import { siteMeta } from "./siteMeta";
+import { siteMeta, siteUrl } from "./siteMeta";
 
 export type RouteSeo = {
   title: string;
   description: string;
   path: string;
   keywords?: string;
+  imageUrl?: string;
+  /** e.g. "noindex, nofollow" for 404 pages */
+  robots?: string;
 };
 
 const legalName = strings.company.legalName;
@@ -45,11 +56,13 @@ export function getCategorySeo(categoryId: string): RouteSeo | null {
   };
 }
 
-export const routeSeo: Record<string, RouteSeo> = {
+/** Pages that are not owned by lander/catalog content modules. */
+const staticRouteSeo: Record<string, RouteSeo> = {
   [paths.home]: {
     title: siteMeta.title,
     description: siteMeta.description,
     path: paths.home,
+    keywords: siteMeta.keywords,
   },
   [paths.privacyPolicy]: {
     title: `Privacy Policy | ${legalName}`,
@@ -92,94 +105,59 @@ export const routeSeo: Record<string, RouteSeo> = {
       "Bio medical waste solutions — color-coded waste bins, foot-pedal biohazard containers, and hospital-grade disposal units. Wholesale pricing from Bengaluru.",
     path: paths.bioMedicalWasteSolutions,
   },
-  ...Object.fromEntries(
-    bioMedicalSeoRoutes.map((route) => [
-      route.path,
-      {
-        title: route.title,
-        description: route.description,
-        path: route.path,
-        keywords: route.keywords,
-      } satisfies RouteSeo,
-    ]),
-  ),
   [paths.commercialKitchenSolutions]: {
     title: "Commercial Kitchen Equipment & Cutlery Supplier | Advaita Hygiene Solutions",
     description:
       "Kitchen equipment & cutlery for Bangalore / Bengaluru hotels and canteens, plus pan-India wholesale. SS tables, sinks, utilities and tableware. Get a quote.",
     path: paths.commercialKitchenSolutions,
-  },
-  [paths.commercialKitchenEquipmentBengaluru]: {
-    title:
-      "Commercial Kitchen Equipment Supplier Bengaluru | SS Work Tables, Sinks & Racks | Advaita Hygiene Solutions",
-    description:
-      "Commercial kitchen equipment supplier in Bangalore / Bengaluru — stainless steel work tables, sinks, racks, trolleys and cabinets for hotels, restaurants and institutions. Wholesale B2B quotes; pan-India dispatch on confirmed orders.",
-    path: paths.commercialKitchenEquipmentBengaluru,
-  },
-  [paths.stainlessSteelKitchenEquipmentBengaluru]: {
-    title:
-      "Stainless Steel Kitchen Equipment Supplier Bengaluru | SS304 Tables, Sinks & Racks | Advaita Hygiene Solutions",
-    description:
-      "Stainless steel kitchen equipment supplier in Bangalore / Bengaluru — SS304-focused work tables, sinks, racks, trolleys and custom pieces for commercial kitchens. Wholesale B2B quotes for hotels, restaurants and institutions; pan-India dispatch.",
-    path: paths.stainlessSteelKitchenEquipmentBengaluru,
-  },
-  [paths.customCommercialKitchenEquipment]: {
-    title:
-      "Custom Commercial Kitchen Equipment Bengaluru | Custom SS Tables, Sinks & Workstations | Advaita Hygiene Solutions",
-    description:
-      "Custom commercial kitchen equipment in Bangalore / Bengaluru and pan-India — custom stainless work tables, sinks, workstations and cabinets coordinated against your drawings. B2B quotes for hotels, restaurants and institutions.",
-    path: paths.customCommercialKitchenEquipment,
-  },
-  [paths.hotelKitchenEquipmentBengaluru]: {
-    title:
-      "Hotel Kitchen Equipment Supplier Bengaluru | Stainless Equipment, Utensils & Accessories | Advaita Hygiene Solutions",
-    description:
-      "Hotel kitchen equipment supplier in Bangalore / Bengaluru — stainless equipment, kitchen utensils, GN pans and accessories for hotels, resorts and banquet kitchens. Wholesale B2B quotes; pan-India dispatch on confirmed orders.",
-    path: paths.hotelKitchenEquipmentBengaluru,
-  },
-  [paths.stainlessSteelCutlerySupplierBengaluru]: {
-    title:
-      "Stainless Steel Cutlery Supplier Bengaluru | Hotel Spoons, Forks & Knives | Advaita Hygiene Solutions",
-    description:
-      "Stainless steel cutlery supplier in Bangalore / Bengaluru — bulk spoons, forks, knives and hotel tableware for hotels, restaurants and institutions. Wholesale B2B quotes; pan-India dispatch on confirmed orders.",
-    path: paths.stainlessSteelCutlerySupplierBengaluru,
-  },
-  [paths.hotelGlasswareSupplierBengaluru]: {
-    title:
-      "Hotel Glassware Supplier Bengaluru | Restaurant Tumblers & Drinking Glasses | Advaita Hygiene Solutions",
-    description:
-      "Hotel glassware supplier in Bangalore / Bengaluru for wholesale tumblers, drinking glasses, juice glasses, serving glassware and stainless tumblers. Bulk quotes for hotels, restaurants and institutions; pan-India dispatch on confirmed orders.",
-    path: paths.hotelGlasswareSupplierBengaluru,
-  },
-  [paths.commercialKitchenUtilityEquipment]: {
-    title:
-      "Commercial Kitchen Utility Equipment Supplier Bengaluru | GN Pans, Containers, Trays & Bins | Advaita Hygiene Solutions",
-    description:
-      "Commercial kitchen utility equipment supplier in Bangalore / Bengaluru — food containers, GN pans, trays, bins and trolleys for hotels, restaurants and institutions. Wholesale B2B quotes; pan-India dispatch on confirmed orders.",
-    path: paths.commercialKitchenUtilityEquipment,
-  },
-  [paths.commercialDishwasherSupplierBengaluru]: {
-    title:
-      "Commercial Dishwasher Supplier Bengaluru | Hotel & Restaurant Dishwashing Equipment | Advaita Hygiene Solutions",
-    description:
-      "Commercial dishwasher supplier in Bangalore / Bengaluru — dishwashing machine and glass washer enquiries for hotels, restaurants and institutions, plus dishwashing tables and wash-area support. Specs confirmed at quotation; pan-India options.",
-    path: paths.commercialDishwasherSupplierBengaluru,
-  },
-  [paths.spoonSterilizerSupplierBengaluru]: {
-    title:
-      "Spoon Sterilizer Supplier Bengaluru | Commercial Cutlery Sterilizer for Hotels & Restaurants | Advaita Hygiene Solutions",
-    description:
-      "Spoon sterilizer supplier in Bangalore / Bengaluru — commercial spoon and cutlery sterilizer enquiries for hotels, restaurants, hospitals and canteens, with stainless cutlery supply. Units confirmed at quotation; pan-India options.",
-    path: paths.spoonSterilizerSupplierBengaluru,
-  },
-  [paths.commercialKitchenUtensilsSupplier]: {
-    title:
-      "Commercial Kitchen Utensils Supplier Bengaluru | Ladles, GN Pans & Serving Tools | Advaita Hygiene Solutions",
-    description:
-      "Commercial kitchen utensils supplier in Bangalore / Bengaluru — stainless ladles, GN pans, containers, serving utensils and kitchen accessories for hotels, restaurants and caterers. Wholesale B2B quotes; pan-India dispatch on confirmed orders.",
-    path: paths.commercialKitchenUtensilsSupplier,
+    keywords:
+      "cutlery supplier in Bangalore, cutlery supplier in Bengaluru, commercial kitchen equipment supplier in Bangalore, kitchen equipment supplier Bengaluru, kitchen utility products supplier Bangalore, stainless steel cutlery Bangalore, SS304 kitchen work table, commercial kitchen sinks, hotel tableware supplier Bangalore, wholesale kitchen equipment Bengaluru",
+    imageUrl: `${siteUrl}/images/commercial-kitchen/ss-kitchen-equipment.jpg`,
   },
 };
+
+const kitchenLanderSeo: Record<string, RouteSeo> = Object.fromEntries(
+  kitchenLandingPageList.map((page) => [
+    page.path,
+    {
+      title: page.title,
+      description: page.description,
+      path: page.path,
+      keywords: page.keywords,
+      imageUrl: `${siteUrl}${page.ogImage}`,
+    } satisfies RouteSeo,
+  ]),
+);
+
+const bioMedicalLanderSeo: Record<string, RouteSeo> = Object.fromEntries(
+  bioMedicalSeoRoutes.map((route) => [
+    route.path,
+    {
+      title: route.title,
+      description: route.description,
+      path: route.path,
+      keywords: route.keywords,
+    } satisfies RouteSeo,
+  ]),
+);
+
+/** Combined lookup for static + lander routes (products/categories resolved dynamically). */
+export const routeSeo: Record<string, RouteSeo> = {
+  ...staticRouteSeo,
+  ...kitchenLanderSeo,
+  ...bioMedicalLanderSeo,
+};
+
+export function getNotFoundSeo(pathname: string): RouteSeo {
+  const normalized = pathname.replace(/\/$/, "") || paths.home;
+  return {
+    title: `Page not found | ${legalName}`,
+    description:
+      "This page could not be found. Browse wholesale hygiene products or contact Advaita Hygiene Solutions in Bengaluru.",
+    path: normalized,
+    robots: "noindex, nofollow",
+  };
+}
 
 export function getRouteSeo(pathname: string): RouteSeo {
   const normalized = pathname.replace(/\/$/, "") || paths.home;
@@ -188,31 +166,23 @@ export function getRouteSeo(pathname: string): RouteSeo {
     return routeSeo[normalized];
   }
 
+  // Dedicated product HTML pages (e.g. bio-medical-waste-bin.html)
+  const dedicatedProduct = catalogData.products.find(
+    (product) => productUrl(product.id) === normalized,
+  );
+  if (dedicatedProduct) {
+    return getProductSeo(dedicatedProduct.id) ?? getNotFoundSeo(normalized);
+  }
+
   const productMatch = normalized.match(/^\/product\/([^/]+)$/);
   if (productMatch) {
-    return (
-      getProductSeo(productMatch[1]) ?? {
-        title: siteMeta.title,
-        description: siteMeta.description,
-        path: normalized,
-      }
-    );
+    return getProductSeo(productMatch[1]) ?? getNotFoundSeo(normalized);
   }
 
   const categoryMatch = normalized.match(/^\/category\/([^/]+)$/);
   if (categoryMatch) {
-    return (
-      getCategorySeo(categoryMatch[1]) ?? {
-        title: siteMeta.title,
-        description: siteMeta.description,
-        path: normalized,
-      }
-    );
+    return getCategorySeo(categoryMatch[1]) ?? getNotFoundSeo(normalized);
   }
 
-  return {
-    title: siteMeta.title,
-    description: siteMeta.description,
-    path: normalized,
-  };
+  return getNotFoundSeo(normalized);
 }

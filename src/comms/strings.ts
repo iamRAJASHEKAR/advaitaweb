@@ -379,6 +379,7 @@ export const strings = {
     featuresTitle: "Features",
     interestedCta: "Yes! I am interested",
     browseMore: "Browse More Products",
+    viewFullPage: "View product page",
     specLabels: {
       capacity: "Capacity",
       material: "Material",

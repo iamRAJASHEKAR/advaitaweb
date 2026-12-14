@@ -6,8 +6,11 @@
   "scripts": {
     "dev": "node ./scripts/clear-vite-cache.mjs && vite --force",
     "dev:fresh": "node ./scripts/clear-vite-cache.mjs && vite --force",
+    "validate-content": "tsx scripts/validate-content.ts",
+    "prebuild": "npm run validate-content",
     "build": "vite build",
     "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
     "optimize-images": "node scripts/optimize-images.mjs --delete-originals",
     "preview": "vite preview --force"
   },
@@ -15,10 +18,12 @@
     "@supabase/supabase-js": "^2.105.4",
     "react": "^19.2.0",
     "react-dom": "^19.2.0",
-    "react-router-dom": "^7.13.0"
+    "react-router-dom": "^7.13.0",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@eslint/js": "^9.39.1",
+    "@types/node": "^26.6.12",
     "@types/react": "^19.2.5",
     "@types/react-dom": "^19.2.3",
     "@vitejs/plugin-react": "^5.1.1",
@@ -27,7 +32,9 @@
     "eslint-plugin-react-refresh": "^0.4.24",
     "globals": "^16.5.0",
     "sharp": "^0.35.6",
+    "tsx": "^4.23.16",
     "typescript": "^5.9.3",
+    "typescript-eslint": "^8.75.0",
     "vite": "npm:rolldown-vite@7.2.5"
   },
   "overrides": {

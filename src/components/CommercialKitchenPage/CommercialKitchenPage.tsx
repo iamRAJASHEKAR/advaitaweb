@@ -7,13 +7,10 @@ import "../IndustriesSection/IndustriesSection.css";
 import "../ClosingCtaSection/ClosingCtaSection.css";
 import { strings } from "../../comms/strings";
 import { paths, categoryUrl } from "../../routes/paths";
-import { getRouteSeo } from "../../seo/pageSeo";
-import { usePageSeo } from "../../seo/usePageSeo";
 import {
   commercialKitchenFaqs,
   useCommercialKitchenJsonLd,
 } from "../../seo/useCommercialKitchenJsonLd";
-import { siteUrl } from "../../seo/siteMeta";
 import { buildWhatsAppUrl } from "../../lib/whatsapp";
 import slideCommercialImg from "../../assets/cutlery-commercial.webp";
 import slideProfessionalImg from "../../assets/cutlery-proffesiona.webp";
@@ -219,13 +216,7 @@ function categoryWhatsAppUrl(interest: string) {
 }
 
 export function CommercialKitchenPage({ onEnquire }: CommercialKitchenPageProps) {
-  const pageSeo = getRouteSeo(paths.commercialKitchenSolutions);
-  usePageSeo({
-    ...pageSeo,
-    keywords:
-      "cutlery supplier in Bangalore, cutlery supplier in Bengaluru, commercial kitchen equipment supplier in Bangalore, kitchen equipment supplier Bengaluru, kitchen utility products supplier Bangalore, stainless steel cutlery Bangalore, SS304 kitchen work table, commercial kitchen sinks, hotel tableware supplier Bangalore, wholesale kitchen equipment Bengaluru",
-    imageUrl: `${siteUrl}/images/commercial-kitchen/ss-kitchen-equipment.jpg`,
-  });
+  // Title/description/keywords/og:image come from App via getRouteSeo.
   useCommercialKitchenJsonLd();
 
   const whatsappUrl = buildWhatsAppUrl("Kitchen equipment");

@@ -37,7 +37,9 @@ export function ComingSoonPage() {
   const [targetEndTime, setTargetEndTime] = useState(() => Date.now() + MS_24H);
   const targetEndRef = useRef(targetEndTime);
 
-  targetEndRef.current = targetEndTime;
+  useEffect(() => {
+    targetEndRef.current = targetEndTime;
+  }, [targetEndTime]);
 
   useEffect(() => {
     const t = setInterval(() => {

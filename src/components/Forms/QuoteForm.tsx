@@ -2,20 +2,20 @@ import { useState } from "react";
 import "./Forms.css";
 import { strings } from "../../comms/strings";
 import type { EnquiryContext } from "../../lib/enquiry";
+import {
+  INVALID_MOBILE_MESSAGE,
+  isValidIndianMobile,
+  normalizePhone,
+} from "../../lib/phone";
 import { submitProjectInterest } from "../../lib/supabaseClient";
 import { FormLeadConsent } from "../FormLeadConsent/FormLeadConsent";
-import {
-  EnquiryCategoryProductFields,
-  resolveEnquirySelection,
-} from "./EnquiryCategoryProductFields";
+import { resolveEnquirySelection } from "../../lib/enquiry";
+import { EnquiryCategoryProductFields } from "./EnquiryCategoryProductFields";
 
 type FormProps = {
   onClose: () => void;
   initial?: EnquiryContext;
 };
-
-const normalizePhone = (value: string) => value.replace(/[()\s-]/g, "");
-const phoneRegex = /^(?:\+91|91)?[6-9]\d{9}$/;
 
 export function QuoteForm({ onClose, initial }: FormProps) {
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -44,8 +44,8 @@ export function QuoteForm({ onClose, initial }: FormProps) {
       return;
     }
 
-    if (!phoneRegex.test(normalizedPhone)) {
-      setError("Enter a valid 10-digit mobile number.");
+    if (!isValidIndianMobile(normalizedPhone)) {
+      setError(INVALID_MOBILE_MESSAGE);
       setIsSubmitting(false);
       return;
     }

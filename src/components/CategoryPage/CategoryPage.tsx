@@ -12,7 +12,8 @@ import "./CategoryPage.css";
 import type { Product, ProductCategory } from "../../comms/types";
 import { strings } from "../../comms/strings";
 import type { EnquiryContext } from "../../lib/enquiry";
-import { categoryProductUrl, categoryUrl } from "../../routes/paths";
+import { categoryProductUrl, categoryUrl, productUrl } from "../../routes/paths";
+import { NotFoundPage } from "../NotFoundPage/NotFoundPage";
 import { ProductDetailsPanel } from "../ProductDetailsPanel/ProductDetailsPanel";
 import { ProductMobileCard } from "./ProductMobileCard";
 import { ProductMobileDetail } from "./ProductMobileDetail";
@@ -264,6 +265,7 @@ export function CategoryPage({
     scrollContentToTop();
   };
 
+  // Keep selection in ?product= for category UI only — not the canonical product URL.
   const selectProduct = (targetCategoryId: string, productId: string) => {
     setExpandedCategoryId(targetCategoryId);
 
@@ -296,7 +298,7 @@ export function CategoryPage({
   };
 
   if (!category) {
-    return null;
+    return <NotFoundPage resourceLabel="category" />;
   }
 
   return (
@@ -412,6 +414,7 @@ export function CategoryPage({
                       onGetQuote={onGetQuote}
                       titleAs="h2"
                       titleAboveImage
+                      fullPageHref={productUrl(product.id)}
                       className="category-page__product-layout"
                     />
                   </div>
@@ -444,6 +447,7 @@ export function CategoryPage({
           product={mobileDetailProduct}
           onClose={closeMobileDetail}
           onGetQuote={onGetQuote}
+          fullPageHref={productUrl(mobileDetailProduct.id)}
         />
       )}
 

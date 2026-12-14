@@ -1,8 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { catalogData } from "../../comms/comms";
 import { strings } from "../../comms/strings";
-import type { EnquiryContext, EnquirySelection } from "../../lib/enquiry";
-import { emptyEnquirySelection } from "../../lib/enquiry";
+import type { EnquiryContext } from "../../lib/enquiry";
 
 type EnquiryCategoryProductFieldsProps = {
   initial?: EnquiryContext;
@@ -10,26 +9,6 @@ type EnquiryCategoryProductFieldsProps = {
   /** Contact form uses floating labels; quote modal uses plain labels. */
   variant?: "floating" | "plain";
 };
-
-export function resolveEnquirySelection(
-  categoryId: string,
-  productId: string,
-): EnquirySelection {
-  if (!categoryId && !productId) {
-    return emptyEnquirySelection();
-  }
-
-  const product = catalogData.products.find((item) => item.id === productId);
-  const resolvedCategoryId = product?.categoryId || categoryId;
-  const category = catalogData.categories.find((item) => item.id === resolvedCategoryId);
-
-  return {
-    categoryId: resolvedCategoryId || "",
-    productId: product?.id || "",
-    category: category?.name ?? "",
-    product: product?.name ?? "",
-  };
-}
 
 export function EnquiryCategoryProductFields({
   initial,

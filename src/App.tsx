@@ -1,9 +1,8 @@
 import { useState, useEffect } from "react";
 import { Routes, Route, Navigate, useNavigate, useParams, useLocation } from "react-router-dom";
 import "./App.css";
-import { catalogData, catalogUrl } from "./comms/comms";
+import { catalogData } from "./comms/comms";
 import { strings } from "./comms/strings";
-import type { Product } from "./comms/types";
 import { Header } from "./components/Header/Header";
 import { HeroSlider } from "./components/HeroSlider/HeroSlider";
 import { CategoryGridSection } from "./components/CategoryGridSection/CategoryGridSection";
@@ -12,6 +11,7 @@ import { ProductsPage } from "./components/ProductsPage/ProductsPage";
 import { IndustriesSection } from "./components/IndustriesSection/IndustriesSection";
 import { ProductDetailPage } from "./components/ProductDetailPage/ProductDetailPage";
 import { ComingSoonPage } from "./components/ComingSoonPage/ComingSoonPage";
+import { NotFoundPage } from "./components/NotFoundPage/NotFoundPage";
 import { PrivacyPolicyPage } from "./components/PrivacyPolicyPage/PrivacyPolicyPage";
 import { AboutUsPage } from "./components/AboutUsPage/AboutUsPage";
 import { ContactPage } from "./components/ContactPage/ContactPage";
@@ -26,9 +26,14 @@ import { QuoteForm } from "./components/Forms/QuoteForm";
 import { CommercialKitchenPage } from "./components/CommercialKitchenPage/CommercialKitchenPage";
 import { KitchenSeoLandingPage } from "./components/KitchenSeoLandingPage/KitchenSeoLandingPage";
 import { BioMedicalSeoPage } from "./components/BioMedicalSeoPage/BioMedicalSeoPage";
-import { paths, categoryUrl, categoryProductUrl } from "./routes/paths";
-import { kitchenLandingPageList } from "./comms/kitchenLandingPages";
-import { bioMedicalSeoRoutes } from "./comms/seoRoutesData";
+import { paths, categoryUrl, productUrl } from "./routes/paths";
+import {
+  getDedicatedProductRoutes,
+  getRedirectRoutes,
+  getRoutesByPageType,
+  isComingSoonPath,
+  isProductDetailPath,
+} from "./routes/registry";
 import { getRouteSeo } from "./seo/pageSeo";
 import { usePageSeo } from "./seo/usePageSeo";
 import type { EnquiryContext } from "./lib/enquiry";
@@ -47,22 +52,16 @@ function ProductPage({ onGetQuote, productId: fixedProductId }: ProductPageProps
     ? catalogData.products.find((p) => p.id === id) ?? null
     : null;
 
-  useEffect(() => {
-    if (!id || !product) {
-      navigate("/", { replace: true });
-    }
-  }, [id, product, navigate]);
-
   if (!id || !product) {
-    return null;
+    return <NotFoundPage resourceLabel="product" />;
   }
 
   const relatedProducts = catalogData.products
     .filter((p) => p.categoryId === product.categoryId && p.id !== product.id)
     .slice(0, 3);
 
-  const handleSelectProduct = (productId: string) => {
-    navigate(categoryProductUrl(product.categoryId, productId), { replace: true });
+  const handleSelectProduct = (relatedProductId: string) => {
+    navigate(productUrl(relatedProductId));
     window.scrollTo(0, 0);
   };
 
@@ -110,12 +109,14 @@ function App() {
     setShowQuoteModal(false);
     setEnquiryContext({});
   };
-  const isProductPage =
-    location.pathname.startsWith("/product/") ||
-    location.pathname === paths.bioMedicalWasteBin;
-  const isComingSoonPage = location.pathname === "/coming-soon";
+  const isProductPage = isProductDetailPath(location.pathname);
+  const isComingSoonPage = isComingSoonPath(location.pathname);
   const [showScrollTop, setShowScrollTop] = useState(false);
   const pageSeo = getRouteSeo(location.pathname);
+  const kitchenLanderRoutes = getRoutesByPageType("kitchen-lander");
+  const bmwLanderRoutes = getRoutesByPageType("bmw-lander");
+  const redirectRoutes = getRedirectRoutes();
+  const dedicatedProductRoutes = getDedicatedProductRoutes();
 
   usePageSeo(pageSeo);
 
@@ -145,12 +146,8 @@ function App() {
   const handleProductClick = (productId: string) => {
     const product = catalogData.products.find((p) => p.id === productId);
     if (!product) return;
-    navigate(categoryProductUrl(product.categoryId, productId));
+    navigate(productUrl(productId));
     window.scrollTo(0, 0);
-  };
-
-  const handleSeeAllProducts = () => {
-    window.open(catalogUrl, "_blank", "noopener,noreferrer");
   };
 
   const handleNavToSection = (sectionId: string) => {
@@ -189,10 +186,6 @@ function App() {
                   categories={catalogData.categories.filter(
                     (category) => category.id !== "chemicals",
                   )}
-                  onSelectCategory={(categoryId) => {
-                    navigate(categoryUrl(categoryId));
-                    window.scrollTo(0, 0);
-                  }}
                 />
                 <WhyChooseSection differentiators={catalogData.differentiators} />
                 <TrustSection metrics={catalogData.trustMetrics} />
@@ -202,19 +195,20 @@ function App() {
           />
           <Route
             path="/product/:id"
-            element={
-              <ProductPage onGetQuote={openQuoteModal} />
-            }
+            element={<ProductPage onGetQuote={openQuoteModal} />}
           />
-          <Route
-            path={paths.bioMedicalWasteBin}
-            element={
-              <ProductPage
-                productId="bio-medical-waste-bin"
-                onGetQuote={openQuoteModal}
-              />
-            }
-          />
+          {dedicatedProductRoutes.map((route) => (
+            <Route
+              key={route.id}
+              path={route.path}
+              element={
+                <ProductPage
+                  productId={route.productId}
+                  onGetQuote={openQuoteModal}
+                />
+              }
+            />
+          ))}
           <Route
             path={paths.bioMedicalWasteSolutions}
             element={
@@ -224,13 +218,13 @@ function App() {
               />
             }
           />
-          {bioMedicalSeoRoutes.map((route) => (
+          {bmwLanderRoutes.map((route) => (
             <Route
               key={route.id}
               path={route.path}
               element={
                 <BioMedicalSeoPage
-                  routeId={route.id}
+                  routeId={route.landerId}
                   onGetQuote={() => setShowQuoteModal(true)}
                 />
               }
@@ -238,26 +232,27 @@ function App() {
           ))}
           <Route
             path={paths.commercialKitchenSolutions}
-            element={
-              <CommercialKitchenPage onEnquire={openQuoteModal} />
-            }
+            element={<CommercialKitchenPage onEnquire={openQuoteModal} />}
           />
-          {kitchenLandingPageList.map((page) => (
+          {kitchenLanderRoutes.map((route) => (
             <Route
-              key={page.id}
-              path={page.path}
+              key={route.id}
+              path={route.path}
               element={
                 <KitchenSeoLandingPage
-                  pageId={page.id}
+                  pageId={route.landerId!}
                   onEnquire={openQuoteModal}
                 />
               }
             />
           ))}
-          <Route
-            path="/category/commercial-kitchen-solutions"
-            element={<Navigate to={paths.commercialKitchenSolutions} replace />}
-          />
+          {redirectRoutes.map((route) => (
+            <Route
+              key={route.id}
+              path={route.path}
+              element={<Navigate to={route.redirectTo!} replace />}
+            />
+          ))}
           <Route
             path="/category/:id"
             element={
@@ -274,30 +269,20 @@ function App() {
               <ProductsPage
                 categories={catalogData.categories}
                 products={catalogData.products}
-                onSelectProduct={handleProductClick}
-                onSelectCategory={(categoryId) => {
-                  navigate(categoryUrl(categoryId));
-                  window.scrollTo(0, 0);
-                }}
               />
             }
           />
-          <Route path="/about" element={<AboutUsPage />} />
-          <Route path="/contact" element={<ContactPage />} />
+          <Route path={paths.about} element={<AboutUsPage />} />
+          <Route path={paths.contact} element={<ContactPage />} />
           <Route path={paths.privacyPolicy} element={<PrivacyPolicyPage />} />
-          <Route path="/privacypolicy" element={<Navigate to={paths.privacyPolicy} replace />} />
           <Route path={paths.termsAndConditions} element={<TermsOfServicePage />} />
-          <Route path="/terms" element={<Navigate to={paths.termsAndConditions} replace />} />
           <Route path="/coming-soon" element={<ComingSoonPage />} />
+          <Route path="*" element={<NotFoundPage />} />
         </Routes>
       </main>
 
       {!isComingSoonPage && (
-        <Footer
-          onHome={() => goTo("/")}
-          onCatalog={handleSeeAllProducts}
-          onProducts={() => goTo(paths.products)}
-        />
+        <Footer />
       )}
 
       {!isComingSoonPage && (
