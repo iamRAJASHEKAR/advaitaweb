@@ -1,4 +1,5 @@
 import { useState, useMemo, useEffect, useRef } from "react";
+import { useLocation } from "react-router-dom";
 import "./Header.css";
 import logo from "../../assets/advaitnewlogo.webp";
 import { strings } from "../../comms/strings";
@@ -10,6 +11,8 @@ export type ProductDetailMenuConfig = {
   currentProductId: string;
   onSelectProduct: (id: string) => void;
 };
+
+type HomeSectionId = "why-ahs" | "process" | "solutions" | null;
 
 type HeaderProps = {
   onHome: () => void;
@@ -29,9 +32,11 @@ export function Header({
   onSelectProduct,
   productDetailMenu = null,
 }: HeaderProps) {
+  const location = useLocation();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [expandedCategories, setExpandedCategories] = useState<Set<string>>(() => new Set());
+  const [activeHomeSection, setActiveHomeSection] = useState<HomeSectionId>(null);
 
   useEffect(() => {
     if (productDetailMenu?.currentProductId && productDetailMenu?.allProducts) {
@@ -41,8 +46,24 @@ export function Header({
       }
     }
   }, [productDetailMenu?.currentProductId, productDetailMenu?.allProducts]);
+
+  useEffect(() => {
+    if (location.pathname !== "/") {
+      setActiveHomeSection(null);
+    }
+  }, [location.pathname]);
+
   const [searchQuery, setSearchQuery] = useState("");
   const searchPanelRef = useRef<HTMLDivElement>(null);
+
+  const isProductsActive =
+    location.pathname === "/products" ||
+    location.pathname.startsWith("/category/") ||
+    location.pathname.startsWith("/product/") ||
+    (location.pathname === "/" && activeHomeSection === "solutions");
+  const isContactActive = location.pathname === "/contact";
+  const isWhyActive = location.pathname === "/" && activeHomeSection === "why-ahs";
+  const isProcessActive = location.pathname === "/" && activeHomeSection === "process";
 
   useEffect(() => {
     if (!searchOpen) return;
@@ -99,11 +120,19 @@ export function Header({
 
   const handleNavProducts = () => {
     closeMenu();
+    setActiveHomeSection("solutions");
     onNavToSection("solutions");
+  };
+
+  const handleNavSection = (sectionId: "why-ahs" | "process") => {
+    closeMenu();
+    setActiveHomeSection(sectionId);
+    onNavToSection(sectionId);
   };
 
   const handleNavContactUs = () => {
     closeMenu();
+    setActiveHomeSection(null);
     onContactUs();
   };
 
@@ -123,13 +152,18 @@ export function Header({
         <div className="header__utility-inner">
           <div className="header__utility-contact">
             <a className="header__utility-link" href={`tel:${strings.header.phone}`}>
-              {strings.header.phoneDisplay}
+              <svg className="header__utility-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z" />
+              </svg>
+              <span>{strings.header.phoneDisplay}</span>
             </a>
-            <span className="header__utility-sep" aria-hidden>
-              |
-            </span>
+            <span className="header__utility-sep" aria-hidden />
             <a className="header__utility-link" href={`mailto:${strings.header.mail}`}>
-              {strings.header.mail}
+              <svg className="header__utility-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+                <polyline points="22,6 12,13 2,6" />
+              </svg>
+              <span>{strings.header.mail}</span>
             </a>
           </div>
           <ul className="header__utility-social" aria-label="Social media">
@@ -185,7 +219,14 @@ export function Header({
           <span className="header__hamburger-bar" />
         </button>
 
-        <div className="brand" onClick={onHome} style={{ cursor: "pointer" }}>
+        <div
+          className="brand"
+          onClick={() => {
+            setActiveHomeSection(null);
+            onHome();
+          }}
+          style={{ cursor: "pointer" }}
+        >
           <div className="brand__mark">
             <img
               src={logo}
@@ -206,16 +247,36 @@ export function Header({
         </div>
 
         <nav className="nav header__nav-inline" aria-label="Main navigation">
-          <button type="button" className="nav__link-btn" onClick={handleNavProducts}>
+          <button
+            type="button"
+            className={`nav__link-btn${isProductsActive ? " nav__link-btn--active" : ""}`}
+            aria-current={isProductsActive ? "page" : undefined}
+            onClick={handleNavProducts}
+          >
             {strings.nav.products}
           </button>
-          <button type="button" className="nav__link-btn" onClick={() => onNavToSection("why-ahs")}>
+          <button
+            type="button"
+            className={`nav__link-btn${isWhyActive ? " nav__link-btn--active" : ""}`}
+            aria-current={isWhyActive ? "true" : undefined}
+            onClick={() => handleNavSection("why-ahs")}
+          >
             {strings.nav.why}
           </button>
-          <button type="button" className="nav__link-btn" onClick={() => onNavToSection("process")}>
+          <button
+            type="button"
+            className={`nav__link-btn${isProcessActive ? " nav__link-btn--active" : ""}`}
+            aria-current={isProcessActive ? "true" : undefined}
+            onClick={() => handleNavSection("process")}
+          >
             {strings.nav.process}
           </button>
-          <button type="button" className="nav__link-btn" onClick={handleNavContactUs}>
+          <button
+            type="button"
+            className={`nav__link-btn${isContactActive ? " nav__link-btn--active" : ""}`}
+            aria-current={isContactActive ? "page" : undefined}
+            onClick={handleNavContactUs}
+          >
             {strings.nav.contactUs}
           </button>
         </nav>
@@ -351,30 +412,32 @@ export function Header({
             </div>
           ) : (
             <nav className="header__drawer" aria-label="Mobile menu">
-              <button type="button" className="header__drawer-item" onClick={handleNavProducts}>
+              <button
+                type="button"
+                className={`header__drawer-item${isProductsActive ? " header__drawer-item--active" : ""}`}
+                onClick={handleNavProducts}
+              >
                 {strings.nav.products}
               </button>
               <button
                 type="button"
-                className="header__drawer-item"
-                onClick={() => {
-                  closeMenu();
-                  onNavToSection("why-ahs");
-                }}
+                className={`header__drawer-item${isWhyActive ? " header__drawer-item--active" : ""}`}
+                onClick={() => handleNavSection("why-ahs")}
               >
                 {strings.nav.why}
               </button>
               <button
                 type="button"
-                className="header__drawer-item"
-                onClick={() => {
-                  closeMenu();
-                  onNavToSection("process");
-                }}
+                className={`header__drawer-item${isProcessActive ? " header__drawer-item--active" : ""}`}
+                onClick={() => handleNavSection("process")}
               >
                 {strings.nav.process}
               </button>
-              <button type="button" className="header__drawer-item" onClick={handleNavContactUs}>
+              <button
+                type="button"
+                className={`header__drawer-item${isContactActive ? " header__drawer-item--active" : ""}`}
+                onClick={handleNavContactUs}
+              >
                 {strings.nav.contactUs}
               </button>
             </nav>

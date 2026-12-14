@@ -195,6 +195,15 @@ export const strings = {
   header: {
     location: "92-A, ITI HBCS Layout, Chandra Layout Extension II Stage, Chandra Layout, Bengaluru, Karnataka 560039",
     mapsUrl: "https://maps.app.goo.gl/8XNsiZeSFUDSFAfe9",
+    /** Lat/lng for Advaita Hygiene Solutions Pvt Ltd (Chandra Layout). */
+    mapLat: 12.9481523,
+    mapLng: 77.5213601,
+    /**
+     * Embed pinned to the Google Business place (not a generic address search).
+     * place id: 0x3bae3f55b216deb3:0x66896c898a92a9cf
+     */
+    mapEmbedUrl:
+      "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1555.4!2d77.5213601!3d12.9481523!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bae3f55b216deb3%3A0x66896c898a92a9cf!2sAdvaita%20hygiene%20solutions%20pvt%20ltd.!5e0!3m2!1sen!2sin!4v1!5m2!1sen!2sin",
     getDirections: "Get directions",
     phone: "+919036056006",
     phoneDisplay: "+91 90360 56006",
