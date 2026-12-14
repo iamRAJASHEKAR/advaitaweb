@@ -25,8 +25,10 @@ import { Modal } from "./components/Modal/Modal";
 import { QuoteForm } from "./components/Forms/QuoteForm";
 import { CommercialKitchenPage } from "./components/CommercialKitchenPage/CommercialKitchenPage";
 import { KitchenSeoLandingPage } from "./components/KitchenSeoLandingPage/KitchenSeoLandingPage";
+import { BioMedicalSeoPage } from "./components/BioMedicalSeoPage/BioMedicalSeoPage";
 import { paths, categoryUrl, categoryProductUrl } from "./routes/paths";
 import { kitchenLandingPageList } from "./comms/kitchenLandingPages";
+import { bioMedicalSeoRoutes } from "./comms/seoRoutesData";
 import { getRouteSeo } from "./seo/pageSeo";
 import { usePageSeo } from "./seo/usePageSeo";
 import type { EnquiryContext } from "./lib/enquiry";
@@ -216,14 +218,24 @@ function App() {
           <Route
             path={paths.bioMedicalWasteSolutions}
             element={
-              <CategoryPage
-                categoryId="bio-medical-waste-solutions"
-                categories={catalogData.categories}
-                products={catalogData.products}
-                onGetQuote={openQuoteModal}
+              <BioMedicalSeoPage
+                ranking
+                onGetQuote={() => setShowQuoteModal(true)}
               />
             }
           />
+          {bioMedicalSeoRoutes.map((route) => (
+            <Route
+              key={route.id}
+              path={route.path}
+              element={
+                <BioMedicalSeoPage
+                  routeId={route.id}
+                  onGetQuote={() => setShowQuoteModal(true)}
+                />
+              }
+            />
+          ))}
           <Route
             path={paths.commercialKitchenSolutions}
             element={

@@ -1,4 +1,12 @@
-import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import {
+  useCallback,
+  useEffect,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+  type ReactNode,
+} from "react";
 import { useParams, useNavigate, useSearchParams } from "react-router-dom";
 import "./CategoryPage.css";
 import type { Product, ProductCategory } from "../../comms/types";
@@ -28,6 +36,12 @@ type CategoryPageProps = {
   products: Product[];
   onGetQuote: (context?: EnquiryContext) => void;
   categoryId?: string;
+  /** SEO lander override — keeps shared catalogue UI, unique H1 */
+  headingOverride?: string;
+  /** SEO lander override — unique opening overview */
+  introOverride?: string;
+  /** Optional FAQ / internal-link strip below shared product UI */
+  afterContent?: ReactNode;
 };
 
 function CategoryChevron({ expanded }: { expanded: boolean }) {
@@ -48,6 +62,9 @@ export function CategoryPage({
   products,
   onGetQuote,
   categoryId: fixedCategoryId,
+  headingOverride,
+  introOverride,
+  afterContent,
 }: CategoryPageProps) {
   const { id: paramCategoryId } = useParams<{ id: string }>();
   const categoryId = fixedCategoryId ?? paramCategoryId;
@@ -300,8 +317,12 @@ export function CategoryPage({
           {categoryIcons[category.id] ?? "📦"}
         </span>
         <div>
-          <h1 className="category-page__title">{category.name}</h1>
-          <p className="category-page__tagline">{category.tagline}</p>
+          <h1 className="category-page__title">
+            {headingOverride ?? category.name}
+          </h1>
+          <p className="category-page__tagline">
+            {introOverride ?? category.tagline}
+          </p>
         </div>
       </header>
 
@@ -425,6 +446,8 @@ export function CategoryPage({
           onGetQuote={onGetQuote}
         />
       )}
+
+      {afterContent}
     </section>
   );
 }
