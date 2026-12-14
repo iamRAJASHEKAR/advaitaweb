@@ -15,9 +15,9 @@ import {
 } from "../../seo/useCommercialKitchenJsonLd";
 import { siteUrl } from "../../seo/siteMeta";
 import { buildWhatsAppUrl } from "../../lib/whatsapp";
-import slideCommercialImg from "../../assets/cutlery-commercial.jpg";
-import slideProfessionalImg from "../../assets/cutlery-proffesiona.png";
-import slideUtilityImg from "../../assets/cutlery_utility.jpg";
+import slideCommercialImg from "../../assets/cutlery-commercial.webp";
+import slideProfessionalImg from "../../assets/cutlery-proffesiona.webp";
+import slideUtilityImg from "../../assets/cutlery_utility.webp";
 
 /** List thumbnails matched to each category’s product range */
 const equipmentImg = slideCommercialImg;
@@ -25,8 +25,10 @@ const utilityImg = slideUtilityImg;
 const cutleryImg = slideProfessionalImg;
 
 type CommercialKitchenPageProps = {
-  onEnquire: () => void;
+  onEnquire: (context?: { categoryId?: string; productId?: string }) => void;
 };
+
+const kitchenEnquiryContext = { categoryId: "commercial-kitchen-solutions" } as const;
 
 /** Match home HeroSlider timing ..*/
 const HERO_INTERVAL_MS = 8000;
@@ -298,7 +300,7 @@ export function CommercialKitchenPage({ onEnquire }: CommercialKitchenPageProps)
                       <button
                         type="button"
                         className="btn btn--primary btn--lg"
-                        onClick={onEnquire}
+                        onClick={() => onEnquire(kitchenEnquiryContext)}
                         tabIndex={isActive ? 0 : -1}
                       >
                         Enquire Now
@@ -387,7 +389,11 @@ export function CommercialKitchenPage({ onEnquire }: CommercialKitchenPageProps)
                   ))}
                 </ul>
                 <div className="cks-category__actions">
-                  <button type="button" className="btn btn--ghost btn--sm" onClick={onEnquire}>
+                  <button
+                    type="button"
+                    className="btn btn--ghost btn--sm"
+                    onClick={() => onEnquire(kitchenEnquiryContext)}
+                  >
                     Request quotation
                   </button>
                   <a
@@ -458,7 +464,11 @@ export function CommercialKitchenPage({ onEnquire }: CommercialKitchenPageProps)
               options and supply requirements.
             </p>
             <div className="closing-cta">
-              <button type="button" className="btn btn--primary btn--lg" onClick={onEnquire}>
+              <button
+                type="button"
+                className="btn btn--primary btn--lg"
+                onClick={() => onEnquire(kitchenEnquiryContext)}
+              >
                 Request a Quote
               </button>
               <a

@@ -1,6 +1,7 @@
 import "./ProductGrid.css";
 import type { Product } from "../../comms/types";
 import { strings } from "../../comms/strings";
+import type { EnquiryContext } from "../../lib/enquiry";
 
 /** Abbreviate material for compact display (e.g. "Stainless Steel" → "SS", "ABS" → "ABS"). */
 function compactMaterial(m: string): string {
@@ -35,7 +36,7 @@ type ProductGridProps = {
   products: Product[];
   onSelect: (id: string) => void;
   onSeeAll: () => void;
-  onGetQuote: () => void;
+  onGetQuote: (context?: EnquiryContext) => void;
 };
 
 export function ProductGrid({
@@ -55,7 +56,7 @@ export function ProductGrid({
           onClick={() => onSelect(product.id)}
         >
           <div className="product-card__image">
-            <img src={product.images[0]} alt={product.name} />
+            <img src={product.images[0]} alt={product.name} loading="lazy" decoding="async" />
           </div>
           <div className="product-card__body">
             <p className="product-card__name">{product.name}</p>
@@ -97,7 +98,7 @@ export function ProductGrid({
                 className="btn btn--primary btn--sm"
                 onClick={(e) => {
                   e.stopPropagation();
-                  onGetQuote();
+                  onGetQuote({ productId: product.id, categoryId: product.categoryId });
                 }}
               >
                 {strings.productCard.quoteCta}

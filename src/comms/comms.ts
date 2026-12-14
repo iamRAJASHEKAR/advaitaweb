@@ -1,5 +1,5 @@
-import heroImage from "../assets/hygienehome.svg";
-import housekeepingImage from "../assets/housekeeping.svg";
+import heroImage from "../assets/hygienehome.webp";
+import housekeepingImage from "../assets/housekeeping.webp";
 import cataloguePdf from "../assets/catalogue.pdf";
 import catalogJson from "./catalog.json";
 import type {
@@ -12,20 +12,6 @@ import type {
   TrustMetric,
 } from "./types";
 import { assets } from "../assets/assets";
-
-const productImages = import.meta.glob("../assets/product-*.svg", {
-  eager: true,
-  as: "url",
-});
-
-const getProductImage = (id: string) => {
-  const key = `../assets/product-${id}.svg`;
-  const image = productImages[key];
-  if (typeof image === "string") {
-    return image;
-  }
-  return heroImage;
-};
 
 const heroImages: Record<string, string> = {
   hero: heroImage,
@@ -63,7 +49,7 @@ export const catalogData = {
       ...product,
       images: product.imagename
         ? assets[product.imagename]
-        : [getProductImage(product.id)],
+        : [heroImage],
       thumb: product.thumbname
         ? assets[product.thumbname][0]
         : undefined,

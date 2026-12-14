@@ -47,6 +47,8 @@ export function CallbackForm({ onClose }: FormProps) {
         name,
         phone: normalizedPhone,
         project_name: "Callback Request",
+        category: "",
+        product: "",
         message: [
           preferredTime ? `Preferred time: ${preferredTime}` : "",
           requirement ? `Requirement: ${requirement}` : "",

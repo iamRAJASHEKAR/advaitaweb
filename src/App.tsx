@@ -31,10 +31,11 @@ import { kitchenLandingPageList } from "./comms/kitchenLandingPages";
 import { bioMedicalSeoRoutes } from "./comms/seoRoutesData";
 import { getRouteSeo } from "./seo/pageSeo";
 import { usePageSeo } from "./seo/usePageSeo";
+import type { EnquiryContext } from "./lib/enquiry";
 import { buildWhatsAppUrl, whatsappTopicFromPath } from "./lib/whatsapp";
 
 type ProductPageProps = {
-  onGetQuote: () => void;
+  onGetQuote: (context?: EnquiryContext) => void;
   productId?: string;
 };
 
@@ -82,8 +83,33 @@ function ProductPage({ onGetQuote, productId: fixedProductId }: ProductPageProps
 
 function App() {
   const [showQuoteModal, setShowQuoteModal] = useState(false);
+  const [enquiryContext, setEnquiryContext] = useState<EnquiryContext>({});
   const navigate = useNavigate();
   const location = useLocation();
+
+  const openQuoteModal = (context?: EnquiryContext) => {
+    const params = new URLSearchParams(location.search);
+    const urlProductId = params.get("product") || undefined;
+    const categoryMatch = location.pathname.match(/^\/category\/([^/]+)/);
+    const urlCategoryId = categoryMatch?.[1];
+
+    const productId = context?.productId || urlProductId;
+    const product = productId
+      ? catalogData.products.find((item) => item.id === productId)
+      : undefined;
+
+    setEnquiryContext({
+      productId: product?.id || context?.productId,
+      categoryId:
+        context?.categoryId || product?.categoryId || urlCategoryId || undefined,
+    });
+    setShowQuoteModal(true);
+  };
+
+  const closeQuoteModal = () => {
+    setShowQuoteModal(false);
+    setEnquiryContext({});
+  };
   const isProductPage =
     location.pathname.startsWith("/product/") ||
     location.pathname === paths.bioMedicalWasteBin;
@@ -156,7 +182,7 @@ function App() {
               <>
                 <HeroSlider
                   slides={catalogData.heroSlides}
-                  onPrimaryCta={() => setShowQuoteModal(true)}
+                  onPrimaryCta={() => openQuoteModal()}
                 />
                 <IndustriesSection industries={catalogData.industries} />
                 <CategoryGridSection
@@ -177,7 +203,7 @@ function App() {
           <Route
             path="/product/:id"
             element={
-              <ProductPage onGetQuote={() => setShowQuoteModal(true)} />
+              <ProductPage onGetQuote={openQuoteModal} />
             }
           />
           <Route
@@ -185,7 +211,7 @@ function App() {
             element={
               <ProductPage
                 productId="bio-medical-waste-bin"
-                onGetQuote={() => setShowQuoteModal(true)}
+                onGetQuote={openQuoteModal}
               />
             }
           />
@@ -213,7 +239,7 @@ function App() {
           <Route
             path={paths.commercialKitchenSolutions}
             element={
-              <CommercialKitchenPage onEnquire={() => setShowQuoteModal(true)} />
+              <CommercialKitchenPage onEnquire={openQuoteModal} />
             }
           />
           {kitchenLandingPageList.map((page) => (
@@ -223,7 +249,7 @@ function App() {
               element={
                 <KitchenSeoLandingPage
                   pageId={page.id}
-                  onEnquire={() => setShowQuoteModal(true)}
+                  onEnquire={openQuoteModal}
                 />
               }
             />
@@ -238,7 +264,7 @@ function App() {
               <CategoryPage
                 categories={catalogData.categories}
                 products={catalogData.products}
-                onGetQuote={() => setShowQuoteModal(true)}
+                onGetQuote={openQuoteModal}
               />
             }
           />
@@ -287,11 +313,11 @@ function App() {
 
       {showQuoteModal && (
         <Modal
-          onClose={() => setShowQuoteModal(false)}
+          onClose={closeQuoteModal}
           title={strings.modals.quoteTitle}
           hideHeader
         >
-          <QuoteForm onClose={() => setShowQuoteModal(false)} />
+          <QuoteForm onClose={closeQuoteModal} initial={enquiryContext} />
         </Modal>
       )}
 

@@ -2,13 +2,13 @@ import "./CategoryGridSection.css";
 import type { ProductCategory } from "../../comms/types";
 import { strings } from "../../comms/strings";
 
-import washingmanageImg from "../../assets/washingmanage.png";
-import wastemanageImg from "../../assets/wastemanage.png";
-import outdoormanageImg from "../../assets/outdoormanage.png";
-import femininehygieneImg from "../../assets/feminehygiene.png";
-import pvcCurtainImg from "../../assets/pvccurtain.png";
-import biomedicalWasteImg from "../../assets/bmwcategory.png";
-import commercialKitchenImg from "../../assets/kitchenandcutlery.png";
+import washingmanageImg from "../../assets/washingmanage.webp";
+import wastemanageImg from "../../assets/wastemanage.webp";
+import outdoormanageImg from "../../assets/outdoormanage.webp";
+import femininehygieneImg from "../../assets/feminehygiene.webp";
+import pvcCurtainImg from "../../assets/pvccurtain.webp";
+import biomedicalWasteImg from "../../assets/bmwcategory.webp";
+import commercialKitchenImg from "../../assets/kitchenandcutlery.webp";
 
 const categoryImages: Record<string, string> = {
   washroom: washingmanageImg,
