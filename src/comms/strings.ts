@@ -251,6 +251,11 @@ export const strings = {
   trust: {
     label: "Trust Indicators",
   },
+  clients: {
+    eyebrow: "Our clients",
+    title: "Companies we've worked with",
+    body: "Successful wholesale and project supply relationships across infrastructure, manufacturing, food service, and industrial buyers.",
+  },
   categoryPage: {
     viewMore: "View more...",
     getBestPrice: "Get Best Price",

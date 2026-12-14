@@ -21,7 +21,9 @@ import { BottomNav } from "./components/BottomNav/BottomNav";
 import { ProcessSection } from "./components/ProcessSection/ProcessSection";
 import { WhyChooseSection } from "./components/WhyChooseSection/WhyChooseSection";
 import { TrustSection } from "./components/TrustSection/TrustSection";
+import { ClientsSection } from "./components/ClientsSection/ClientsSection";
 import { Modal } from "./components/Modal/Modal";
+import { clients } from "./comms/clients";
 import { QuoteForm } from "./components/Forms/QuoteForm";
 import { CommercialKitchenPage } from "./components/CommercialKitchenPage/CommercialKitchenPage";
 import { KitchenSeoLandingPage } from "./components/KitchenSeoLandingPage/KitchenSeoLandingPage";
@@ -189,6 +191,7 @@ function App() {
                 />
                 <WhyChooseSection differentiators={catalogData.differentiators} />
                 <TrustSection metrics={catalogData.trustMetrics} />
+                <ClientsSection clients={clients} />
                 <ProcessSection steps={catalogData.processSteps} />
               </>
             }
