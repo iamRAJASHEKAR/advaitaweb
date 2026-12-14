@@ -1,11 +1,11 @@
 import { useState } from "react";
 import "./Forms.css";
 import { strings } from "../../comms/strings";
+import { isValidIndianMobile, normalizePhone } from "../../lib/phone";
 import { submitProjectInterest } from "../../lib/supabaseClient";
 import { FormLeadConsent } from "../FormLeadConsent/FormLeadConsent";
-
-const normalizePhone = (value: string) => value.replace(/[()\s-]/g, "");
-const phoneRegex = /^(?:\+91|91)?[6-9]\d{9}$/;
+import { resolveEnquirySelection } from "../../lib/enquiry";
+import { EnquiryCategoryProductFields } from "./EnquiryCategoryProductFields";
 
 export function ContactForm() {
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -25,6 +25,10 @@ export function ContactForm() {
     const message = String(formData.get("message") || "").trim();
     const consent = formData.get("consent");
     const normalizedPhone = normalizePhone(phone);
+    const selection = resolveEnquirySelection(
+      String(formData.get("categoryId") || "").trim(),
+      String(formData.get("productId") || "").trim(),
+    );
 
     if (!consent) {
       setError(strings.forms.consentRequired);
@@ -32,7 +36,7 @@ export function ContactForm() {
       return;
     }
 
-    if (!phoneRegex.test(normalizedPhone)) {
+    if (!isValidIndianMobile(normalizedPhone)) {
       setError(strings.forms.contact.phoneInvalid);
       setIsSubmitting(false);
       return;
@@ -44,6 +48,8 @@ export function ContactForm() {
         phone: normalizedPhone,
         email: email || undefined,
         project_name: "Contact Us Enquiry",
+        category: selection.category,
+        product: selection.product,
         message: message || undefined,
         source_page: window.location.href,
       });
@@ -119,6 +125,8 @@ export function ContactForm() {
         />
         <label htmlFor="contact-email">{strings.forms.contact.email}</label>
       </div>
+
+      <EnquiryCategoryProductFields variant="floating" disabled={isSubmitting} />
 
       <div className="form-field form-field--textarea">
         <textarea

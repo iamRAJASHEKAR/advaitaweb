@@ -1,19 +1,24 @@
 import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
 import type { Product } from "../../comms/types";
 import { strings } from "../../comms/strings";
 import { getProductSpecs } from "../../comms/productSpecs";
+import type { EnquiryContext } from "../../lib/enquiry";
 import "./ProductMobileDetail.css";
 
 type ProductMobileDetailProps = {
   product: Product;
   onClose: () => void;
-  onGetQuote: () => void;
+  onGetQuote: (context?: EnquiryContext) => void;
+  /** Canonical product URL for the dedicated product page. */
+  fullPageHref?: string;
 };
 
 export function ProductMobileDetail({
   product,
   onClose,
   onGetQuote,
+  fullPageHref,
 }: ProductMobileDetailProps) {
   const [activeImageIndex, setActiveImageIndex] = useState(0);
   const specs = getProductSpecs(product);
@@ -87,6 +92,14 @@ export function ProductMobileDetail({
 
           <p className="product-mobile-detail__description">{product.description}</p>
 
+          {fullPageHref ? (
+            <p className="product-mobile-detail__full-page">
+              <Link to={fullPageHref} onClick={onClose}>
+                {strings.productDetail.viewFullPage}
+              </Link>
+            </p>
+          ) : null}
+
           {product.features.length > 0 && (
             <div className="product-mobile-detail__features">
               <h3>{strings.productDetail.featuresTitle}</h3>
@@ -104,7 +117,9 @@ export function ProductMobileDetail({
         <button
           type="button"
           className="btn btn--primary product-mobile-detail__action"
-          onClick={onGetQuote}
+          onClick={() =>
+            onGetQuote({ productId: product.id, categoryId: product.categoryId })
+          }
         >
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
             <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />

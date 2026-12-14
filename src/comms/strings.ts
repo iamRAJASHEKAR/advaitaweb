@@ -1,3 +1,11 @@
+/** Official social profile URLs; every social link on the site reads from here. */
+export const socialLinks = {
+  linkedin: "https://www.linkedin.com/company/advaita-hygiene/posts/",
+  instagram: "https://www.instagram.com/advaitahygienesolutions/",
+  facebook: "https://www.facebook.com/",
+  youtube: "https://www.youtube.com/",
+} as const;
+
 export const strings = {
   brand: {
     name: "Advaita Hygiene Solutions",
@@ -165,28 +173,37 @@ export const strings = {
       {
         id: "linkedin",
         label: "Advaita Hygiene Solutions on LinkedIn",
-        href: "https://www.linkedin.com/",
+        href: socialLinks.linkedin,
       },
       {
         id: "facebook",
         label: "Advaita Hygiene Solutions on Facebook",
-        href: "https://www.facebook.com/",
+        href: socialLinks.facebook,
       },
       {
         id: "instagram",
         label: "Advaita Hygiene Solutions on Instagram",
-        href: "https://www.instagram.com/",
+        href: socialLinks.instagram,
       },
       {
         id: "youtube",
         label: "Advaita Hygiene Solutions on YouTube",
-        href: "https://www.youtube.com/",
+        href: socialLinks.youtube,
       },
     ],
   },
   header: {
     location: "92-A, ITI HBCS Layout, Chandra Layout Extension II Stage, Chandra Layout, Bengaluru, Karnataka 560039",
     mapsUrl: "https://maps.app.goo.gl/8XNsiZeSFUDSFAfe9",
+    /** Lat/lng for Advaita Hygiene Solutions Pvt Ltd (Chandra Layout). */
+    mapLat: 12.9481523,
+    mapLng: 77.5213601,
+    /**
+     * Embed pinned to the Google Business place (not a generic address search).
+     * place id: 0x3bae3f55b216deb3:0x66896c898a92a9cf
+     */
+    mapEmbedUrl:
+      "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1555.4!2d77.5213601!3d12.9481523!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bae3f55b216deb3%3A0x66896c898a92a9cf!2sAdvaita%20hygiene%20solutions%20pvt%20ltd.!5e0!3m2!1sen!2sin!4v1!5m2!1sen!2sin",
     getDirections: "Get directions",
     phone: "+919036056006",
     phoneDisplay: "+91 90360 56006",
@@ -233,6 +250,11 @@ export const strings = {
   },
   trust: {
     label: "Trust Indicators",
+  },
+  clients: {
+    eyebrow: "Our clients",
+    title: "Companies we've worked with",
+    body: "Successful wholesale and project supply relationships across infrastructure, manufacturing, food service, and industrial buyers.",
   },
   categoryPage: {
     viewMore: "View more...",
@@ -286,6 +308,12 @@ export const strings = {
       "Quote request submitted successfully! We'll get back to you soon.",
     callbackSuccess:
       "Callback request received! Our team will contact you within 24 hours.",
+    enquiry: {
+      category: "Category (optional)",
+      product: "Product (optional)",
+      categoryPlaceholder: "Select category",
+      productPlaceholder: "Select product",
+    },
     quote: {
       name: "Name *",
       phone: "Phone Number *",
@@ -365,6 +393,7 @@ export const strings = {
     featuresTitle: "Features",
     interestedCta: "Yes! I am interested",
     browseMore: "Browse More Products",
+    viewFullPage: "View product page",
     specLabels: {
       capacity: "Capacity",
       material: "Material",

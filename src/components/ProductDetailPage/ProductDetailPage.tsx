@@ -2,12 +2,13 @@ import { useEffect } from "react";
 import "./ProductDetailPage.css";
 import type { Product } from "../../comms/types";
 import { strings } from "../../comms/strings";
+import type { EnquiryContext } from "../../lib/enquiry";
 import { ProductDetailsPanel } from "../ProductDetailsPanel/ProductDetailsPanel";
 
 type ProductDetailPageProps = {
   product: Product;
   onBack: () => void;
-  onGetQuote: () => void;
+  onGetQuote: (context?: EnquiryContext) => void;
   onSelectProduct: (id: string) => void;
   relatedProducts: Product[];
 };
@@ -42,7 +43,7 @@ export function ProductDetailPage({
                   className="card product-card-mini"
                   onClick={() => onSelectProduct(item.id)}
                 >
-                  <img src={item.images[0]} alt={item.name} />
+                  <img src={item.images[0]} alt={item.name} loading="lazy" decoding="async" />
                   <h4>{item.name}</h4>
                   <p className="price-mini">
                     ₹ {item.price.toLocaleString()} {strings.productCard.priceSuffix}

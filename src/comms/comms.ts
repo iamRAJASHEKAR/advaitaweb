@@ -1,48 +1,25 @@
-import heroImage from "../assets/hygienehome.svg";
-import housekeepingImage from "../assets/housekeeping.svg";
+import heroImage from "../assets/hygienehome.webp";
+import housekeepingImage from "../assets/housekeeping.webp";
 import cataloguePdf from "../assets/catalogue.pdf";
 import catalogJson from "./catalog.json";
-import type {
-  Differentiator,
-  HeroSlide,
-  Industry,
-  ProcessStep,
-  Product,
-  ProductCategory,
-  TrustMetric,
-} from "./types";
+import type { CatalogJson } from "./catalogSchema";
+import type { HeroSlide, Product } from "./types";
 import { assets } from "../assets/assets";
-
-const productImages = import.meta.glob("../assets/product-*.svg", {
-  eager: true,
-  as: "url",
-});
-
-const getProductImage = (id: string) => {
-  const key = `../assets/product-${id}.svg`;
-  const image = productImages[key];
-  if (typeof image === "string") {
-    return image;
-  }
-  return heroImage;
-};
+import type { AssetName } from "../assets/assets";
 
 const heroImages: Record<string, string> = {
   hero: heroImage,
   housekeeping: housekeepingImage,
 };
 
-type CatalogJson = {
-  heroSlides: { id: string; imageKey: string; title: string; subtitle: string }[];
-  trustMetrics: TrustMetric[];
-  differentiators: Differentiator[];
-  industries: Industry[];
-  processSteps: ProcessStep[];
-  categories: ProductCategory[];
-  products: Omit<Product, "images" | "thumb">[];
-};
-
-const catalog = catalogJson as CatalogJson;
+/**
+ * Production trusts `npm run validate-content` (prebuild).
+ * Dev parses with Zod so bad catalog.json fails fast.
+ * Vite eliminates the DEV branch (and Zod) from production bundles.
+ */
+const catalog: CatalogJson = import.meta.env.DEV
+  ? (await import("./catalogSchema")).parseCatalogJson(catalogJson)
+  : (catalogJson as CatalogJson);
 
 export const catalogData = {
   heroSlides: catalog.heroSlides.map(
@@ -58,17 +35,17 @@ export const catalogData = {
   industries: catalog.industries,
   processSteps: catalog.processSteps,
   categories: catalog.categories,
-  products: catalog.products.map(
-    (product): Product => ({
+  products: catalog.products.map((product): Product => {
+    const imagename = product.imagename as AssetName | undefined;
+    const thumbname = product.thumbname as AssetName | undefined;
+    return {
       ...product,
-      images: product.imagename
-        ? assets[product.imagename]
-        : [getProductImage(product.id)],
-      thumb: product.thumbname
-        ? assets[product.thumbname][0]
-        : undefined,
-    }),
-  ),
+      imagename,
+      thumbname,
+      images: imagename ? assets[imagename] : [heroImage],
+      thumb: thumbname ? assets[thumbname][0] : undefined,
+    };
+  }),
 };
 
 export const catalogUrl = cataloguePdf;

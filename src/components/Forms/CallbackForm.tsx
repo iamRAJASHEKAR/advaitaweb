@@ -1,6 +1,11 @@
 import { useState } from "react";
 import "./Forms.css";
 import { strings } from "../../comms/strings";
+import {
+  INVALID_MOBILE_MESSAGE,
+  isValidIndianMobile,
+  normalizePhone,
+} from "../../lib/phone";
 import { submitProjectInterest } from "../../lib/supabaseClient";
 import { LegalIdentityNotice } from "../LegalIdentityNotice/LegalIdentityNotice";
 import { FormLeadConsent } from "../FormLeadConsent/FormLeadConsent";
@@ -8,9 +13,6 @@ import { FormLeadConsent } from "../FormLeadConsent/FormLeadConsent";
 type FormProps = {
   onClose: () => void;
 };
-
-const normalizePhone = (value: string) => value.replace(/[()\s-]/g, "");
-const phoneRegex = /^(?:\+91|91)?[6-9]\d{9}$/;
 
 export function CallbackForm({ onClose }: FormProps) {
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -36,8 +38,8 @@ export function CallbackForm({ onClose }: FormProps) {
       return;
     }
 
-    if (!phoneRegex.test(normalizedPhone)) {
-      setError("Enter a valid 10-digit mobile number.");
+    if (!isValidIndianMobile(normalizedPhone)) {
+      setError(INVALID_MOBILE_MESSAGE);
       setIsSubmitting(false);
       return;
     }
@@ -47,6 +49,8 @@ export function CallbackForm({ onClose }: FormProps) {
         name,
         phone: normalizedPhone,
         project_name: "Callback Request",
+        category: "",
+        product: "",
         message: [
           preferredTime ? `Preferred time: ${preferredTime}` : "",
           requirement ? `Requirement: ${requirement}` : "",

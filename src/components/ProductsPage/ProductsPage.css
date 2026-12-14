@@ -63,6 +63,8 @@
   cursor: pointer;
   text-align: left;
   font-family: inherit;
+  color: inherit;
+  text-decoration: none;
 }
 
 .products-page__category-icon {
@@ -95,6 +97,7 @@
   font-size: 13px;
   font-weight: 700;
   cursor: pointer;
+  text-decoration: none;
 }
 
 .products-page__view-all:hover {
@@ -120,6 +123,7 @@
   font-size: 14px;
   font-weight: 600;
   cursor: pointer;
+  text-decoration: none;
 }
 
 .products-page__landing-cta:hover {
@@ -146,6 +150,8 @@
   flex-direction: column;
   gap: 8px;
   padding: 0;
+  color: inherit;
+  text-decoration: none;
   border: 1px solid var(--color-border-light);
   border-radius: 12px;
   background: var(--color-bg-main);

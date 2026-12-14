@@ -116,6 +116,18 @@
   font-size: 14.5px;
 }
 
+.product-mobile-detail__full-page {
+  margin: 0 0 16px;
+  font-size: 0.95rem;
+}
+
+.product-mobile-detail__full-page a {
+  color: var(--color-cta);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
 .product-mobile-detail__features h3 {
   margin: 0 0 8px;
   font-size: 16px;

@@ -62,9 +62,13 @@ export const colors = {
 // Utility function to get color by path
 export function getColor(path: string): string {
   const keys = path.split(".");
-  let value: any = colors;
+  let value: unknown = colors;
   for (const key of keys) {
-    value = value[key];
+    if (value && typeof value === "object" && key in value) {
+      value = (value as Record<string, unknown>)[key];
+    } else {
+      return "";
+    }
   }
-  return value;
+  return typeof value === "string" ? value : "";
 }

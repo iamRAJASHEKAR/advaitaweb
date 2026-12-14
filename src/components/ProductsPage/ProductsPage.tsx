@@ -1,6 +1,8 @@
+import { Link } from "react-router-dom";
 import "./ProductsPage.css";
 import type { Product, ProductCategory } from "../../comms/types";
 import { strings } from "../../comms/strings";
+import { categoryUrl, productUrl } from "../../routes/paths";
 import { useProductsJsonLd } from "../../seo/useProductsJsonLd";
 
 const categoryIcons: Record<string, string> = {
@@ -17,16 +19,9 @@ const categoryIcons: Record<string, string> = {
 type ProductsPageProps = {
   categories: ProductCategory[];
   products: Product[];
-  onSelectProduct: (productId: string) => void;
-  onSelectCategory: (categoryId: string) => void;
 };
 
-export function ProductsPage({
-  categories,
-  products,
-  onSelectProduct,
-  onSelectCategory,
-}: ProductsPageProps) {
+export function ProductsPage({ categories, products }: ProductsPageProps) {
   useProductsJsonLd();
 
   return (
@@ -44,6 +39,7 @@ export function ProductsPage({
           const categoryProducts = products.filter(
             (product) => product.categoryId === category.id,
           );
+          const categoryHref = categoryUrl(category.id);
 
           if (categoryProducts.length === 0) {
             return (
@@ -57,36 +53,27 @@ export function ProductsPage({
                     id={`products-cat-${category.id}`}
                     className="products-page__category-title"
                   >
-                    <button
-                      type="button"
-                      className="products-page__category-title-btn"
-                      onClick={() => onSelectCategory(category.id)}
-                    >
+                    <Link to={categoryHref} className="products-page__category-title-btn">
                       <span className="products-page__category-icon" aria-hidden>
                         {categoryIcons[category.id] ?? "📦"}
                       </span>
                       <span className="products-page__category-name">{category.name}</span>
-                    </button>
+                    </Link>
                   </h2>
-                  <button
-                    type="button"
+                  <Link
+                    to={categoryHref}
                     className="products-page__view-all"
-                    onClick={() => onSelectCategory(category.id)}
                     aria-label={`View ${category.name}`}
                   >
                     View solutions
-                  </button>
+                  </Link>
                 </div>
                 {category.tagline ? (
                   <p className="products-page__category-tagline">{category.tagline}</p>
                 ) : null}
-                <button
-                  type="button"
-                  className="products-page__landing-cta"
-                  onClick={() => onSelectCategory(category.id)}
-                >
+                <Link to={categoryHref} className="products-page__landing-cta">
                   Explore {category.name} →
-                </button>
+                </Link>
               </section>
             );
           }
@@ -102,25 +89,20 @@ export function ProductsPage({
                   id={`products-cat-${category.id}`}
                   className="products-page__category-title"
                 >
-                  <button
-                    type="button"
-                    className="products-page__category-title-btn"
-                    onClick={() => onSelectCategory(category.id)}
-                  >
+                  <Link to={categoryHref} className="products-page__category-title-btn">
                     <span className="products-page__category-icon" aria-hidden>
                       {categoryIcons[category.id] ?? "📦"}
                     </span>
                     <span className="products-page__category-name">{category.name}</span>
-                  </button>
+                  </Link>
                 </h2>
-                <button
-                  type="button"
+                <Link
+                  to={categoryHref}
                   className="products-page__view-all"
-                  onClick={() => onSelectCategory(category.id)}
                   aria-label={`${strings.productsPage.viewAllLabel} ${category.name}`}
                 >
                   {strings.productsPage.viewAll}
-                </button>
+                </Link>
               </div>
 
               {category.tagline ? (
@@ -129,17 +111,18 @@ export function ProductsPage({
 
               <div className="products-page__rail" role="list">
                 {categoryProducts.map((product) => (
-                  <button
+                  <Link
                     key={product.id}
-                    type="button"
+                    to={productUrl(product.id)}
                     className="products-page__card"
                     role="listitem"
-                    onClick={() => onSelectProduct(product.id)}
                   >
                     <span className="products-page__card-image">
                       <img
                         src={product.thumb ?? product.images[0]}
                         alt={`${product.name} — wholesale hygiene product`}
+                        loading="lazy"
+                        decoding="async"
                       />
                     </span>
                     <span className="products-page__card-body">
@@ -149,7 +132,7 @@ export function ProductsPage({
                         {product.priceUnit ?? strings.productCard.priceSuffix}
                       </span>
                     </span>
-                  </button>
+                  </Link>
                 ))}
               </div>
             </section>

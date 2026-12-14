@@ -7,17 +7,14 @@ import "../IndustriesSection/IndustriesSection.css";
 import "../ClosingCtaSection/ClosingCtaSection.css";
 import { strings } from "../../comms/strings";
 import { paths, categoryUrl } from "../../routes/paths";
-import { getRouteSeo } from "../../seo/pageSeo";
-import { usePageSeo } from "../../seo/usePageSeo";
 import {
   commercialKitchenFaqs,
   useCommercialKitchenJsonLd,
 } from "../../seo/useCommercialKitchenJsonLd";
-import { siteUrl } from "../../seo/siteMeta";
 import { buildWhatsAppUrl } from "../../lib/whatsapp";
-import slideCommercialImg from "../../assets/cutlery-commercial.jpg";
-import slideProfessionalImg from "../../assets/cutlery-proffesiona.png";
-import slideUtilityImg from "../../assets/cutlery_utility.jpg";
+import slideCommercialImg from "../../assets/cutlery-commercial.webp";
+import slideProfessionalImg from "../../assets/cutlery-proffesiona.webp";
+import slideUtilityImg from "../../assets/cutlery_utility.webp";
 
 /** List thumbnails matched to each category’s product range */
 const equipmentImg = slideCommercialImg;
@@ -25,8 +22,10 @@ const utilityImg = slideUtilityImg;
 const cutleryImg = slideProfessionalImg;
 
 type CommercialKitchenPageProps = {
-  onEnquire: () => void;
+  onEnquire: (context?: { categoryId?: string; productId?: string }) => void;
 };
+
+const kitchenEnquiryContext = { categoryId: "commercial-kitchen-solutions" } as const;
 
 /** Match home HeroSlider timing ..*/
 const HERO_INTERVAL_MS = 8000;
@@ -217,13 +216,7 @@ function categoryWhatsAppUrl(interest: string) {
 }
 
 export function CommercialKitchenPage({ onEnquire }: CommercialKitchenPageProps) {
-  const pageSeo = getRouteSeo(paths.commercialKitchenSolutions);
-  usePageSeo({
-    ...pageSeo,
-    keywords:
-      "cutlery supplier in Bangalore, cutlery supplier in Bengaluru, commercial kitchen equipment supplier in Bangalore, kitchen equipment supplier Bengaluru, kitchen utility products supplier Bangalore, stainless steel cutlery Bangalore, SS304 kitchen work table, commercial kitchen sinks, hotel tableware supplier Bangalore, wholesale kitchen equipment Bengaluru",
-    imageUrl: `${siteUrl}/images/commercial-kitchen/ss-kitchen-equipment.jpg`,
-  });
+  // Title/description/keywords/og:image come from App via getRouteSeo.
   useCommercialKitchenJsonLd();
 
   const whatsappUrl = buildWhatsAppUrl("Kitchen equipment");
@@ -298,7 +291,7 @@ export function CommercialKitchenPage({ onEnquire }: CommercialKitchenPageProps)
                       <button
                         type="button"
                         className="btn btn--primary btn--lg"
-                        onClick={onEnquire}
+                        onClick={() => onEnquire(kitchenEnquiryContext)}
                         tabIndex={isActive ? 0 : -1}
                       >
                         Enquire Now
@@ -387,7 +380,11 @@ export function CommercialKitchenPage({ onEnquire }: CommercialKitchenPageProps)
                   ))}
                 </ul>
                 <div className="cks-category__actions">
-                  <button type="button" className="btn btn--ghost btn--sm" onClick={onEnquire}>
+                  <button
+                    type="button"
+                    className="btn btn--ghost btn--sm"
+                    onClick={() => onEnquire(kitchenEnquiryContext)}
+                  >
                     Request quotation
                   </button>
                   <a
@@ -458,7 +455,11 @@ export function CommercialKitchenPage({ onEnquire }: CommercialKitchenPageProps)
               options and supply requirements.
             </p>
             <div className="closing-cta">
-              <button type="button" className="btn btn--primary btn--lg" onClick={onEnquire}>
+              <button
+                type="button"
+                className="btn btn--primary btn--lg"
+                onClick={() => onEnquire(kitchenEnquiryContext)}
+              >
                 Request a Quote
               </button>
               <a

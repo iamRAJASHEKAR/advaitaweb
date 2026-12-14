@@ -1,16 +1,20 @@
 import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
 import "../ProductDetailPage/ProductDetailPage.css";
 import type { Product } from "../../comms/types";
 import { strings } from "../../comms/strings";
+import type { EnquiryContext } from "../../lib/enquiry";
 import { buildWhatsAppUrl, whatsappProductTopic } from "../../lib/whatsapp";
 
 type ProductDetailsPanelProps = {
   product: Product;
-  onGetQuote: () => void;
+  onGetQuote: (context?: EnquiryContext) => void;
   /** Use h1 on standalone product pages; h2 when embedded in a category page. */
   titleAs?: "h1" | "h2";
   /** Render title directly above the product image (category page layout). */
   titleAboveImage?: boolean;
+  /** Canonical product URL — shown when embedded in category UI. */
+  fullPageHref?: string;
   className?: string;
 };
 
@@ -21,6 +25,7 @@ export function ProductDetailsPanel({
   onGetQuote,
   titleAs = "h1",
   titleAboveImage = false,
+  fullPageHref,
   className = "",
 }: ProductDetailsPanelProps) {
   const [mainImage, setMainImage] = useState(product.images[0]);
@@ -100,7 +105,12 @@ export function ProductDetailsPanel({
                 className={`thumbnail ${mainImage === img ? "active" : ""}`}
                 onClick={() => setMainImage(img)}
               >
-                <img src={img} alt={`${product.name} view ${idx + 1}`} />
+                <img
+                  src={img}
+                  alt={`${product.name} view ${idx + 1}`}
+                  loading="lazy"
+                  decoding="async"
+                />
               </button>
             ))}
           </div>
@@ -127,12 +137,20 @@ export function ProductDetailsPanel({
           </span>
           <button
             type="button"
-            onClick={onGetQuote}
+            onClick={() =>
+              onGetQuote({ productId: product.id, categoryId: product.categoryId })
+            }
             className="pill pill--active price-section__cta"
           >
             {strings.productDetail.pricePill}
           </button>
         </div>
+
+        {fullPageHref ? (
+          <p className="product-full-page-link">
+            <Link to={fullPageHref}>{strings.productDetail.viewFullPage}</Link>
+          </p>
+        ) : null}
 
         {detailSpecs.length > 0 ? (
           <div className="specs-grid">

@@ -1,9 +1,19 @@
-import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import {
+  useCallback,
+  useEffect,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+  type ReactNode,
+} from "react";
 import { useParams, useNavigate, useSearchParams } from "react-router-dom";
 import "./CategoryPage.css";
 import type { Product, ProductCategory } from "../../comms/types";
 import { strings } from "../../comms/strings";
-import { categoryProductUrl, categoryUrl } from "../../routes/paths";
+import type { EnquiryContext } from "../../lib/enquiry";
+import { categoryProductUrl, categoryUrl, productUrl } from "../../routes/paths";
+import { NotFoundPage } from "../NotFoundPage/NotFoundPage";
 import { ProductDetailsPanel } from "../ProductDetailsPanel/ProductDetailsPanel";
 import { ProductMobileCard } from "./ProductMobileCard";
 import { ProductMobileDetail } from "./ProductMobileDetail";
@@ -25,8 +35,14 @@ const MOBILE_BREAKPOINT = "(max-width: 900px)";
 type CategoryPageProps = {
   categories: ProductCategory[];
   products: Product[];
-  onGetQuote: () => void;
+  onGetQuote: (context?: EnquiryContext) => void;
   categoryId?: string;
+  /** SEO lander override — keeps shared catalogue UI, unique H1 */
+  headingOverride?: string;
+  /** SEO lander override — unique opening overview */
+  introOverride?: string;
+  /** Optional FAQ / internal-link strip below shared product UI */
+  afterContent?: ReactNode;
 };
 
 function CategoryChevron({ expanded }: { expanded: boolean }) {
@@ -47,6 +63,9 @@ export function CategoryPage({
   products,
   onGetQuote,
   categoryId: fixedCategoryId,
+  headingOverride,
+  introOverride,
+  afterContent,
 }: CategoryPageProps) {
   const { id: paramCategoryId } = useParams<{ id: string }>();
   const categoryId = fixedCategoryId ?? paramCategoryId;
@@ -246,6 +265,7 @@ export function CategoryPage({
     scrollContentToTop();
   };
 
+  // Keep selection in ?product= for category UI only — not the canonical product URL.
   const selectProduct = (targetCategoryId: string, productId: string) => {
     setExpandedCategoryId(targetCategoryId);
 
@@ -278,7 +298,7 @@ export function CategoryPage({
   };
 
   if (!category) {
-    return null;
+    return <NotFoundPage resourceLabel="category" />;
   }
 
   return (
@@ -299,8 +319,12 @@ export function CategoryPage({
           {categoryIcons[category.id] ?? "📦"}
         </span>
         <div>
-          <h1 className="category-page__title">{category.name}</h1>
-          <p className="category-page__tagline">{category.tagline}</p>
+          <h1 className="category-page__title">
+            {headingOverride ?? category.name}
+          </h1>
+          <p className="category-page__tagline">
+            {introOverride ?? category.tagline}
+          </p>
         </div>
       </header>
 
@@ -390,6 +414,7 @@ export function CategoryPage({
                       onGetQuote={onGetQuote}
                       titleAs="h2"
                       titleAboveImage
+                      fullPageHref={productUrl(product.id)}
                       className="category-page__product-layout"
                     />
                   </div>
@@ -422,8 +447,11 @@ export function CategoryPage({
           product={mobileDetailProduct}
           onClose={closeMobileDetail}
           onGetQuote={onGetQuote}
+          fullPageHref={productUrl(mobileDetailProduct.id)}
         />
       )}
+
+      {afterContent}
     </section>
   );
 }

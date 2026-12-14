@@ -1,6 +1,12 @@
 import { useMemo, useState } from "react";
+import { catalogData } from "../../comms/comms";
 import { strings } from "../../comms/strings";
 import type { Product } from "../../comms/types";
+import {
+  INVALID_MOBILE_MESSAGE,
+  isValidIndianMobile,
+  normalizePhone,
+} from "../../lib/phone";
 import { submitProjectInterest } from "../../lib/supabaseClient";
 import { buildWhatsAppUrl, whatsappProductTopic } from "../../lib/whatsapp";
 import "./LeadCapture.css";
@@ -15,9 +21,6 @@ type LeadCaptureFormProps = {
 const rapidSubmitKey = "advaita_last_lead_submit";
 const rapidSubmitWindowMs = 30000;
 const trustSignals = ["Bulk Orders", "GST Billing Available", "PAN India Delivery", "Commercial Supply"];
-
-const normalizePhone = (value: string) => value.replace(/[()\s-]/g, "");
-const phoneRegex = /^(?:\+91|91)?[6-9]\d{9}$/;
 
 export function LeadCaptureForm({ variant = "section", product }: LeadCaptureFormProps) {
   const isHomepage = variant === "homepage";
@@ -62,8 +65,8 @@ export function LeadCaptureForm({ variant = "section", product }: LeadCaptureFor
       return;
     }
 
-    if (!phoneRegex.test(normalizedPhone)) {
-      setError("Enter a valid 10-digit mobile number.");
+    if (!isValidIndianMobile(normalizedPhone)) {
+      setError(INVALID_MOBILE_MESSAGE);
       return;
     }
 
@@ -75,6 +78,9 @@ export function LeadCaptureForm({ variant = "section", product }: LeadCaptureFor
     setIsSubmitting(true);
 
     try {
+      const categoryName =
+        catalogData.categories.find((category) => category.id === product?.categoryId)?.name || "";
+
       const result = await submitProjectInterest({
         name,
         phone: normalizedPhone,
@@ -82,6 +88,8 @@ export function LeadCaptureForm({ variant = "section", product }: LeadCaptureFor
         city,
         project_name: product?.name || "Bulk Hygiene Products",
         project_id: product?.id || "",
+        category: categoryName,
+        product: product?.name || "",
         message: requirement,
         source_page: window.location.href,
       });
