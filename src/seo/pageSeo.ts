@@ -10,7 +10,7 @@ import { kitchenLandingPageList } from "../comms/kitchenLandingPages";
 import { bioMedicalSeoRoutes } from "../comms/seoRoutesData";
 import { strings } from "../comms/strings";
 import { categoryUrl, paths, productUrl } from "../routes/paths";
-import { siteMeta, siteUrl } from "./siteMeta";
+import { defaultOgImageUrl, siteMeta, siteUrl } from "./siteMeta";
 
 export type RouteSeo = {
   title: string;
@@ -63,35 +63,47 @@ const staticRouteSeo: Record<string, RouteSeo> = {
     description: siteMeta.description,
     path: paths.home,
     keywords: siteMeta.keywords,
+    imageUrl: defaultOgImageUrl,
+  },
+  [paths.comingSoon]: {
+    title: `Coming soon | ${legalName}`,
+    description: "This page is not yet available. Browse wholesale hygiene products or contact Advaita Hygiene Solutions.",
+    path: paths.comingSoon,
+    robots: "noindex, nofollow",
   },
   [paths.privacyPolicy]: {
     title: `Privacy Policy | ${legalName}`,
     description:
       "How Advaita Hygiene Solutions collects, uses, stores, and protects business data: cookies, consent, retention, your rights, and privacy contact details.",
     path: paths.privacyPolicy,
+    imageUrl: defaultOgImageUrl,
   },
   [paths.termsAndConditions]: {
     title: `Terms and Conditions | ${legalName}`,
     description:
       "B2B terms for wholesale orders: quotations, payment, delivery, cancellation, warranty, liability, returns, and jurisdiction for Advaita Hygiene Solutions.",
     path: paths.termsAndConditions,
+    imageUrl: defaultOgImageUrl,
   },
   [paths.about]: {
     title: `About Us | ${legalName}`,
     description:
       "IndiaMART-style company profile: incorporation 7 Feb 2026, CEO P Rajashekar Reddy, directors, GSTIN, B2B wholesale model, warehouse dispatch, products, payment and shipment modes.",
     path: paths.about,
+    imageUrl: defaultOgImageUrl,
   },
   [paths.contact]: {
     title: `Reach us | ${legalName}`,
     description:
       "Contact Advaita Hygiene Solutions for wholesale enquiries, bulk pricing, product availability, and business support in Bengaluru and across India.",
     path: paths.contact,
+    imageUrl: defaultOgImageUrl,
   },
   [paths.products]: {
     title: `Wholesale Hygiene Products Catalogue | ${legalName}`,
     description: strings.productsPage.metaDescription,
     path: paths.products,
+    imageUrl: defaultOgImageUrl,
   },
   [paths.bioMedicalWasteBin]: {
     title: `Bio Medical Waste Bin | ${legalName}`,

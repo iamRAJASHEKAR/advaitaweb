@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { siteMeta, siteUrl } from "./siteMeta";
+import { defaultOgImageUrl, siteMeta, siteUrl } from "./siteMeta";
 
 function upsertMeta(attr: "name" | "property", key: string, content: string) {
   let el = document.querySelector(`meta[${attr}="${key}"]`);
@@ -68,15 +68,10 @@ export function usePageSeo({
     upsertMeta("property", "og:type", "website");
     upsertMeta("property", "og:site_name", siteMeta.legalName);
 
-    if (imageUrl) {
-      upsertMeta("property", "og:image", imageUrl);
-      upsertMeta("name", "twitter:image", imageUrl);
-    } else {
-      removeMeta("property", "og:image");
-      removeMeta("name", "twitter:image");
-    }
-
-    upsertMeta("name", "twitter:card", imageUrl ? "summary_large_image" : "summary");
+    const shareImage = imageUrl ?? defaultOgImageUrl;
+    upsertMeta("property", "og:image", shareImage);
+    upsertMeta("name", "twitter:image", shareImage);
+    upsertMeta("name", "twitter:card", "summary_large_image");
     upsertMeta("name", "twitter:title", pageTitle);
     upsertMeta("name", "twitter:description", pageDescription);
     upsertCanonical(canonical);

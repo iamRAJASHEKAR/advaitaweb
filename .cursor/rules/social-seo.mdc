@@ -1,0 +1,15 @@
+---
+description: Keep social profile URLs centralized and mirrored in SEO schema sameAs
+globs: src/comms/strings.ts,src/seo/**/*.ts,src/components/Header/**/*,src/components/Footer/**
+alwaysApply: false
+---
+
+# Social links + SEO
+
+- Edit official profile URLs only in `socialLinks` (`src/comms/strings.ts`). Header, footer, and UI must read from there — no hardcoded social URLs.
+- Do not add Facebook unless the user explicitly requests it.
+- Current channels: LinkedIn, Instagram, YouTube (`https://www.youtube.com/@AdvaitaHygiene`).
+- Organization / LocalBusiness JSON-LD must include `sameAs: organizationSameAs` (from `src/seo/siteMeta.ts`, derived from `socialLinks`). When adding a new network, update `socialLinks` so `sameAs` stays in sync automatically.
+- Prefer real profile URLs (not generic homepage stubs) for SEO entity linking.
+- Keep `index.html` Organization/LocalBusiness JSON-LD aligned with `buildOrganizationJsonLd()` (`logo`, `image`, `sameAs`, `geo`, `hasMap`, `openingHoursSpecification`).
+- Visible business hours on Contact must match schema hours in `strings.contactPage.businessHoursSchema`.

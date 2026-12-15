@@ -107,9 +107,9 @@ const staticRoutes: RegisteredRoute[] = [
   },
   {
     id: "coming-soon",
-    path: "/coming-soon",
+    path: paths.comingSoon,
     pageType: "coming-soon",
-    seoKey: "/coming-soon",
+    seoKey: paths.comingSoon,
     sitemap: false,
   },
   {
@@ -321,7 +321,7 @@ export function findRouteByPath(pathname: string): RegisteredRoute | undefined {
 
 export function isComingSoonPath(pathname: string): boolean {
   const normalized = pathname.replace(/\/$/, "") || paths.home;
-  return normalized === "/coming-soon";
+  return normalized === paths.comingSoon;
 }
 
 export function isProductDetailPath(pathname: string): boolean {
