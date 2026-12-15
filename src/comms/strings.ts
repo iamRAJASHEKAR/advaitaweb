@@ -1,9 +1,8 @@
-/** Official social profile URLs; every social link on the site reads from here. */
+/** Official social profile URLs; every social link on the site reads from here (UI + SEO sameAs). */
 export const socialLinks = {
   linkedin: "https://www.linkedin.com/company/advaita-hygiene/posts/",
   instagram: "https://www.instagram.com/advaitahygienesolutions/",
-  facebook: "https://www.facebook.com/",
-  youtube: "https://www.youtube.com/",
+  youtube: "https://www.youtube.com/@AdvaitaHygiene",
 } as const;
 
 export const strings = {
@@ -116,7 +115,7 @@ export const strings = {
     eyebrow: "About our business",
     title: "Wholesale hygiene supply for commercial buyers",
     intro:
-      "Advaita Hygiene Solutions Private Limited is a registered wholesaler and distributor of washroom hygiene, cleaning chemicals, waste management bins, dispensers, and facility supplies. We serve retailers, distributors, corporate offices, hospitals, hotels, and institutions with bulk quotations, GST billing, and coordinated dispatch.",
+      "Advaita Hygiene Solutions Private Limited is a leading wholesaler, trader, dealer and supplier of hygiene products, cutlery and kitchen equipment, housekeeping materials, washroom supplies, cleaning chemicals, and waste management solutions. We serve retailers, distributors, corporate offices, hospitals, hotels, and institutions with bulk quotations, GST billing, and coordinated dispatch.",
     serviceAreaHeading: "Service area",
     categoriesHeading: "Product categories we supply",
     contactHeading: "Business contact",
@@ -137,8 +136,13 @@ export const strings = {
     intro2:
       "Whether you are a distributor, dealer, facility management company, institution, or corporate buyer, we are here to assist you with reliable products and professional service.",
     businessHoursHeading: "Business Hours:",
-    businessHoursBody:
-      "We respond to all enquiries during our working hours and strive to provide timely support for your requirements.",
+    /** Visible hours — keep in sync with schema openingHoursSpecification in siteMeta. */
+    businessHoursBody: "Monday–Saturday, 9:00 AM – 7:00 PM IST. Sunday closed.",
+    businessHoursSchema: {
+      days: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"] as const,
+      opens: "09:00",
+      closes: "19:00",
+    },
     tagline:
       "Partner with Advaita Hygiene Solutions – Delivering Quality Hygiene Products Across Industries.",
     formHeading: "Contact us",
@@ -174,11 +178,6 @@ export const strings = {
         id: "linkedin",
         label: "Advaita Hygiene Solutions on LinkedIn",
         href: socialLinks.linkedin,
-      },
-      {
-        id: "facebook",
-        label: "Advaita Hygiene Solutions on Facebook",
-        href: socialLinks.facebook,
       },
       {
         id: "instagram",

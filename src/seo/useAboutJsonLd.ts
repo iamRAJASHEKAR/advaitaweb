@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 import { strings } from "../comms/strings";
-import { siteUrl } from "./siteMeta";
+import { organizationSameAs, siteUrl } from "./siteMeta";
 
 const SCRIPT_ID = "about-page-jsonld";
 
@@ -29,6 +29,7 @@ export function useAboutJsonLd() {
       },
       email: strings.header.mail,
       telephone: strings.header.phone,
+      sameAs: organizationSameAs,
       founder: strings.aboutPage.directors.map((director) => ({
         "@type": "Person",
         name: director.name,

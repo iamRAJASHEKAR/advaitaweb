@@ -279,7 +279,7 @@ function App() {
           <Route path={paths.contact} element={<ContactPage />} />
           <Route path={paths.privacyPolicy} element={<PrivacyPolicyPage />} />
           <Route path={paths.termsAndConditions} element={<TermsOfServicePage />} />
-          <Route path="/coming-soon" element={<ComingSoonPage />} />
+          <Route path={paths.comingSoon} element={<ComingSoonPage />} />
           <Route path="*" element={<NotFoundPage />} />
         </Routes>
       </main>

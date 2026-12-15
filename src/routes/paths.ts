@@ -6,6 +6,7 @@ export const paths = {
   products: "/products",
   privacyPolicy: "/privacy-policy",
   termsAndConditions: "/terms-and-conditions",
+  comingSoon: "/coming-soon",
   bioMedicalWasteBin: "/bio-medical-waste-bin.html",
   /** Existing Google ranking page — do not rename or change this path. */
   bioMedicalWasteSolutions: "/bio-medical-waste-solutions.html",

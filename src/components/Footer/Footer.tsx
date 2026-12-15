@@ -43,6 +43,16 @@ export function Footer() {
                 </Link>
               </li>
               <li>
+                <Link to={paths.commercialKitchenSolutions} className="site-footer__link">
+                  Commercial kitchen solutions
+                </Link>
+              </li>
+              <li>
+                <Link to={paths.bioMedicalWasteSolutions} className="site-footer__link">
+                  Bio medical waste solutions
+                </Link>
+              </li>
+              <li>
                 <a
                   href={catalogUrl}
                   className="site-footer__link"
