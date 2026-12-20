@@ -9,6 +9,7 @@ import { parseCatalogJson } from "../src/comms/catalogSchema";
 import { validateLanderMetas } from "../src/comms/landerSchema";
 import { kitchenLandingPageList } from "../src/comms/kitchenLandingPages";
 import { bioMedicalSeoRoutes } from "../src/comms/seoRoutesData";
+import { outdoorLandingContent } from "../src/comms/outdoorLandingContent";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const catalogRaw = JSON.parse(
@@ -29,6 +30,11 @@ try {
 try {
   validateLanderMetas("kitchenLandingPages", kitchenLandingPageList);
   validateLanderMetas("bioMedicalSeoRoutes", bioMedicalSeoRoutes);
+  validateLanderMetas("outdoorLandingContent", [outdoorLandingContent]);
+  const productIds = new Set(catalogRaw.products.map((product: { id: string }) => product.id));
+  for (const id of outdoorLandingContent.productIds) {
+    if (!productIds.has(id)) throw new Error(`Outdoor landing references unknown product "${id}"`);
+  }
   console.log(
     `landers OK (${kitchenLandingPageList.length} kitchen, ${bioMedicalSeoRoutes.length} BMW)`,
   );

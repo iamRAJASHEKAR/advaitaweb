@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import type { Product } from "../../comms/types";
 import { strings } from "../../comms/strings";
+import { formatProductPrice } from "../../comms/productPricing";
 import { getProductSpecs } from "../../comms/productSpecs";
 import type { EnquiryContext } from "../../lib/enquiry";
 import "./ProductMobileDetail.css";
@@ -77,8 +78,7 @@ export function ProductMobileDetail({
         <div className="product-mobile-detail__content">
           <h2 className="product-mobile-detail__title">{product.name}</h2>
           <p className="product-mobile-detail__price">
-            ₹ {product.price.toLocaleString()}{" "}
-            {product.priceUnit ?? strings.productCard.priceSuffix}
+            {formatProductPrice(product)}
           </p>
 
           <ul className="product-mobile-detail__specs">

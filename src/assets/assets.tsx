@@ -27,6 +27,10 @@ import bmwbinsThumbImg from "./bmwbinsthumb.webp";
 import bmwfourThumbImg from "./bmwfourthumb.webp";
 import bmwthreeThumbImg from "./bmwthreethumb.webp";
 import bmwsharpThumbImg from "./bmwsharpthumb.webp";
+import ssThreeInOneImg from "./images/commercial-kitchen/outdoor/ssthreeinone.png";
+import ssTwoInOneImg from "./images/commercial-kitchen/outdoor/sstwoinone.png";
+import frpThreeInOneImg from "./images/commercial-kitchen/outdoor/frpthreeinone.png";
+import frpTwoInOneImg from "./images/commercial-kitchen/outdoor/frptwoinone.png";
 
 export const assets = {
     pedal: [pedalone, pedaltwo, pedalthree],
@@ -50,6 +54,10 @@ export const assets = {
     bmwfourthumb: [bmwfourThumbImg],
     bmwthreethumb: [bmwthreeThumbImg],
     bmwsharpthumb: [bmwsharpThumbImg],
+    ssthreeinone: [ssThreeInOneImg],
+    sstwoinone: [ssTwoInOneImg],
+    frpthreeinone: [frpThreeInOneImg],
+    frptwoinone: [frpTwoInOneImg],
 };
 
 export type AssetName = keyof typeof assets;

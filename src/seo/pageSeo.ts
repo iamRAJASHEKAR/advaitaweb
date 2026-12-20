@@ -8,6 +8,8 @@
 import { catalogData } from "../comms/comms";
 import { kitchenLandingPageList } from "../comms/kitchenLandingPages";
 import { bioMedicalSeoRoutes } from "../comms/seoRoutesData";
+import { outdoorLandingContent } from "../comms/outdoorLandingContent";
+import { assets } from "../assets/assets";
 import { strings } from "../comms/strings";
 import { categoryUrl, paths, productUrl } from "../routes/paths";
 import { defaultOgImageUrl, siteMeta, siteUrl } from "./siteMeta";
@@ -125,6 +127,13 @@ const staticRouteSeo: Record<string, RouteSeo> = {
     keywords:
       "cutlery supplier in Bangalore, cutlery supplier in Bengaluru, commercial kitchen equipment supplier in Bangalore, kitchen equipment supplier Bengaluru, kitchen utility products supplier Bangalore, stainless steel cutlery Bangalore, SS304 kitchen work table, commercial kitchen sinks, hotel tableware supplier Bangalore, wholesale kitchen equipment Bengaluru",
     imageUrl: `${siteUrl}/images/commercial-kitchen/ss-kitchen-equipment.jpg`,
+  },
+  [paths.outdoorSegregationBins]: {
+    title: outdoorLandingContent.title,
+    description: outdoorLandingContent.description,
+    path: outdoorLandingContent.path,
+    keywords: outdoorLandingContent.keywords,
+    imageUrl: new URL(assets.ssthreeinone[0], siteUrl).href,
   },
 };
 

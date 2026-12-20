@@ -7,12 +7,12 @@ import {
   useState,
   type ReactNode,
 } from "react";
-import { useParams, useNavigate, useSearchParams } from "react-router-dom";
+import { Link, useParams, useNavigate, useSearchParams } from "react-router-dom";
 import "./CategoryPage.css";
 import type { Product, ProductCategory } from "../../comms/types";
 import { strings } from "../../comms/strings";
 import type { EnquiryContext } from "../../lib/enquiry";
-import { categoryProductUrl, categoryUrl, productUrl } from "../../routes/paths";
+import { categoryProductUrl, categoryUrl, paths, productUrl } from "../../routes/paths";
 import { NotFoundPage } from "../NotFoundPage/NotFoundPage";
 import { ProductDetailsPanel } from "../ProductDetailsPanel/ProductDetailsPanel";
 import { ProductMobileCard } from "./ProductMobileCard";
@@ -325,6 +325,9 @@ export function CategoryPage({
           <p className="category-page__tagline">
             {introOverride ?? category.tagline}
           </p>
+          {category.id === "outdoor" ? (
+            <Link to={paths.outdoorSegregationBins}>Explore outdoor segregation bins →</Link>
+          ) : null}
         </div>
       </header>
 

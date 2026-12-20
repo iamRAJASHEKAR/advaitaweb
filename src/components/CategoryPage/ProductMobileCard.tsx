@@ -1,5 +1,6 @@
 import type { Product } from "../../comms/types";
 import { strings } from "../../comms/strings";
+import { formatProductPrice } from "../../comms/productPricing";
 import { getProductSpecs } from "../../comms/productSpecs";
 import type { EnquiryContext } from "../../lib/enquiry";
 import "./ProductMobileCard.css";
@@ -37,10 +38,7 @@ export function ProductMobileCard({
     >
       <header className="product-mobile-card__header">
         <h2 className="product-mobile-card__title">{product.name}</h2>
-        <p className="product-mobile-card__price">
-          ₹ {product.price.toLocaleString()}{" "}
-          {product.priceUnit ?? strings.productCard.priceSuffix}
-        </p>
+        <p className="product-mobile-card__price">{formatProductPrice(product)}</p>
       </header>
 
       <div className="product-mobile-card__body">

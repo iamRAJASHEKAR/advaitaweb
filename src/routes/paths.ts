@@ -8,6 +8,7 @@ export const paths = {
   termsAndConditions: "/terms-and-conditions",
   comingSoon: "/coming-soon",
   bioMedicalWasteBin: "/bio-medical-waste-bin.html",
+  outdoorSegregationBins: "/outdoor-waste-segregation-bins.html",
   /** Existing Google ranking page — do not rename or change this path. */
   bioMedicalWasteSolutions: "/bio-medical-waste-solutions.html",
   biomedicalWasteBinTrolleyManufacturerBengaluru:
