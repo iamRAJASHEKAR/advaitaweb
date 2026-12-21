@@ -1,7 +1,5 @@
 import { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
 import { strings } from "../../comms/strings";
-import { paths } from "../../routes/paths";
 import {
   INVALID_MOBILE_MESSAGE,
   isValidIndianMobile,
@@ -165,19 +163,6 @@ export function LanderEnquirySection({
               />
               <label htmlFor={`${formId}-message`}>Tell us your requirement</label>
             </div>
-            <p className="ksl-enquiry-form__notice">
-              By submitting this enquiry, I agree that{" "}
-              <strong>{strings.company.legalName}</strong> may contact me by phone, WhatsApp, or
-              email about my business enquiry, and I have read the{" "}
-              <Link to={paths.privacyPolicy} target="_blank" rel="noopener noreferrer">
-                Privacy Policy
-              </Link>{" "}
-              and{" "}
-              <Link to={paths.termsAndConditions} target="_blank" rel="noopener noreferrer">
-                Terms of Service
-              </Link>
-              .
-            </p>
             {error ? <p className="form-error">{error}</p> : null}
             {submitted ? (
               <p className="form-success-inline">{strings.forms.quoteSuccess}</p>
