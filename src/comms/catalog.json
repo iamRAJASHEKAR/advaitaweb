@@ -183,14 +183,16 @@
     },
     {
       "id": "pvc-curtains",
-      "name": "PVC Curtains and Entry Solutions",
-      "tagline": "Supply of PVC strip curtains, fly killers, shoe cover dispensers, and entry hygiene solutions.",
+      "name": "PVC Curtains, Air Curtains and Entry Hygiene",
+      "tagline": "PVC strip curtains, air curtains, electric fly killers, glue pad fly catchers and shoe cover dispensers for kitchens, cold rooms, warehouses, shops and hospitals in Bengaluru.",
       "items": [
-        "PVC strip curtains (custom sizes)",
-        "Polar / freezer grade PVC curtains",
-        "PVC curtain rolls",
-        "Industrial PVC curtains",
-        "Electric fly killers & shoe cover dispensers"
+        "PVC strip curtains — clear, blue, yellow anti-insect, welding grade",
+        "Polar / freezer grade PVC curtains (down to -32°C)",
+        "PVC curtain rolls & SS hanger channels",
+        "Industrial PVC strip curtains",
+        "Air curtains — 2 ft, 3 ft, 5 ft, 6 ft",
+        "Electric fly killers & glue pad fly catchers",
+        "Shoe cover dispensers"
       ],
       "lead": "Lead time: 3-5 days; custom sizes on quote",
       "availability": "Wholesale and custom orders welcome"
@@ -1058,23 +1060,29 @@
       "categoryId": "pvc-curtains",
       "price": 3500,
       "capacity": "Custom doorway sizes",
+      "sizes": [
+        "2 mm",
+        "3 mm"
+      ],
       "material": "Transparent PVC",
-      "color": "Clear / Blue-tint",
-      "structure": "Vertical strip curtain with SS hanging system",
-      "usage": "Warehouses, Restaurants, Factories, Shops, Offices",
-      "size": "Custom sizes & thickness available",
-      "finish": "Transparent",
-      "description": "Durable transparent PVC strip curtain for doorway protection and better hygiene. Provides clear visibility with temperature resistance from -15°C to 50°C. Effective barrier against dust, fumes, and insects. Easy installation with SS hanging system.",
+      "color": "Clear / Blue-tint / Yellow anti-insect / Amber welding",
+      "structure": "Overlapping vertical strips on SS hanger channel",
+      "usage": "Restaurants & commercial kitchens, Warehouses, Factories, Food processing, Shops, Offices, Welding bays",
+      "size": "Strip width 200 mm / 300 mm | Thickness 2 mm / 3 mm | Custom doorway sizes",
+      "finish": "Transparent / Ribbed",
+      "description": "Durable PVC strip curtain for doorways that need a barrier without a closed door. Choose clear for normal doorways, blue-tint for warehouses, yellow anti-insect strips for food and kitchen areas (the yellow tint attracts fewer night-flying insects), or amber welding grade to shield nearby staff from welding glare. Overlapping strips cut AC and cold-room losses, block dust, fumes and insects, and still let people, trolleys and forklifts pass easily. Rated for -15°C to 50°C. Supplied cut to size with SS hanger channel.",
       "features": [
-        "Clear visibility through transparent strips",
-        "Temperature resistance: -15°C to 50°C",
-        "Dust, fumes & insect control",
-        "Easy installation with SS hanging system",
-        "Washable, reusable & long-lasting",
-        "Custom sizes and thickness available"
+        "Colours: clear, blue-tint, yellow anti-insect, amber welding grade",
+        "Strip width 200 mm (doors up to ~2.5 m high) or 300 mm (taller dock doors)",
+        "Thickness 2 mm (walk-through doors) or 3 mm (forklift & high-traffic doors)",
+        "Overlap of 30–60% between strips for a tight barrier",
+        "Temperature resistance: -15°C to 50°C (use polar grade for freezers)",
+        "Reduces AC / cold-room loss, dust, fumes and insects",
+        "Supplied with SS hanger channel — easy fit, single strips replaceable",
+        "Washable, reusable & long-lasting"
       ],
       "minimumOrder": 1,
-      "imagename": "pvccurtain"
+      "imagename": "pvcstripcurtain"
     },
     {
       "id": "electric-fly-killer",
@@ -1088,16 +1096,19 @@
       "usage": "Homes, Restaurants, Factories, Shops, Offices",
       "size": "As per model",
       "finish": "Matte",
-      "description": "Powerful electric fly killer with UV attraction technology and high-voltage grid. Chemical-free protection from flies, mosquitoes, and other flying insects. Safe for homes and commercial spaces.",
+      "description": "Powerful electric fly killer with UV attraction technology and high-voltage grid. Chemical-free protection from flies, mosquitoes, and other flying insects. Available in different UV tube wattages to suit small shops through large kitchens and warehouses. Best mounted near entry points and away from open food — for food preparation areas, pair it with a glue pad fly catcher.",
       "features": [
         "High-voltage grid for instant kill",
         "High-intensity UV attraction technology",
+        "Models with different UV tube wattage for small to large areas",
+        "Wall-mount or hanging installation",
+        "Removable collection tray for easy cleaning",
         "Hygienic & chemical-free — no fumes or smell",
-        "Durable build for continuous use",
-        "Ideal for food and commercial spaces"
+        "Mount near entrances, away from open food",
+        "Durable build for continuous use"
       ],
       "minimumOrder": 2,
-      "imagename": "pvccurtain"
+      "imagename": "flykiller"
     },
     {
       "id": "entry-shoe-cover-dispenser",
@@ -1120,7 +1131,7 @@
         "Ideal for hospitals, labs & clean rooms"
       ],
       "minimumOrder": 1,
-      "imagename": "pvccurtain"
+      "imagename": "shoecoverdispenser"
     },
     {
       "id": "polar-freezer-pvc-curtain",
@@ -1214,6 +1225,85 @@
       ],
       "minimumOrder": 1,
       "imagename": "industrialpvc"
+    },
+    {
+      "id": "pvc-curtain-hanger-channel",
+      "name": "PVC Curtain Hanger & SS Channel",
+      "categoryId": "pvc-curtains",
+      "capacity": "Fits 200 mm & 300 mm strips",
+      "material": "Stainless steel / GI channel with hook plates",
+      "color": "Silver",
+      "structure": "Wall or ceiling-mounted rail with removable strip clamps",
+      "usage": "New PVC curtain installations, Replacement of damaged rails, Cold rooms, Warehouses, Kitchens",
+      "size": "Cut to doorway width",
+      "finish": "Brushed / Galvanised",
+      "description": "Hanger channel and clamp plates for mounting PVC strip curtains. Individual strips slide or hook in, so a torn strip can be replaced in minutes without removing the whole curtain. Supplied cut to your doorway width with every PVC strip curtain order, or separately as a replacement rail.",
+      "features": [
+        "SS or GI channel cut to doorway width",
+        "Hook / clamp plates for 200 mm and 300 mm strips",
+        "Wall-face or ceiling mounting",
+        "Replace single strips without dismantling",
+        "Rust-resistant SS option for cold rooms & wet kitchens",
+        "Available with curtains or as a replacement part"
+      ],
+      "minimumOrder": 1,
+      "imagename": "pvchanger"
+    },
+    {
+      "id": "air-curtain",
+      "name": "Air Curtain (Centrifugal, Metal Body)",
+      "categoryId": "pvc-curtains",
+      "capacity": "Air flow up to 2,534 m³/h (5 ft model)",
+      "sizes": [
+        "2 ft",
+        "3 ft",
+        "5 ft",
+        "6 ft"
+      ],
+      "material": "All-metal casing",
+      "color": "White / Silver grey",
+      "structure": "Horizontal over-door unit with centrifugal blower",
+      "usage": "Shops & showrooms, Restaurants & commercial kitchens, Cold rooms, Hospitals & clinics, Offices, Supermarkets",
+      "size": "Available sizes: 2 ft, 3 ft, 5 ft, 6 ft | Mounting height 8–10 ft",
+      "finish": "Powder-coated",
+      "description": "Air curtain that sends a strong, even sheet of air down across an open doorway, keeping cooled or heated air inside while blocking dust, smoke and flying insects. Customers walk through freely with no strips or doors. Centrifugal blower with an all-metal body, high/low speed switch, long-life motor and overheating protection. Choose a size equal to or slightly wider than your door: 2 ft, 3 ft, 5 ft or 6 ft. Detailed specs for each size are confirmed at quotation.",
+      "features": [
+        "Available sizes: 2 ft, 3 ft, 5 ft, 6 ft",
+        "3 ft model: 450 W, air flow 1,520 m³/h, 900 × 230 × 212 mm",
+        "5 ft model: 750 W, air flow 2,534 m³/h",
+        "Air speed up to 21 m/s (high) — strong barrier across the doorway",
+        "High / low speed switch; noise approx. 68–70 dB (high), 62–63 dB (low)",
+        "Long-life motor (~5,000 hours) with overheating protection",
+        "Recommended mounting height: 8–10 ft above the floor",
+        "Keeps AC / cold air in and cuts energy loss",
+        "Blocks dust, smoke & flying insects — no strips in the way"
+      ],
+      "minimumOrder": 1,
+      "imagename": "aircurtain"
+    },
+    {
+      "id": "glue-pad-fly-catcher",
+      "name": "Glue Pad Fly Catcher (UV)",
+      "categoryId": "pvc-curtains",
+      "capacity": "Replaceable glue board",
+      "material": "Powder-coated metal / ABS body + UV tubes",
+      "color": "White",
+      "structure": "Wall-mount UV fly catcher with sticky glue board",
+      "usage": "Commercial kitchens, Food processing, Bakeries, Hospitals, Pharma, Restaurants",
+      "size": "As per model",
+      "finish": "Matte",
+      "description": "Silent UV fly catcher that traps flies and flying insects on a replaceable glue board instead of zapping them. There is no spark, sound or scattered insect fragments, so it is the preferred choice near food preparation, packing areas and hospitals. Discreet wall mounting; change the glue board when it fills up to keep it working at full strength.",
+      "features": [
+        "UV light attracts flies; sticky glue board traps them",
+        "Silent — no zapping, spark or insect fragments",
+        "Safe near food preparation & packing areas",
+        "Replaceable glue boards — easy, hygienic change",
+        "Wall-mount; discreet design for customer areas",
+        "Chemical-free — no sprays or fumes",
+        "Glue boards and UV tubes available as spares"
+      ],
+      "minimumOrder": 1,
+      "imagename": "gluepadflycatcher"
     },
     {
       "id": "bio-medical-waste-bin",

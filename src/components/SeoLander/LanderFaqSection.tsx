@@ -1,3 +1,5 @@
+import "./LanderFaqSection.css";
+
 type LanderFaq = {
   question: string;
   answer: string;

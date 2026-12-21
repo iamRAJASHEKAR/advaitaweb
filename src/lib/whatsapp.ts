@@ -63,7 +63,7 @@ export function whatsappTopicFromPath(pathname: string): string {
       chemicals: "Cleaning chemicals",
       outdoor: "Outdoor dustbins",
       "feminine-hygiene": "Feminine hygiene",
-      "pvc-curtains": "PVC curtain",
+      "pvc-curtains": "PVC / air curtain",
       "bio-medical-waste-solutions": "Bio-medical waste",
       "commercial-kitchen-solutions": "Kitchen equipment",
     };

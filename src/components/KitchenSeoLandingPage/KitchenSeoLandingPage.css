@@ -271,60 +271,6 @@
   }
 }
 
-.ksl-faq-section .section__header > div {
-  width: 100%;
-}
-
-.ksl-faq__list {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 10px 12px;
-  width: 100%;
-  max-width: none;
-}
-
-.ksl-faq__item {
-  border: 1px solid var(--color-border-light);
-  border-radius: 8px;
-  background: var(--color-bg-main);
-  padding: 0 12px;
-  min-width: 0;
-  align-self: start;
-}
-
-.ksl-faq__question {
-  cursor: pointer;
-  font-weight: 650;
-  color: var(--color-primary);
-  padding: 11px 0;
-  list-style: none;
-  font-size: 14px;
-  line-height: 1.35;
-}
-
-.ksl-faq__question::-webkit-details-marker {
-  display: none;
-}
-
-.ksl-faq__question::after {
-  content: "+";
-  float: right;
-  margin-left: 8px;
-  font-weight: 700;
-  color: var(--color-text-muted);
-}
-
-.ksl-faq__item[open] .ksl-faq__question::after {
-  content: "−";
-}
-
-.ksl-faq__answer {
-  margin: 0 0 12px;
-  color: var(--color-text-secondary);
-  line-height: 1.5;
-  font-size: 13.5px;
-}
-
 .ksl-enquiry-wrap {
   background: var(--color-primary);
   color: var(--color-text-inverse);
@@ -573,10 +519,6 @@
 
   .ksl-product-row__actions .btn {
     width: 100%;
-  }
-
-  .ksl-faq__list {
-    grid-template-columns: 1fr;
   }
 
   .ksl-enquiry__layout {

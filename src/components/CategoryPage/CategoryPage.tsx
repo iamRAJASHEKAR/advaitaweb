@@ -11,9 +11,11 @@ import { Link, useParams, useNavigate, useSearchParams } from "react-router-dom"
 import "./CategoryPage.css";
 import type { Product, ProductCategory } from "../../comms/types";
 import { strings } from "../../comms/strings";
+import { categoryFaqs } from "../../comms/categoryFaqs";
 import type { EnquiryContext } from "../../lib/enquiry";
 import { categoryProductUrl, categoryUrl, paths, productUrl } from "../../routes/paths";
 import { NotFoundPage } from "../NotFoundPage/NotFoundPage";
+import { LanderFaqSection } from "../SeoLander";
 import { ProductDetailsPanel } from "../ProductDetailsPanel/ProductDetailsPanel";
 import { ProductMobileCard } from "./ProductMobileCard";
 import { ProductMobileDetail } from "./ProductMobileDetail";
@@ -301,6 +303,8 @@ export function CategoryPage({
     return <NotFoundPage resourceLabel="category" />;
   }
 
+  const categoryFaqBlock = categoryFaqs[category.id];
+
   return (
     <section className="shell section category-page">
       <button
@@ -454,7 +458,14 @@ export function CategoryPage({
         />
       )}
 
-      {afterContent}
+      {afterContent ??
+        (categoryFaqBlock && (
+          <LanderFaqSection
+            titleId={`category-faq-${category.id}`}
+            title={categoryFaqBlock.title}
+            faqs={categoryFaqBlock.faqs}
+          />
+        ))}
     </section>
   );
 }
