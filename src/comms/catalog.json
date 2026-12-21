@@ -158,15 +158,15 @@
     {
       "id": "outdoor",
       "name": "Outdoor Dustbins & Trolleys",
-      "tagline": "Supply of outdoor dustbins, steel trolleys, custom trolleys, and heavy-duty waste solutions.",
+      "tagline": "Outdoor waste segregation bins and mobile cleaning trolleys for commercial and public spaces.",
       "items": [
-        "Outdoor dustbins (stainless steel, HDPE)",
-        "Steel trolleys & housekeeping carts",
-        "Custom trolleys to specification",
-        "Heavy-duty waste containers"
+        "Stainless steel 2- and 3-compartment segregation bins",
+        "FRP duo and trio segregation bins",
+        "Outdoor dustbins and housekeeping trolleys",
+        "Custom colour coding, dimensions, and other specification changes"
       ],
-      "lead": "Lead time: 5-7 days; custom trolleys on quote",
-      "availability": "Bulk and custom orders welcome"
+      "lead": "Lead time and configuration confirmed at quotation",
+      "availability": "Bulk supply; colour coding and other custom changes available on request"
     },
     {
       "id": "feminine-hygiene",
@@ -678,26 +678,92 @@
     },
     {
       "id": "ss-trio-bin",
-      "name": "Stainless Steel Trio Bin",
-      "categoryId": "waste",
-      "price": 4200,
-      "capacity": "3 x 20 Liters",
-      "material": "Stainless Steel 304",
-      "color": "Silver",
-      "structure": "3-compartment segregation",
-      "usage": "Corporate, Hospitals, Malls",
-      "size": "18\" x 14\" x 32\"",
-      "grade": "SS 304",
-      "finish": "Polished",
-      "description": "Premium stainless steel waste segregation unit with three compartments for proper waste management and recycling.",
+      "name": "Stainless Steel 3-in-1 Segregation Bin",
+      "categoryId": "outdoor",
+      "price": 24812,
+      "approximatePrice": true,
+      "capacity": "Confirmed for selected model",
+      "material": "Stainless steel",
+      "color": "Silver; custom colour coding available",
+      "structure": "Rectangular, open-top, floor-mounted 3-compartment unit",
+      "usage": "Outdoor areas, offices, hospitals, industrial facilities, and public spaces",
+      "size": "3-in-1, 4-in-1, and custom sizes available",
+      "description": "Stainless steel 3-in-1 outdoor dustbin for waste segregation in offices, hospitals, industrial facilities, and public spaces. This floor-standing trio bin has three open-top sections for collecting different waste streams at a shared disposal point. The rectangular stainless steel body has a silver appearance and is suited to commercial environments. 3-in-1 and 4-in-1 configurations and custom sizes are available. Custom colour coding, waste labels, and other changes can be requested. Confirm capacity, dimensions, steel grade, sheet thickness, country of origin, and order quantity when requesting a quote.",
       "features": [
-        "Three-compartment design",
-        "Premium SS 304 grade",
-        "Color-coded lids included",
-        "Polished finish",
-        "Integrated collection tray"
+        "Three open-top sections for waste segregation",
+        "Rectangular, floor-mounted stainless steel body",
+        "Silver appearance with custom colour coding and labels on request",
+        "Suitable for outdoor, office, hospital, industrial, and public areas",
+        "Reference sheet thickness: 1.2 mm; confirm for the selected model",
+        "Capacity, steel grade, dimensions, origin, and order quantity confirmed at quotation"
       ],
-      "minimumOrder": 2
+      "imagename": "ssthreeinone"
+    },
+    {
+      "id": "ss-duo-bin",
+      "name": "Stainless Steel 2-in-1 Segregation Bin",
+      "categoryId": "outdoor",
+      "price": 16541,
+      "approximatePrice": true,
+      "capacity": "Confirmed for selected model",
+      "material": "Stainless steel",
+      "color": "Silver; custom colour coding available",
+      "structure": "Floor-mounted, 2-compartment unit",
+      "usage": "Outdoor areas, offices, campuses, and commercial premises",
+      "size": "Dimensions confirmed at quotation",
+      "description": "A two-compartment stainless steel bin for locations that need a compact, clearly arranged waste-sorting point. The capacity, steel grade, and finish can vary by model; share your site requirements for a suitable configuration. Custom colour coding and other specification changes can be requested.",
+      "features": [
+        "Two separate sections for waste sorting",
+        "Floor-standing format for shared disposal areas",
+        "Silver finish or custom colour coding",
+        "Capacity and steel grade confirmed for the selected model",
+        "Other specification changes available on request"
+      ],
+      "imagename": "sstwoinone"
+    },
+    {
+      "id": "frp-trio-bin",
+      "name": "FRP Trio Bin (3-in-1)",
+      "categoryId": "outdoor",
+      "price": 16500,
+      "approximatePrice": true,
+      "capacity": "Available model: 3 × 60 L",
+      "material": "FRP body; inner-bin material varies by model",
+      "color": "Custom colour coding available",
+      "structure": "Floor-mounted, 3-compartment unit",
+      "usage": "Outdoor areas, campuses, offices, and public spaces",
+      "size": "Typical model: approximately 1200 × 400 × 800 mm",
+      "description": "A three-section FRP segregation station for outdoor and shared-use locations. A referenced configuration offers three 60 L compartments; dimensions and inner-bin construction can vary between models, so confirm the chosen specification at quotation. Custom colour coding, labels, and other changes can be discussed on request.",
+      "features": [
+        "Three separate compartments for waste sorting",
+        "FRP outer body",
+        "Example configuration with 3 × 60 L capacity",
+        "Colour coding and labels can be specified",
+        "Dimensions and inner-bin material confirmed for the selected model"
+      ],
+      "imagename": "frpthreeinone"
+    },
+    {
+      "id": "frp-duo-bin",
+      "name": "FRP Duo Bin (2-in-1)",
+      "categoryId": "outdoor",
+      "price": 11250,
+      "approximatePrice": true,
+      "capacity": "Model options up to 120 L overall; confirm compartment split",
+      "material": "FRP",
+      "color": "Custom colour coding available",
+      "structure": "Floor-mounted, 2-compartment unit",
+      "usage": "Outdoor areas, offices, malls, and public spaces",
+      "size": "Dimensions confirmed at quotation",
+      "description": "A two-compartment FRP bin for sites that need separated disposal in a single floor-standing unit. Available capacity and the split between compartments depend on the selected model; confirm these details before ordering. Custom colour coding and other specification changes can be requested with your enquiry.",
+      "features": [
+        "Two separate compartments for waste sorting",
+        "FRP construction",
+        "Model options with up to 120 L overall capacity",
+        "Colour coding and labels can be specified",
+        "Dimensions and compartment capacity confirmed at quotation"
+      ],
+      "imagename": "frptwoinone"
     },
     {
       "id": "queue-manager-velvet-rope",

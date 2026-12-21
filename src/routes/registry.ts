@@ -28,6 +28,7 @@ export type PageType =
   | "category-pattern"
   | "kitchen-hub"
   | "kitchen-lander"
+  | "outdoor-lander"
   | "bmw-ranking"
   | "bmw-lander"
   | "redirect";
@@ -153,6 +154,15 @@ const staticRoutes: RegisteredRoute[] = [
     sitemap: true,
     priority: 0.9,
     changefreq: "weekly",
+  },
+  {
+    id: "outdoor-segregation-bins",
+    path: paths.outdoorSegregationBins,
+    pageType: "outdoor-lander",
+    seoKey: paths.outdoorSegregationBins,
+    sitemap: true,
+    priority: 0.85,
+    changefreq: "monthly",
   },
   {
     id: "redirect-privacypolicy",

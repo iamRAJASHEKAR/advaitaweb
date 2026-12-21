@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import "./ProductGrid.css";
 import type { Product } from "../../comms/types";
 import { strings } from "../../comms/strings";
+import { formatProductPrice } from "../../comms/productPricing";
 import type { EnquiryContext } from "../../lib/enquiry";
 import { paths, productUrl } from "../../routes/paths";
 
@@ -61,10 +62,7 @@ export function ProductGrid({
               </div>
               <div className="product-card__body">
                 <p className="product-card__name">{product.name}</p>
-                <p className="product-card__price">
-                  ₹ {product.price.toLocaleString()}{" "}
-                  {product.priceUnit ?? strings.productCard.priceSuffix}
-                </p>
+                <p className="product-card__price">{formatProductPrice(product)}</p>
                 <p className="product-card__meta product-card__meta--compact">
                   {compactMaterial(product.material)}.{compactStructure(product.structure)}
                 </p>

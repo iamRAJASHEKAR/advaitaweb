@@ -68,7 +68,7 @@
 
 .category-page__split {
   display: grid;
-  grid-template-columns: minmax(168px, 22.4%) minmax(0, 77.6%);
+  grid-template-columns: minmax(168px, 22.4%) minmax(0, 1fr);
   gap: 20px;
   align-items: start;
   min-width: 0;
@@ -249,19 +249,38 @@
   border-bottom: none;
 }
 
-.category-page__product-layout {
+.category-page__detail .category-page__product-layout {
   margin-bottom: 0;
-  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
   grid-template-areas:
     "toolbar toolbar"
     "gallery summary"
-    "description features";
-  gap: 10px 24px;
-  align-items: stretch;
+    "extra extra";
+  gap: 12px 20px;
+  align-items: start;
 }
 
 .category-page__detail .product-summary {
-  gap: 12px;
+  gap: 10px;
+  height: auto;
+}
+
+.category-page__detail .specs-grid {
+  flex: 0 0 auto;
+  gap: 10px;
+  padding: 12px;
+}
+
+.category-page__detail .product-extra {
+  grid-area: extra;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.category-page__detail .product-description,
+.category-page__detail .product-features {
+  grid-area: auto;
 }
 
 .category-page__empty {
@@ -285,26 +304,24 @@
 
 .category-page__detail .product-gallery {
   position: static;
+  align-self: start;
+  height: auto;
 }
 
 .category-page__detail .main-image {
   border: none;
   background: transparent;
   border-radius: 0;
-  aspect-ratio: auto;
-  height: 100%;
+  aspect-ratio: 4 / 3;
+  height: auto;
+  max-height: 300px;
   min-height: 0;
-  align-items: flex-start;
-  justify-content: flex-start;
+  flex: 0 0 auto;
 }
 
 .category-page__detail .main-image img {
   object-fit: contain;
-  object-position: left top;
-}
-
-.category-page__detail .product-gallery {
-  height: 100%;
+  object-position: center;
 }
 
 .category-page__detail .product-description,
@@ -313,7 +330,7 @@
 }
 
 .category-page__detail .product-toolbar .product-title {
-  font-size: 24px;
+  font-size: 20px;
 }
 
 @media (max-width: 900px) {

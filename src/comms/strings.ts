@@ -284,6 +284,8 @@ export const strings = {
   },
   productCard: {
     priceSuffix: "/ piece",
+    approximatePrice: "Approx.",
+    priceOnRequest: "Price on request",
     detailsCta: "Call now",
     quoteCta: "Get quote",
     sizesPrefix: "Sizes:",

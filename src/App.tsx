@@ -28,6 +28,7 @@ import { QuoteForm } from "./components/Forms/QuoteForm";
 import { CommercialKitchenPage } from "./components/CommercialKitchenPage/CommercialKitchenPage";
 import { KitchenSeoLandingPage } from "./components/KitchenSeoLandingPage/KitchenSeoLandingPage";
 import { BioMedicalSeoPage } from "./components/BioMedicalSeoPage/BioMedicalSeoPage";
+import { OutdoorSegregationPage } from "./components/OutdoorSegregationPage/OutdoorSegregationPage";
 import { paths, categoryUrl, productUrl } from "./routes/paths";
 import {
   getDedicatedProductRoutes,
@@ -236,6 +237,10 @@ function App() {
           <Route
             path={paths.commercialKitchenSolutions}
             element={<CommercialKitchenPage onEnquire={openQuoteModal} />}
+          />
+          <Route
+            path={paths.outdoorSegregationBins}
+            element={<OutdoorSegregationPage onEnquire={openQuoteModal} />}
           />
           {kitchenLanderRoutes.map((route) => (
             <Route

@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import "../ProductDetailPage/ProductDetailPage.css";
 import type { Product } from "../../comms/types";
 import { strings } from "../../comms/strings";
+import { formatProductPrice } from "../../comms/productPricing";
 import type { EnquiryContext } from "../../lib/enquiry";
 import { buildWhatsAppUrl, whatsappProductTopic } from "../../lib/whatsapp";
 
@@ -131,10 +132,7 @@ export function ProductDetailsPanel({
         ) : null}
 
         <div className="price-section">
-          <span className="price">
-            ₹ {product.price.toLocaleString()}{" "}
-            {product.priceUnit ?? strings.productCard.priceSuffix}
-          </span>
+          <span className="price">{formatProductPrice(product)}</span>
           <button
             type="button"
             onClick={() =>
@@ -146,11 +144,7 @@ export function ProductDetailsPanel({
           </button>
         </div>
 
-        {fullPageHref ? (
-          <p className="product-full-page-link">
-            <Link to={fullPageHref}>{strings.productDetail.viewFullPage}</Link>
-          </p>
-        ) : null}
+        
 
         {detailSpecs.length > 0 ? (
           <div className="specs-grid">
