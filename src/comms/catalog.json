@@ -1082,7 +1082,7 @@
         "Washable, reusable & long-lasting"
       ],
       "minimumOrder": 1,
-      "imagename": "pvcstripcurtain"
+      "imagename": "pvccurtain"
     },
     {
       "id": "electric-fly-killer",
@@ -1108,7 +1108,7 @@
         "Durable build for continuous use"
       ],
       "minimumOrder": 2,
-      "imagename": "flykiller"
+      "imagename": "pvccurtain"
     },
     {
       "id": "entry-shoe-cover-dispenser",
@@ -1131,7 +1131,7 @@
         "Ideal for hospitals, labs & clean rooms"
       ],
       "minimumOrder": 1,
-      "imagename": "shoecoverdispenser"
+      "imagename": "pvccurtain"
     },
     {
       "id": "polar-freezer-pvc-curtain",
@@ -1247,12 +1247,14 @@
         "Available with curtains or as a replacement part"
       ],
       "minimumOrder": 1,
-      "imagename": "pvchanger"
+      "imagename": "industrialpvc"
     },
     {
       "id": "air-curtain",
       "name": "Air Curtain (Centrifugal, Metal Body)",
       "categoryId": "pvc-curtains",
+      "price": 18567,
+      "approximatePrice": true,
       "capacity": "Air flow up to 2,534 m³/h (5 ft model)",
       "sizes": [
         "2 ft",
@@ -1266,11 +1268,13 @@
       "usage": "Shops & showrooms, Restaurants & commercial kitchens, Cold rooms, Hospitals & clinics, Offices, Supermarkets",
       "size": "Available sizes: 2 ft, 3 ft, 5 ft, 6 ft | Mounting height 8–10 ft",
       "finish": "Powder-coated",
-      "description": "Air curtain that sends a strong, even sheet of air down across an open doorway, keeping cooled or heated air inside while blocking dust, smoke and flying insects. Customers walk through freely with no strips or doors. Centrifugal blower with an all-metal body, high/low speed switch, long-life motor and overheating protection. Choose a size equal to or slightly wider than your door: 2 ft, 3 ft, 5 ft or 6 ft. Detailed specs for each size are confirmed at quotation.",
+      "description": "Air curtain that sends a strong, even sheet of air down across an open doorway, keeping cooled or heated air inside while blocking dust, smoke and flying insects. Customers walk through freely with no strips or doors. Centrifugal blower with an all-metal body, high/low speed switch, long-life motor and overheating protection. Choose a size equal to or slightly wider than your door: 2 ft, 3 ft, 5 ft or 6 ft. Approx. price ₹18,567; exact price and specs for each size are confirmed at quotation.",
       "features": [
+        "Approx. price ₹18,567",
         "Available sizes: 2 ft, 3 ft, 5 ft, 6 ft",
-        "3 ft model: 450 W, air flow 1,520 m³/h, 900 × 230 × 212 mm",
-        "5 ft model: 750 W, air flow 2,534 m³/h",
+        "3 ft model: 450 W, air flow 1,520 m³/h, 900 × 230 × 212 mm, 2 motors & 3 blowers",
+        "5 ft model: 750 W, air flow 2,534 m³/h, 1500 × 230 × 212 mm, 3 motors & 5 blowers",
+        "Forward-bending centrifugal blade wheel with volute design — high air volume, low noise",
         "Air speed up to 21 m/s (high) — strong barrier across the doorway",
         "High / low speed switch; noise approx. 68–70 dB (high), 62–63 dB (low)",
         "Long-life motor (~5,000 hours) with overheating protection",
@@ -1283,17 +1287,26 @@
     },
     {
       "id": "glue-pad-fly-catcher",
-      "name": "Glue Pad Fly Catcher (UV)",
+      "name": "UV Fly Catcher (2 & 3 Tube)",
       "categoryId": "pvc-curtains",
-      "capacity": "Replaceable glue board",
-      "material": "Powder-coated metal / ABS body + UV tubes",
-      "color": "White",
-      "structure": "Wall-mount UV fly catcher with sticky glue board",
+      "price": 4350,
+      "approximatePrice": true,
+      "capacity": "2-tube and 3-tube UV models",
+      "sizes": [
+        "2 tubes",
+        "3 tubes"
+      ],
+      "material": "Brushed stainless steel body + UV tubes",
+      "color": "Silver / Black",
+      "structure": "Wall-mount UV fly catcher with replaceable glue board",
       "usage": "Commercial kitchens, Food processing, Bakeries, Hospitals, Pharma, Restaurants",
-      "size": "As per model",
-      "finish": "Matte",
-      "description": "Silent UV fly catcher that traps flies and flying insects on a replaceable glue board instead of zapping them. There is no spark, sound or scattered insect fragments, so it is the preferred choice near food preparation, packing areas and hospitals. Discreet wall mounting; change the glue board when it fills up to keep it working at full strength.",
+      "size": "2-tube or 3-tube model",
+      "finish": "Brushed steel",
+      "description": "Brushed stainless steel UV fly catcher in 2-tube and 3-tube models. Blue UV tubes attract flies and flying insects, which are trapped on a replaceable glue board instead of being zapped. There is no spark, sound or scattered insect fragments, so it is the preferred choice near food preparation, packing areas and hospitals. Approx. price ₹4,350 for the 3-tube model.",
       "features": [
+        "Approx. price ₹4,350 (3-tube model)",
+        "Available in 2-tube and 3-tube models",
+        "Brushed stainless steel body with slotted front",
         "UV light attracts flies; sticky glue board traps them",
         "Silent — no zapping, spark or insect fragments",
         "Safe near food preparation & packing areas",
@@ -1303,7 +1316,7 @@
         "Glue boards and UV tubes available as spares"
       ],
       "minimumOrder": 1,
-      "imagename": "gluepadflycatcher"
+      "imagename": "flycatcher"
     },
     {
       "id": "bio-medical-waste-bin",
