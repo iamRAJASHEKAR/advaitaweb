@@ -49,6 +49,9 @@ export function whatsappTopicFromPath(pathname: string): string {
     return "Commercial dishwasher Bengaluru";
   if (path === paths.spoonSterilizerSupplierBengaluru) return "Spoon sterilizer Bengaluru";
   if (path === paths.commercialKitchenUtensilsSupplier) return "Commercial kitchen utensils";
+  if (path === paths.airCurtain) return "Air curtain";
+  if (path === paths.pvcStripCurtain) return "PVC strip curtain";
+  if (path === paths.flyKiller) return "Fly killer / fly catcher";
   if (path === paths.bioMedicalWasteSolutions) return "Bio-medical waste solutions";
   if (path === paths.bioMedicalWasteBin) return "Bio-medical waste bin";
   if (path.includes("biomedical") || path.includes("bio-medical") || path.includes("ss-304-biomedical") || path.includes("foot-operated-hdpe") || path.includes("cpcb-kspcb-nabh")) {
@@ -63,7 +66,7 @@ export function whatsappTopicFromPath(pathname: string): string {
       chemicals: "Cleaning chemicals",
       outdoor: "Outdoor dustbins",
       "feminine-hygiene": "Feminine hygiene",
-      "pvc-curtains": "PVC curtain",
+      "pvc-curtains": "PVC / air curtain",
       "bio-medical-waste-solutions": "Bio-medical waste",
       "commercial-kitchen-solutions": "Kitchen equipment",
     };

@@ -23,18 +23,11 @@ export function ContactForm() {
     const phone = String(formData.get("phone") || "").trim();
     const email = String(formData.get("email") || "").trim();
     const message = String(formData.get("message") || "").trim();
-    const consent = formData.get("consent");
     const normalizedPhone = normalizePhone(phone);
     const selection = resolveEnquirySelection(
       String(formData.get("categoryId") || "").trim(),
       String(formData.get("productId") || "").trim(),
     );
-
-    if (!consent) {
-      setError(strings.forms.consentRequired);
-      setIsSubmitting(false);
-      return;
-    }
 
     if (!isValidIndianMobile(normalizedPhone)) {
       setError(strings.forms.contact.phoneInvalid);

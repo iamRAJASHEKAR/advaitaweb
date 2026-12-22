@@ -2,6 +2,7 @@ import { useEffect } from "react";
 import "./ProductDetailPage.css";
 import type { Product } from "../../comms/types";
 import { strings } from "../../comms/strings";
+import { formatProductPrice } from "../../comms/productPricing";
 import type { EnquiryContext } from "../../lib/enquiry";
 import { ProductDetailsPanel } from "../ProductDetailsPanel/ProductDetailsPanel";
 
@@ -45,9 +46,7 @@ export function ProductDetailPage({
                 >
                   <img src={item.images[0]} alt={item.name} loading="lazy" decoding="async" />
                   <h4>{item.name}</h4>
-                  <p className="price-mini">
-                    ₹ {item.price.toLocaleString()} {strings.productCard.priceSuffix}
-                  </p>
+                  <p className="price-mini">{formatProductPrice(item)}</p>
                 </div>
               ))}
             </div>

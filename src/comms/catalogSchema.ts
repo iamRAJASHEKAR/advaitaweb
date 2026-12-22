@@ -36,13 +36,17 @@ const categorySchema = z.object({
   items: z.array(z.string()),
   lead: z.string(),
   availability: z.string(),
+  seoTitle: z.string().max(70).optional(),
+  seoDescription: z.string().max(160).optional(),
+  keywords: z.string().optional(),
 });
 
 const productSchema = z.object({
   id: z.string().min(1),
   name: z.string().min(1),
   categoryId: z.string().min(1),
-  price: z.number().nonnegative(),
+  price: z.number().nonnegative().optional(),
+  approximatePrice: z.boolean().optional(),
   priceUnit: z.string().optional(),
   capacity: z.string(),
   sizes: z.array(z.string()).optional(),

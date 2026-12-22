@@ -48,7 +48,7 @@ export function TermsOfServicePage() {
               scrape content for competitive misuse, or submit false enquiry information.
             </p>
             <p>
-              Enquiry forms require consent to be contacted and acknowledgement of our{" "}
+              By submitting an enquiry form, you consent to be contacted and acknowledge our{" "}
               <Link to={paths.privacyPolicy}>Privacy Policy</Link> and these Terms.
             </p>
           </section>

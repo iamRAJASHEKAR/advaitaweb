@@ -8,6 +8,7 @@
 import catalogJson from "../comms/catalog.json";
 import { kitchenLandingPageList } from "../comms/kitchenLandingPages";
 import { bioMedicalSeoRoutes } from "../comms/seoRoutesData";
+import { entryHygieneLandingPageList } from "../comms/entryHygieneLandingPages";
 import {
   categoryUrl,
   paths,
@@ -28,6 +29,8 @@ export type PageType =
   | "category-pattern"
   | "kitchen-hub"
   | "kitchen-lander"
+  | "outdoor-lander"
+  | "entry-lander"
   | "bmw-ranking"
   | "bmw-lander"
   | "redirect";
@@ -155,6 +158,15 @@ const staticRoutes: RegisteredRoute[] = [
     changefreq: "weekly",
   },
   {
+    id: "outdoor-segregation-bins",
+    path: paths.outdoorSegregationBins,
+    pageType: "outdoor-lander",
+    seoKey: paths.outdoorSegregationBins,
+    sitemap: true,
+    priority: 0.85,
+    changefreq: "monthly",
+  },
+  {
     id: "redirect-privacypolicy",
     path: "/privacypolicy",
     pageType: "redirect",
@@ -193,6 +205,17 @@ const kitchenLanderRoutes: RegisteredRoute[] = kitchenLandingPageList.map(
   }),
 );
 
+const entryLanderRoutes: RegisteredRoute[] = entryHygieneLandingPageList.map((page) => ({
+  id: `entry-${page.id}`,
+  path: page.path,
+  pageType: "entry-lander" as const,
+  seoKey: page.path,
+  sitemap: true,
+  priority: 0.9,
+  changefreq: "weekly" as const,
+  landerId: page.id,
+}));
+
 const bmwLanderRoutes: RegisteredRoute[] = bioMedicalSeoRoutes.map((route) => ({
   id: `bmw-${route.id}`,
   path: route.path,
@@ -204,6 +227,9 @@ const bmwLanderRoutes: RegisteredRoute[] = bioMedicalSeoRoutes.map((route) => ({
   landerId: route.id,
 }));
 
+/** Categories (and their products) already listed in public/sitemap.xml. */
+const sitemapCategoryIds = new Set(["pvc-curtains"]);
+
 /** Concrete category URLs (for future sitemap). Pattern route still handles rendering. */
 const categoryConcreteRoutes: RegisteredRoute[] = catalogJson.categories.map(
   (category) => {
@@ -213,8 +239,7 @@ const categoryConcreteRoutes: RegisteredRoute[] = catalogJson.categories.map(
       path,
       pageType: "category" as const,
       seoKey: path,
-      // Not in public/sitemap.xml yet — flip during SEO phase after URL policy is set.
-      sitemap: false,
+      sitemap: sitemapCategoryIds.has(category.id),
       priority: 0.8,
       changefreq: "weekly" as const,
       categoryId: category.id,
@@ -232,8 +257,7 @@ const productConcreteRoutes: RegisteredRoute[] = catalogJson.products.map(
       pageType: "product" as const,
       seoKey: path,
       // Dedicated BMW bin is listed in staticRoutes with sitemap: true.
-      // Flip remaining products to true in the SEO phase after URL policy.
-      sitemap: false,
+      sitemap: sitemapCategoryIds.has(product.categoryId),
       priority: 0.7,
       changefreq: "monthly" as const,
       productId: product.id,
@@ -249,6 +273,7 @@ const productConcreteRoutes: RegisteredRoute[] = catalogJson.products.map(
 export const appRoutes: RegisteredRoute[] = [
   ...staticRoutes,
   ...kitchenLanderRoutes,
+  ...entryLanderRoutes,
   ...bmwLanderRoutes,
   ...categoryConcreteRoutes,
   ...productConcreteRoutes,
@@ -276,6 +301,7 @@ function assertUniqueRouterPaths(routes: RegisteredRoute[]) {
 assertUniqueRouterPaths([
   ...staticRoutes,
   ...kitchenLanderRoutes,
+  ...entryLanderRoutes,
   ...bmwLanderRoutes,
 ]);
 
@@ -285,7 +311,7 @@ export function getRoutesByPageType(pageType: PageType): RegisteredRoute[] {
 
 /** Routes that become React Router `<Route>` entries (not concrete catalog duplicates). */
 export function getRouterRoutes(): RegisteredRoute[] {
-  return [...staticRoutes, ...kitchenLanderRoutes, ...bmwLanderRoutes];
+  return [...staticRoutes, ...kitchenLanderRoutes, ...entryLanderRoutes, ...bmwLanderRoutes];
 }
 
 export function getRedirectRoutes(): RegisteredRoute[] {

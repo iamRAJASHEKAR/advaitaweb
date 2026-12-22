@@ -58,8 +58,6 @@ export function LeadCaptureForm({ variant = "section", product }: LeadCaptureFor
     const company = String(formData.get("company") || "").trim();
     const city = String(formData.get("city") || "").trim();
     const requirement = String(formData.get("requirement") || "").trim();
-    const consent = formData.get("consent");
-
     if (spamField) {
       setError("Unable to submit this request.");
       return;
@@ -67,11 +65,6 @@ export function LeadCaptureForm({ variant = "section", product }: LeadCaptureFor
 
     if (!isValidIndianMobile(normalizedPhone)) {
       setError(INVALID_MOBILE_MESSAGE);
-      return;
-    }
-
-    if (!consent) {
-      setError(strings.forms.consentRequired);
       return;
     }
 

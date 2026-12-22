@@ -7,13 +7,19 @@ export type ProductCategory = {
   items: string[];
   lead: string;
   availability: string;
+  /** Search result title; falls back to "name | legal name". */
+  seoTitle?: string;
+  /** Meta description (≤160 chars); falls back to tagline + lead. */
+  seoDescription?: string;
+  keywords?: string;
 };
 
 export type Product = {
   id: string;
   name: string;
   categoryId: string;
-  price: number;
+  price?: number;
+  approximatePrice?: boolean;
   /** Overrides default "/ piece" (e.g. "/ SFT"). */
   priceUnit?: string;
   images: string[];

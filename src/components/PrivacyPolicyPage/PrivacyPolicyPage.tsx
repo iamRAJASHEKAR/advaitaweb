@@ -78,8 +78,7 @@ export function PrivacyPolicyPage() {
           <section className="privacy-policy__section" id="consent">
             <h2>4. Consent &amp; lawful use</h2>
             <p>
-              When you submit an enquiry form on our website, you must tick a consent checkbox
-              confirming that:
+              When you submit an enquiry form on our website, you confirm that:
             </p>
             <ul>
               <li>

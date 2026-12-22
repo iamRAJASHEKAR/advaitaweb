@@ -30,14 +30,6 @@ export function CallbackForm({ onClose }: FormProps) {
     const normalizedPhone = normalizePhone(phone);
     const preferredTime = String(formData.get("preferredTime") || "");
     const requirement = String(formData.get("message") || "");
-    const consent = formData.get("consent");
-
-    if (!consent) {
-      setError(strings.forms.consentRequired);
-      setIsSubmitting(false);
-      return;
-    }
-
     if (!isValidIndianMobile(normalizedPhone)) {
       setError(INVALID_MOBILE_MESSAGE);
       setIsSubmitting(false);

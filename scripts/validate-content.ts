@@ -9,6 +9,8 @@ import { parseCatalogJson } from "../src/comms/catalogSchema";
 import { validateLanderMetas } from "../src/comms/landerSchema";
 import { kitchenLandingPageList } from "../src/comms/kitchenLandingPages";
 import { bioMedicalSeoRoutes } from "../src/comms/seoRoutesData";
+import { outdoorLandingContent } from "../src/comms/outdoorLandingContent";
+import { entryHygieneLandingPageList } from "../src/comms/entryHygieneLandingPages";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const catalogRaw = JSON.parse(
@@ -29,8 +31,21 @@ try {
 try {
   validateLanderMetas("kitchenLandingPages", kitchenLandingPageList);
   validateLanderMetas("bioMedicalSeoRoutes", bioMedicalSeoRoutes);
+  validateLanderMetas("outdoorLandingContent", [outdoorLandingContent]);
+  const productIds = new Set(catalogRaw.products.map((product: { id: string }) => product.id));
+  for (const id of outdoorLandingContent.productIds) {
+    if (!productIds.has(id)) throw new Error(`Outdoor landing references unknown product "${id}"`);
+  }
+  validateLanderMetas("entryHygieneLandingPages", [...entryHygieneLandingPageList]);
+  for (const page of entryHygieneLandingPageList) {
+    if (page.title.length > 70) throw new Error(`${page.id}: title over 70 chars`);
+    if (page.description.length > 160) throw new Error(`${page.id}: description over 160 chars`);
+    for (const id of page.productIds) {
+      if (!productIds.has(id)) throw new Error(`${page.id} references unknown product "${id}"`);
+    }
+  }
   console.log(
-    `landers OK (${kitchenLandingPageList.length} kitchen, ${bioMedicalSeoRoutes.length} BMW)`,
+    `landers OK (${kitchenLandingPageList.length} kitchen, ${bioMedicalSeoRoutes.length} BMW, ${entryHygieneLandingPageList.length} entry hygiene)`,
   );
 } catch (error) {
   console.error("Lander validation failed:");

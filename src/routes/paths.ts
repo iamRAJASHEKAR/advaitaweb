@@ -8,6 +8,7 @@ export const paths = {
   termsAndConditions: "/terms-and-conditions",
   comingSoon: "/coming-soon",
   bioMedicalWasteBin: "/bio-medical-waste-bin.html",
+  outdoorSegregationBins: "/outdoor-waste-segregation-bins.html",
   /** Existing Google ranking page — do not rename or change this path. */
   bioMedicalWasteSolutions: "/bio-medical-waste-solutions.html",
   biomedicalWasteBinTrolleyManufacturerBengaluru:
@@ -37,6 +38,9 @@ export const paths = {
     "/commercial-dishwasher-supplier-bengaluru.html",
   spoonSterilizerSupplierBengaluru: "/spoon-sterilizer-supplier-bengaluru.html",
   commercialKitchenUtensilsSupplier: "/commercial-kitchen-utensils-supplier.html",
+  airCurtain: "/air-curtain.html",
+  pvcStripCurtain: "/pvc-strip-curtain.html",
+  flyKiller: "/fly-killer.html",
 } as const;
 
 /** Nav labels for Commercial Kitchen & Food Service dropdown */

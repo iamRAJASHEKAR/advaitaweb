@@ -28,6 +28,26 @@ document.querySelectorAll("[data-crawlable-kitchen-path]").forEach((el) => {
   el.classList.add("crawlable-legal-page--mounted");
 });
 
+document.querySelectorAll("[data-crawlable-bmw-path]").forEach((el) => {
+  el.classList.add("crawlable-legal-page--mounted");
+});
+
+document.querySelectorAll("[data-crawlable-entry-path]").forEach((el) => {
+  el.classList.add("crawlable-legal-page--mounted");
+});
+
+document
+  .getElementById("crawlable-bio-medical-waste-bin-page")
+  ?.classList.add("crawlable-legal-page--mounted");
+
+document
+  .getElementById("crawlable-bio-medical-waste-solutions-page")
+  ?.classList.add("crawlable-legal-page--mounted");
+
+document
+  .getElementById("crawlable-products-page")
+  ?.classList.add("crawlable-legal-page--mounted");
+
 const rootElement = document.getElementById("root");
 
 if (!rootElement) {

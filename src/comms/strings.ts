@@ -276,14 +276,16 @@ export const strings = {
     eyebrow: "Wholesale catalogue · Bengaluru",
     title: "Wholesale Hygiene Products for Business Buyers",
     body:
-      "Browse Advaita Hygiene Solutions’ B2B catalogue of washroom supplies, waste management bins, cleaning chemicals, outdoor systems, feminine hygiene products, PVC curtains, and bio-medical waste solutions. Wholesale pricing and dispatch from Bengaluru across Karnataka and India.",
+      "Browse Advaita Hygiene Solutions’ B2B catalogue of washroom supplies, waste management bins, cleaning chemicals, outdoor systems, feminine hygiene products, PVC strip curtains, air curtains, fly killers, and bio-medical waste solutions. Wholesale pricing and dispatch from Bengaluru across Karnataka and India.",
     metaDescription:
-      "Wholesale hygiene products catalogue from Advaita Hygiene Solutions, Bengaluru: washroom supplies, waste bins, cleaning chemicals, outdoor systems, feminine hygiene, PVC curtains, and bio-medical waste solutions for B2B buyers.",
+      "Wholesale hygiene catalogue, Bengaluru: washroom supplies, waste bins, cleaning chemicals, PVC strip & air curtains, fly killers and bio-medical waste products.",
     viewAll: "View all →",
     viewAllLabel: "View all products in",
   },
   productCard: {
     priceSuffix: "/ piece",
+    approximatePrice: "Approx.",
+    priceOnRequest: "Price on request",
     detailsCta: "Call now",
     quoteCta: "Get quote",
     sizesPrefix: "Sizes:",
@@ -297,12 +299,11 @@ export const strings = {
     callbackTitle: "Request Callback",
   },
   forms: {
-    consentLabel: "I agree that",
-    consentLabelAfterCompany:
-      "may contact me by phone, WhatsApp, or email about my business enquiry, and I have read the",
-    consentPrivacyLink: "Privacy Policy",
-    consentTermsLink: "Terms of Service",
-    consentRequired: "Please confirm you agree to be contacted and have read our Privacy Policy.",
+    consentBeforeLink: "By submitting this quotation request, you agree to the",
+    consentTermsLink: "Terms & Conditions",
+    consentCompany: "Advaita Hygiene Solutions",
+    consentAfterCompany:
+      "and consent to being contacted by our team via phone calls, email, SMS or WhatsApp regarding your quotation request and related requirements.",
     quoteSuccess:
       "Quote request submitted successfully! We'll get back to you soon.",
     callbackSuccess:

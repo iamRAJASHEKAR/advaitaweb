@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import "./ProductsPage.css";
 import type { Product, ProductCategory } from "../../comms/types";
 import { strings } from "../../comms/strings";
+import { formatProductPrice } from "../../comms/productPricing";
 import { categoryUrl, productUrl } from "../../routes/paths";
 import { useProductsJsonLd } from "../../seo/useProductsJsonLd";
 
@@ -128,8 +129,7 @@ export function ProductsPage({ categories, products }: ProductsPageProps) {
                     <span className="products-page__card-body">
                       <h3 className="products-page__card-name">{product.name}</h3>
                       <span className="products-page__card-price">
-                        ₹ {product.price.toLocaleString()}{" "}
-                        {product.priceUnit ?? strings.productCard.priceSuffix}
+                        {formatProductPrice(product)}
                       </span>
                     </span>
                   </Link>

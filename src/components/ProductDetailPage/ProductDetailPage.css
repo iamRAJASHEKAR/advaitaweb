@@ -28,6 +28,24 @@
   padding: 0 0 12px;
 }
 
+.product-detail .product-layout {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+  align-items: start;
+}
+
+.product-detail .product-gallery {
+  position: static;
+  align-self: start;
+  height: auto;
+}
+
+.product-detail .main-image {
+  flex: 0 0 auto;
+  height: auto;
+  max-height: 360px;
+  aspect-ratio: 4 / 3;
+}
+
 .product-layout {
   display: grid;
   grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
@@ -432,6 +450,10 @@
       "summary"
       "description"
       "features";
+  }
+
+  .product-detail .product-layout {
+    grid-template-columns: 1fr;
   }
 
   .product-layout--title-above-image {

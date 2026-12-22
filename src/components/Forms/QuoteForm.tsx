@@ -32,17 +32,10 @@ export function QuoteForm({ onClose, initial }: FormProps) {
     const phone = String(formData.get("phone") || "").trim();
     const normalizedPhone = normalizePhone(phone);
     const message = String(formData.get("message") || "").trim();
-    const consent = formData.get("consent");
     const selection = resolveEnquirySelection(
       String(formData.get("categoryId") || "").trim(),
       String(formData.get("productId") || "").trim(),
     );
-
-    if (!consent) {
-      setError(strings.forms.consentRequired);
-      setIsSubmitting(false);
-      return;
-    }
 
     if (!isValidIndianMobile(normalizedPhone)) {
       setError(INVALID_MOBILE_MESSAGE);

@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import type { Product } from "../../comms/types";
+import { formatProductPrice } from "../../comms/productPricing";
 import {
   getBioMedicalSeoRouteById,
   type BioMedicalSeoRoute,
@@ -94,6 +95,7 @@ function ProductRows({
           </div>
           <div className="ksl-product-row__body">
             <h3 className="ksl-product-row__title">{product.name}</h3>
+            <p className="bmw-landing__price">{formatProductPrice(product)}</p>
             <p className="ksl-product-row__desc">{product.description}</p>
             <ul className="bmw-landing__feature-list">
               {product.features.slice(0, 4).map((feature) => (

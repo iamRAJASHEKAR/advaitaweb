@@ -8,6 +8,9 @@
 import { catalogData } from "../comms/comms";
 import { kitchenLandingPageList } from "../comms/kitchenLandingPages";
 import { bioMedicalSeoRoutes } from "../comms/seoRoutesData";
+import { outdoorLandingContent } from "../comms/outdoorLandingContent";
+import { entryHygieneLandingPageList } from "../comms/entryHygieneLandingPages";
+import { assets } from "../assets/assets";
 import { strings } from "../comms/strings";
 import { categoryUrl, paths, productUrl } from "../routes/paths";
 import { defaultOgImageUrl, siteMeta, siteUrl } from "./siteMeta";
@@ -50,9 +53,12 @@ export function getCategorySeo(categoryId: string): RouteSeo | null {
   }
 
   return {
-    title: `${category.name} | ${legalName}`,
-    description: `${category.tagline} ${category.lead}. Wholesale supply across Bengaluru and India.`,
+    title: category.seoTitle ?? `${category.name} | ${legalName}`,
+    description:
+      category.seoDescription ??
+      `${category.tagline} ${category.lead}. Wholesale supply across Bengaluru and India.`,
     path: categoryUrl(categoryId),
+    keywords: category.keywords,
   };
 }
 
@@ -126,6 +132,13 @@ const staticRouteSeo: Record<string, RouteSeo> = {
       "cutlery supplier in Bangalore, cutlery supplier in Bengaluru, commercial kitchen equipment supplier in Bangalore, kitchen equipment supplier Bengaluru, kitchen utility products supplier Bangalore, stainless steel cutlery Bangalore, SS304 kitchen work table, commercial kitchen sinks, hotel tableware supplier Bangalore, wholesale kitchen equipment Bengaluru",
     imageUrl: `${siteUrl}/images/commercial-kitchen/ss-kitchen-equipment.jpg`,
   },
+  [paths.outdoorSegregationBins]: {
+    title: outdoorLandingContent.title,
+    description: outdoorLandingContent.description,
+    path: outdoorLandingContent.path,
+    keywords: outdoorLandingContent.keywords,
+    imageUrl: new URL(assets.ssthreeinone[0], siteUrl).href,
+  },
 };
 
 const kitchenLanderSeo: Record<string, RouteSeo> = Object.fromEntries(
@@ -153,10 +166,24 @@ const bioMedicalLanderSeo: Record<string, RouteSeo> = Object.fromEntries(
   ]),
 );
 
+const entryLanderSeo: Record<string, RouteSeo> = Object.fromEntries(
+  entryHygieneLandingPageList.map((page) => [
+    page.path,
+    {
+      title: page.title,
+      description: page.description,
+      path: page.path,
+      keywords: page.keywords,
+      imageUrl: new URL(assets[page.heroImage][0], siteUrl).href,
+    } satisfies RouteSeo,
+  ]),
+);
+
 /** Combined lookup for static + lander routes (products/categories resolved dynamically). */
 export const routeSeo: Record<string, RouteSeo> = {
   ...staticRouteSeo,
   ...kitchenLanderSeo,
+  ...entryLanderSeo,
   ...bioMedicalLanderSeo,
 };
 

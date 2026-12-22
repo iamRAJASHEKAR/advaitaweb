@@ -45,6 +45,13 @@
   background: var(--color-cta);
 }
 
+.bmw-landing__price {
+  margin: 4px 0 6px;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--color-cta);
+}
+
 .bmw-landing__feature-list {
   margin: 0 0 12px;
   padding-left: 18px;

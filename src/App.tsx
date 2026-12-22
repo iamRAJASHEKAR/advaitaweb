@@ -28,6 +28,8 @@ import { QuoteForm } from "./components/Forms/QuoteForm";
 import { CommercialKitchenPage } from "./components/CommercialKitchenPage/CommercialKitchenPage";
 import { KitchenSeoLandingPage } from "./components/KitchenSeoLandingPage/KitchenSeoLandingPage";
 import { BioMedicalSeoPage } from "./components/BioMedicalSeoPage/BioMedicalSeoPage";
+import { OutdoorSegregationPage } from "./components/OutdoorSegregationPage/OutdoorSegregationPage";
+import { EntryHygieneLandingPage } from "./components/EntryHygieneLandingPage/EntryHygieneLandingPage";
 import { paths, categoryUrl, productUrl } from "./routes/paths";
 import {
   getDedicatedProductRoutes,
@@ -117,6 +119,7 @@ function App() {
   const pageSeo = getRouteSeo(location.pathname);
   const kitchenLanderRoutes = getRoutesByPageType("kitchen-lander");
   const bmwLanderRoutes = getRoutesByPageType("bmw-lander");
+  const entryLanderRoutes = getRoutesByPageType("entry-lander");
   const redirectRoutes = getRedirectRoutes();
   const dedicatedProductRoutes = getDedicatedProductRoutes();
 
@@ -237,6 +240,22 @@ function App() {
             path={paths.commercialKitchenSolutions}
             element={<CommercialKitchenPage onEnquire={openQuoteModal} />}
           />
+          <Route
+            path={paths.outdoorSegregationBins}
+            element={<OutdoorSegregationPage onEnquire={openQuoteModal} />}
+          />
+          {entryLanderRoutes.map((route) => (
+            <Route
+              key={route.id}
+              path={route.path}
+              element={
+                <EntryHygieneLandingPage
+                  pageId={route.landerId!}
+                  onEnquire={openQuoteModal}
+                />
+              }
+            />
+          ))}
           {kitchenLanderRoutes.map((route) => (
             <Route
               key={route.id}

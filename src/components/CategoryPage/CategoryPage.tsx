@@ -7,13 +7,15 @@ import {
   useState,
   type ReactNode,
 } from "react";
-import { useParams, useNavigate, useSearchParams } from "react-router-dom";
+import { Link, useParams, useNavigate, useSearchParams } from "react-router-dom";
 import "./CategoryPage.css";
 import type { Product, ProductCategory } from "../../comms/types";
 import { strings } from "../../comms/strings";
+import { categoryFaqs } from "../../comms/categoryFaqs";
 import type { EnquiryContext } from "../../lib/enquiry";
-import { categoryProductUrl, categoryUrl, productUrl } from "../../routes/paths";
+import { categoryProductUrl, categoryUrl, paths, productUrl } from "../../routes/paths";
 import { NotFoundPage } from "../NotFoundPage/NotFoundPage";
+import { LanderFaqSection } from "../SeoLander";
 import { ProductDetailsPanel } from "../ProductDetailsPanel/ProductDetailsPanel";
 import { ProductMobileCard } from "./ProductMobileCard";
 import { ProductMobileDetail } from "./ProductMobileDetail";
@@ -301,6 +303,8 @@ export function CategoryPage({
     return <NotFoundPage resourceLabel="category" />;
   }
 
+  const categoryFaqBlock = categoryFaqs[category.id];
+
   return (
     <section className="shell section category-page">
       <button
@@ -325,6 +329,18 @@ export function CategoryPage({
           <p className="category-page__tagline">
             {introOverride ?? category.tagline}
           </p>
+          {category.id === "outdoor" ? (
+            <Link to={paths.outdoorSegregationBins}>Explore outdoor segregation bins →</Link>
+          ) : null}
+          {category.id === "pvc-curtains" ? (
+            <p>
+              <Link to={paths.pvcStripCurtain}>PVC strip curtain guide →</Link>
+              {" · "}
+              <Link to={paths.airCurtain}>Air curtains →</Link>
+              {" · "}
+              <Link to={paths.flyKiller}>Fly killers &amp; fly catchers →</Link>
+            </p>
+          ) : null}
         </div>
       </header>
 
@@ -451,7 +467,14 @@ export function CategoryPage({
         />
       )}
 
-      {afterContent}
+      {afterContent ??
+        (categoryFaqBlock && (
+          <LanderFaqSection
+            titleId={`category-faq-${category.id}`}
+            title={categoryFaqBlock.title}
+            faqs={categoryFaqBlock.faqs}
+          />
+        ))}
     </section>
   );
 }

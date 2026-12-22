@@ -19,6 +19,14 @@ import pvcCurtainImg from "./pvccurtain.webp";
 import polarPvcImg from "./polarpvc.webp";
 import pvcRollImg from "./pvcroll.webp";
 import industrialPvcImg from "./indutrialpvc.webp";
+import pvcStripCurtainImg from "./pvcstripcurtain.webp";
+import flyKillerImg from "./flykiller.webp";
+import pvcHangerChannelImg from "./pvchangerchannel.webp";
+import pvcStripHangerImg from "./pvcstriphanger.webp";
+import airCurtainImg from "./aircurtain.webp";
+import airCurtainBrochureImg from "./aircurtainbrochure.webp";
+import flyCatcherThreeTubeImg from "./flycatcher3tube.webp";
+import flyCatcherTwoTubeImg from "./flycatcher2tube.webp";
 import bmwbinsImg from "./bmwbins.webp";
 import bmwfourImg from "./bmwfour.webp";
 import bmwthreeImg from "./bmwthree.webp";
@@ -27,6 +35,10 @@ import bmwbinsThumbImg from "./bmwbinsthumb.webp";
 import bmwfourThumbImg from "./bmwfourthumb.webp";
 import bmwthreeThumbImg from "./bmwthreethumb.webp";
 import bmwsharpThumbImg from "./bmwsharpthumb.webp";
+import ssThreeInOneImg from "./images/commercial-kitchen/outdoor/ssthreeinone.png";
+import ssTwoInOneImg from "./images/commercial-kitchen/outdoor/sstwoinone.png";
+import frpThreeInOneImg from "./images/commercial-kitchen/outdoor/frpthreeinone.png";
+import frpTwoInOneImg from "./images/commercial-kitchen/outdoor/frptwoinone.png";
 
 export const assets = {
     pedal: [pedalone, pedaltwo, pedalthree],
@@ -41,6 +53,11 @@ export const assets = {
     polarpvc: [polarPvcImg],
     pvcroll: [pvcRollImg],
     industrialpvc: [industrialPvcImg],
+    pvcstripcurtain: [industrialPvcImg, pvcStripCurtainImg],
+    flykiller: [flyKillerImg],
+    pvchangerchannel: [pvcHangerChannelImg, pvcStripHangerImg],
+    aircurtain: [airCurtainImg, airCurtainBrochureImg],
+    flycatcher: [flyCatcherThreeTubeImg, flyCatcherTwoTubeImg],
     biomedicalwastebin: [bmwbinsImg],
     bmwbins: [bmwbinsImg],
     bmwfour: [bmwfourImg],
@@ -50,6 +67,10 @@ export const assets = {
     bmwfourthumb: [bmwfourThumbImg],
     bmwthreethumb: [bmwthreeThumbImg],
     bmwsharpthumb: [bmwsharpThumbImg],
+    ssthreeinone: [ssThreeInOneImg],
+    sstwoinone: [ssTwoInOneImg],
+    frpthreeinone: [frpThreeInOneImg],
+    frptwoinone: [frpTwoInOneImg],
 };
 
 export type AssetName = keyof typeof assets;
