@@ -6,6 +6,7 @@ import {
   normalizePhone,
 } from "../../lib/phone";
 import { submitProjectInterest } from "../../lib/supabaseClient";
+import { FormLeadConsent } from "../FormLeadConsent/FormLeadConsent";
 
 type LanderEnquirySectionProps = {
   /** Unique prefix for input ids (page/route id). */
@@ -63,7 +64,7 @@ export function LanderEnquirySection({
       `Landing page: ${landingH1}`,
       city ? `City: ${city}` : null,
       message ? `Requirement: ${message}` : null,
-      "Consent: Submitted enquiry — agreed to be contacted by phone, WhatsApp or email; Privacy Policy and Terms of Service acknowledged.",
+      "Consent: Submitted quotation request — agreed to Terms & Conditions and to be contacted by phone, email, SMS or WhatsApp.",
     ]
       .filter(Boolean)
       .join("\n");
@@ -163,6 +164,7 @@ export function LanderEnquirySection({
               />
               <label htmlFor={`${formId}-message`}>Tell us your requirement</label>
             </div>
+            <FormLeadConsent className="ksl-enquiry-form__notice" />
             {error ? <p className="form-error">{error}</p> : null}
             {submitted ? (
               <p className="form-success-inline">{strings.forms.quoteSuccess}</p>

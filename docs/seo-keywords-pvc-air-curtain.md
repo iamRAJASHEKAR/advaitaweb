@@ -36,9 +36,12 @@ building dedicated landers, titles, meta descriptions and FAQ JSON-LD in the SEO
 | fly killer for kitchen | fly catcher for food industry |
 | shoe cover dispenser Bangalore | automatic shoe cover machine |
 
-## Suggested future landers
+## Landers (live)
 
-- `/pvc-strip-curtain.html` — strip curtain hub (types, thickness/width guide, price per SFT)
-- `/air-curtain.html` — air curtain sizes 2/3/5/6 ft, specs, where to install
-- `/fly-killer.html` — electric fly killer vs glue pad fly catcher
-- Reuse FAQs from `src/comms/categoryFaqs.ts` and add FAQPage JSON-LD.
+Content lives in `src/comms/entryHygieneLandingPages.ts`; FAQs are shared with the category page via
+`src/comms/categoryFaqs.ts`. Each page has its own title / description / keywords, Product + FAQPage
+JSON-LD, a crawlable block in `index.html` and a sitemap entry.
+
+- `/pvc-strip-curtain.html` — strip / industrial PVC (₹130 / SFT), polar (₹160 / SFT), rolls, hangers, buying guide
+- `/air-curtain.html` — air curtain sizes 2/3/5/6 ft, specs, installation; shoe cover dispenser
+- `/fly-killer.html` — electric fly killer vs UV glue board fly catcher

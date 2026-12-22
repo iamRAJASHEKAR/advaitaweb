@@ -7,6 +7,11 @@ export type ProductCategory = {
   items: string[];
   lead: string;
   availability: string;
+  /** Search result title; falls back to "name | legal name". */
+  seoTitle?: string;
+  /** Meta description (≤160 chars); falls back to tagline + lead. */
+  seoDescription?: string;
+  keywords?: string;
 };
 
 export type Product = {

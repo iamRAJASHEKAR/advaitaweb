@@ -9,6 +9,7 @@ import { catalogData } from "../comms/comms";
 import { kitchenLandingPageList } from "../comms/kitchenLandingPages";
 import { bioMedicalSeoRoutes } from "../comms/seoRoutesData";
 import { outdoorLandingContent } from "../comms/outdoorLandingContent";
+import { entryHygieneLandingPageList } from "../comms/entryHygieneLandingPages";
 import { assets } from "../assets/assets";
 import { strings } from "../comms/strings";
 import { categoryUrl, paths, productUrl } from "../routes/paths";
@@ -52,9 +53,12 @@ export function getCategorySeo(categoryId: string): RouteSeo | null {
   }
 
   return {
-    title: `${category.name} | ${legalName}`,
-    description: `${category.tagline} ${category.lead}. Wholesale supply across Bengaluru and India.`,
+    title: category.seoTitle ?? `${category.name} | ${legalName}`,
+    description:
+      category.seoDescription ??
+      `${category.tagline} ${category.lead}. Wholesale supply across Bengaluru and India.`,
     path: categoryUrl(categoryId),
+    keywords: category.keywords,
   };
 }
 
@@ -162,10 +166,24 @@ const bioMedicalLanderSeo: Record<string, RouteSeo> = Object.fromEntries(
   ]),
 );
 
+const entryLanderSeo: Record<string, RouteSeo> = Object.fromEntries(
+  entryHygieneLandingPageList.map((page) => [
+    page.path,
+    {
+      title: page.title,
+      description: page.description,
+      path: page.path,
+      keywords: page.keywords,
+      imageUrl: new URL(assets[page.heroImage][0], siteUrl).href,
+    } satisfies RouteSeo,
+  ]),
+);
+
 /** Combined lookup for static + lander routes (products/categories resolved dynamically). */
 export const routeSeo: Record<string, RouteSeo> = {
   ...staticRouteSeo,
   ...kitchenLanderSeo,
+  ...entryLanderSeo,
   ...bioMedicalLanderSeo,
 };
 

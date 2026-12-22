@@ -38,7 +38,7 @@ export const siteMeta = {
   description:
     "Leading wholesaler, trader, dealer and supplier of hygiene products, cutlery and kitchen equipment, and housekeeping materials from Bengaluru, India. Call +91 90360 56006.",
   keywords:
-    "Advaita Hygiene Solutions Private Limited, wholesale hygiene Bengaluru, hygiene products supplier, cutlery and kitchen equipment, housekeeping materials, washroom supplies, waste management, cleaning chemicals, GST 29ABECA8426C1ZQ",
+    "Advaita Hygiene Solutions Private Limited, wholesale hygiene Bengaluru, hygiene products supplier, cutlery and kitchen equipment, housekeeping materials, washroom supplies, waste management, cleaning chemicals, PVC strip curtain Bangalore, air curtain supplier Bengaluru, electric fly killer, shoe cover dispenser, GST 29ABECA8426C1ZQ",
 };
 
 export function buildOrganizationJsonLd() {

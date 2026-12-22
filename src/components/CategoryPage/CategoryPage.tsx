@@ -332,6 +332,15 @@ export function CategoryPage({
           {category.id === "outdoor" ? (
             <Link to={paths.outdoorSegregationBins}>Explore outdoor segregation bins →</Link>
           ) : null}
+          {category.id === "pvc-curtains" ? (
+            <p>
+              <Link to={paths.pvcStripCurtain}>PVC strip curtain guide →</Link>
+              {" · "}
+              <Link to={paths.airCurtain}>Air curtains →</Link>
+              {" · "}
+              <Link to={paths.flyKiller}>Fly killers &amp; fly catchers →</Link>
+            </p>
+          ) : null}
         </div>
       </header>
 

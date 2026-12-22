@@ -19,6 +19,10 @@ import pvcCurtainImg from "./pvccurtain.webp";
 import polarPvcImg from "./polarpvc.webp";
 import pvcRollImg from "./pvcroll.webp";
 import industrialPvcImg from "./indutrialpvc.webp";
+import pvcStripCurtainImg from "./pvcstripcurtain.webp";
+import flyKillerImg from "./flykiller.webp";
+import pvcHangerChannelImg from "./pvchangerchannel.webp";
+import pvcStripHangerImg from "./pvcstriphanger.webp";
 import airCurtainImg from "./aircurtain.webp";
 import airCurtainBrochureImg from "./aircurtainbrochure.webp";
 import flyCatcherThreeTubeImg from "./flycatcher3tube.webp";
@@ -49,6 +53,9 @@ export const assets = {
     polarpvc: [polarPvcImg],
     pvcroll: [pvcRollImg],
     industrialpvc: [industrialPvcImg],
+    pvcstripcurtain: [industrialPvcImg, pvcStripCurtainImg],
+    flykiller: [flyKillerImg],
+    pvchangerchannel: [pvcHangerChannelImg, pvcStripHangerImg],
     aircurtain: [airCurtainImg, airCurtainBrochureImg],
     flycatcher: [flyCatcherThreeTubeImg, flyCatcherTwoTubeImg],
     biomedicalwastebin: [bmwbinsImg],

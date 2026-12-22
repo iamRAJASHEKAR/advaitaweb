@@ -36,6 +36,9 @@ const categorySchema = z.object({
   items: z.array(z.string()),
   lead: z.string(),
   availability: z.string(),
+  seoTitle: z.string().max(70).optional(),
+  seoDescription: z.string().max(160).optional(),
+  keywords: z.string().optional(),
 });
 
 const productSchema = z.object({

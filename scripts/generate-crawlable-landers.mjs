@@ -13,7 +13,12 @@ const { bioMedicalSeoRoutes } = await import("../src/comms/seoRoutesData.ts");
 const { kitchenLandingPageList } = await import("../src/comms/kitchenLandingPages.ts");
 const { siteMeta, siteUrl, defaultOgImageUrl } = await import("../src/seo/siteMeta.ts");
 const { strings } = await import("../src/comms/strings.ts");
-const { paths } = await import("../src/routes/paths.ts");
+const { paths, categoryUrl, productUrl } = await import("../src/routes/paths.ts");
+const { default: catalog } = await import("../src/comms/catalog.json", {
+  with: { type: "json" },
+});
+const { entryHygieneLandingPageList } = await import("../src/comms/entryHygieneLandingPages.ts");
+const { formatProductPrice } = await import("../src/comms/productPricing.ts");
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const indexPath = path.join(__dirname, "..", "index.html");
@@ -104,6 +109,36 @@ for (const route of bioMedicalSeoRoutes) {
     keywords: route.keywords,
     imageUrl: defaultOgImageUrl,
   };
+}
+
+for (const page of entryHygieneLandingPageList) {
+  seoMap[page.path] = {
+    title: page.title,
+    description: page.description,
+    keywords: page.keywords,
+    imageUrl: defaultOgImageUrl,
+  };
+}
+
+// Mirrors getCategorySeo / getProductSeo in src/seo/pageSeo.ts for categories with SEO fields.
+for (const category of catalog.categories.filter((c) => c.seoTitle)) {
+  seoMap[categoryUrl(category.id)] = {
+    title: category.seoTitle,
+    description: category.seoDescription,
+    keywords: category.keywords,
+    imageUrl: defaultOgImageUrl,
+  };
+  for (const product of catalog.products.filter((p) => p.categoryId === category.id)) {
+    const short =
+      product.description.length > 155
+        ? `${product.description.slice(0, 152)}…`
+        : product.description;
+    seoMap[productUrl(product.id)] = {
+      title: `${product.name} | ${strings.company.legalName}`,
+      description: `${short} Wholesale pricing from Bengaluru. Call ${strings.header.phoneDisplay}.`,
+      imageUrl: defaultOgImageUrl,
+    };
+  }
 }
 
 function buildHeadMetaScript() {
@@ -217,6 +252,52 @@ ${faqBlock(page.faqs?.slice(0, 3))}
     </div>`;
 }
 
+function entryBlock(page) {
+  const products = page.productIds
+    .map((id) => catalog.products.find((p) => p.id === id))
+    .filter(Boolean)
+    .map(
+      (p) =>
+        `          <li><a href="${escapeHtml(productUrl(p.id))}">${escapeHtml(p.name)}</a> — ${escapeHtml(formatProductPrice(p))}</li>`,
+    )
+    .join("\n");
+  const guide = page.guide
+    .map(
+      (g) => `        <h3>${escapeHtml(g.title)}</h3>
+        <p>${escapeHtml(g.description)}</p>`,
+    )
+    .join("\n");
+  const related = page.relatedLinks
+    .map((l) => `<a href="${escapeHtml(l.to)}">${escapeHtml(l.label)}</a>`)
+    .join(" · ");
+  return `    <div data-crawlable-entry-path="${escapeHtml(page.path)}" class="crawlable-legal-page" hidden>
+      <main>
+        <h1>${escapeHtml(page.h1)}</h1>
+        <p>${escapeHtml(page.intro)}</p>
+        <h2>${escapeHtml(page.productsTitle)}</h2>
+        <ul>
+${products}
+        </ul>
+        <h2>${escapeHtml(page.guideTitle)}</h2>
+${guide}
+${faqBlock(page.faqs)}
+        <h2>Enquire</h2>
+        <p>
+          Email: <a href="mailto:${escapeHtml(strings.header.mail)}">${escapeHtml(strings.header.mail)}</a> ·
+          Phone: <a href="tel:${escapeHtml(strings.header.phone)}">${escapeHtml(strings.header.phoneDisplay)}</a>
+        </p>
+        <p>
+          ${related} ·
+          <a href="${escapeHtml(paths.contact)}">Contact Us</a>
+        </p>
+      </main>
+    </div>`;
+}
+
+const entryHtml = `<!-- CRAWLABLE_ENTRY_LANDERS_START -->
+${entryHygieneLandingPageList.map(entryBlock).join("\n")}
+<!-- CRAWLABLE_ENTRY_LANDERS_END -->`;
+
 const bmwHtml = `<!-- CRAWLABLE_BMW_LANDERS_START -->
 ${bioMedicalSeoRoutes.map(bmwBlock).join("\n")}
 <!-- CRAWLABLE_BMW_LANDERS_END -->`;
@@ -282,6 +363,21 @@ if (!html.includes("<!-- CRAWLABLE_KITCHEN_LANDERS_START -->")) {
   );
 }
 
+if (!html.includes("<!-- CRAWLABLE_ENTRY_LANDERS_START -->")) {
+  const kitchenEnd = "<!-- CRAWLABLE_KITCHEN_LANDERS_END -->";
+  html = html.replace(kitchenEnd, `${kitchenEnd}\n${entryHtml}`);
+} else {
+  html = replaceBetween(
+    html,
+    "<!-- CRAWLABLE_ENTRY_LANDERS_START -->",
+    "<!-- CRAWLABLE_ENTRY_LANDERS_END -->",
+    entryHtml,
+  );
+}
+if (!html.includes('querySelectorAll("[data-crawlable-entry-path]")')) {
+  throw new Error("entry lander reveal script missing in index.html");
+}
+
 // Body reveal: ensure BMW landers are shown for matching paths
 if (!html.includes('data-crawlable-bmw-path="/')) {
   throw new Error("BMW crawl blocks missing after inject");
@@ -336,5 +432,5 @@ ${noscriptBmwLinks}
 
 fs.writeFileSync(indexPath, html);
 console.log(
-  `crawlable landers updated: ${bioMedicalSeoRoutes.length} BMW, ${kitchenLandingPageList.length} kitchen, ${Object.keys(seoMap).length} head meta routes`,
+  `crawlable landers updated: ${bioMedicalSeoRoutes.length} BMW, ${kitchenLandingPageList.length} kitchen, ${entryHygieneLandingPageList.length} entry hygiene, ${Object.keys(seoMap).length} head meta routes`,
 );
