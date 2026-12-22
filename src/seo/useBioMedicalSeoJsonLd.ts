@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 import type { BioMedicalSeoRoute } from "../comms/seoRoutesData";
-import { paths } from "../routes/paths";
+import { getBioMedicalLandingProducts } from "../comms/bioMedicalLandingContent";
+import { paths, productUrl } from "../routes/paths";
 import { siteMeta, siteUrl } from "./siteMeta";
 import { strings } from "../comms/strings";
 
@@ -16,6 +17,36 @@ export function useBioMedicalSeoJsonLd(route: BioMedicalSeoRoute | null) {
     const pageUrl = `${siteUrl}${route.path}`;
     const rankingUrl = `${siteUrl}${paths.bioMedicalWasteSolutions}`;
 
+    // Google rejects Product offers without price/image; list only priced catalogue items shown on the page.
+    const productItems = getBioMedicalLandingProducts()
+      .filter((product) => product.price !== undefined)
+      .map((product, index) => ({
+        "@type": "ListItem",
+        position: index + 1,
+        item: {
+          "@type": "Product",
+          "@id": `${siteUrl}${productUrl(product.id)}#product`,
+          name: product.name,
+          description: product.description,
+          sku: product.id,
+          image: product.images.map((src) => new URL(src, siteUrl).href),
+          brand: {
+            "@type": "Brand",
+            name: strings.brand.name,
+          },
+          category: "Bio Medical Waste Bins & Trolleys",
+          url: `${siteUrl}${productUrl(product.id)}`,
+          offers: {
+            "@type": "Offer",
+            price: product.price,
+            priceCurrency: "INR",
+            availability: "https://schema.org/InStock",
+            url: `${siteUrl}${productUrl(product.id)}`,
+            seller: { "@id": `${siteUrl}/#organization` },
+          },
+        },
+      }));
+
     const payload = {
       "@context": "https://schema.org",
       "@graph": [
@@ -30,23 +61,11 @@ export function useBioMedicalSeoJsonLd(route: BioMedicalSeoRoute | null) {
           inLanguage: "en-IN",
         },
         {
-          "@type": "Product",
-          "@id": `${pageUrl}#product`,
+          "@type": "ItemList",
+          "@id": `${pageUrl}#products`,
           name: route.primaryKeyword,
-          description: route.description,
-          brand: {
-            "@type": "Brand",
-            name: strings.brand.name,
-          },
-          category: "Bio Medical Waste Bins & Trolleys",
-          url: pageUrl,
-          offers: {
-            "@type": "Offer",
-            availability: "https://schema.org/InStock",
-            priceCurrency: "INR",
-            url: pageUrl,
-            seller: { "@id": `${siteUrl}/#organization` },
-          },
+          numberOfItems: productItems.length,
+          itemListElement: productItems,
         },
         {
           "@type": "LocalBusiness",
