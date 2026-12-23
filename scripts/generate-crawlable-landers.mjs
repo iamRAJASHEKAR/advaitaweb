@@ -111,6 +111,14 @@ for (const route of bioMedicalSeoRoutes) {
   };
 }
 
+const { outdoorLandingContent } = await import("../src/comms/outdoorLandingContent.ts");
+seoMap[paths.outdoorSegregationBins] = {
+  title: outdoorLandingContent.title,
+  description: outdoorLandingContent.description,
+  keywords: outdoorLandingContent.keywords,
+  imageUrl: defaultOgImageUrl,
+};
+
 for (const page of entryHygieneLandingPageList) {
   seoMap[page.path] = {
     title: page.title,
@@ -120,25 +128,35 @@ for (const page of entryHygieneLandingPageList) {
   };
 }
 
-// Mirrors getCategorySeo / getProductSeo in src/seo/pageSeo.ts for categories with SEO fields.
-for (const category of catalog.categories.filter((c) => c.seoTitle)) {
-  seoMap[categoryUrl(category.id)] = {
-    title: category.seoTitle,
-    description: category.seoDescription,
+// Mirrors getCategorySeo / getProductSeo in src/seo/pageSeo.ts for every catalogue category and product.
+// Share images are filled in after the Vite build by scripts/inject-catalog-og-images.mjs.
+for (const category of catalog.categories) {
+  const categoryPath = categoryUrl(category.id);
+  if (seoMap[categoryPath]) continue;
+  seoMap[categoryPath] = {
+    title: category.seoTitle ?? `${category.name} | ${strings.company.legalName}`,
+    description:
+      category.seoDescription ??
+      `${category.tagline} ${category.lead}. Wholesale supply across Bengaluru and India.`,
     keywords: category.keywords,
     imageUrl: defaultOgImageUrl,
   };
-  for (const product of catalog.products.filter((p) => p.categoryId === category.id)) {
-    const short =
-      product.description.length > 155
-        ? `${product.description.slice(0, 152)}…`
-        : product.description;
-    seoMap[productUrl(product.id)] = {
-      title: `${product.name} | ${strings.company.legalName}`,
-      description: `${short} Wholesale pricing from Bengaluru. Call ${strings.header.phoneDisplay}.`,
-      imageUrl: defaultOgImageUrl,
-    };
-  }
+}
+
+for (const product of catalog.products) {
+  const productPath = productUrl(product.id);
+  if (seoMap[productPath]) continue;
+  const suffix = ` Wholesale pricing from Bengaluru. Call ${strings.header.phoneDisplay}.`;
+  const room = 160 - suffix.length;
+  const short =
+    product.description.length > room
+      ? `${product.description.slice(0, room - 1).trimEnd()}…`
+      : product.description;
+  seoMap[productPath] = {
+    title: `${product.name} | Advaita Hygiene`,
+    description: `${short}${suffix}`,
+    imageUrl: defaultOgImageUrl,
+  };
 }
 
 function buildHeadMetaScript() {
@@ -430,7 +448,40 @@ ${noscriptBmwLinks}
   );
 }
 
+// Add any catalogue category or product URL missing from the sitemap.
+const sitemapPath = path.join(__dirname, "..", "public", "sitemap.xml");
+let sitemap = fs.readFileSync(sitemapPath, "utf8");
+const sitemapLocs = new Set([...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1].trim()));
+const today = new Date().toISOString().slice(0, 10);
+const sitemapAdditions = [];
+
+function addSitemapUrl(routePath, priority) {
+  const loc = `${siteUrl}${routePath}`;
+  if (sitemapLocs.has(loc)) return;
+  sitemapLocs.add(loc);
+  sitemapAdditions.push(
+    `  <url>
+    <loc>${loc}</loc>
+    <lastmod>${today}</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>${priority}</priority>
+  </url>`,
+  );
+}
+
+for (const category of catalog.categories) {
+  addSitemapUrl(categoryUrl(category.id), "0.8");
+}
+for (const product of catalog.products) {
+  addSitemapUrl(productUrl(product.id), "0.7");
+}
+if (sitemapAdditions.length) {
+  sitemap = sitemap.replace("</urlset>", `${sitemapAdditions.join("\n")}\n</urlset>`);
+  fs.writeFileSync(sitemapPath, sitemap);
+}
+
 fs.writeFileSync(indexPath, html);
+console.log(`sitemap: ${sitemapAdditions.length} catalogue URLs added`);
 console.log(
   `crawlable landers updated: ${bioMedicalSeoRoutes.length} BMW, ${kitchenLandingPageList.length} kitchen, ${entryHygieneLandingPageList.length} entry hygiene, ${Object.keys(seoMap).length} head meta routes`,
 );
