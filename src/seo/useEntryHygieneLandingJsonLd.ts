@@ -1,8 +1,8 @@
 import { useEffect } from "react";
 import type { EntryHygieneLandingPage } from "../comms/entryHygieneLandingPages";
-import { strings } from "../comms/strings";
 import type { Product } from "../comms/types";
-import { paths, productUrl } from "../routes/paths";
+import { paths } from "../routes/paths";
+import { buildProductJsonLd, hasCatalogueImage } from "./productJsonLd";
 import { siteUrl } from "./siteMeta";
 
 const SCRIPT_ID = "entry-hygiene-landing-jsonld";
@@ -16,29 +16,11 @@ export function useEntryHygieneLandingJsonLd(
 
     // Google rejects Product offers without price/image; list only priced items shown on the page.
     const productItems = products
-      .filter((product) => product.price !== undefined && product.images.length > 0)
+      .filter((product) => product.price !== undefined && hasCatalogueImage(product))
       .map((product, index) => ({
         "@type": "ListItem",
         position: index + 1,
-        item: {
-          "@type": "Product",
-          "@id": `${siteUrl}${productUrl(product.id)}#product`,
-          name: product.name,
-          description: product.description,
-          sku: product.id,
-          image: product.images.map((src) => new URL(src, siteUrl).href),
-          brand: { "@type": "Brand", name: strings.brand.name },
-          category: "PVC Curtains, Air Curtains and Entry Hygiene",
-          url: `${siteUrl}${productUrl(product.id)}`,
-          offers: {
-            "@type": "Offer",
-            price: product.price,
-            priceCurrency: "INR",
-            availability: "https://schema.org/InStock",
-            url: `${siteUrl}${productUrl(product.id)}`,
-            seller: { "@id": `${siteUrl}/#organization` },
-          },
-        },
+        item: buildProductJsonLd(product, "PVC Curtains, Air Curtains and Entry Hygiene"),
       }));
 
     const payload = {

@@ -53,6 +53,21 @@ export function Footer() {
                 </Link>
               </li>
               <li>
+                <Link to={paths.airCurtain} className="site-footer__link">
+                  Air curtains
+                </Link>
+              </li>
+              <li>
+                <Link to={paths.pvcStripCurtain} className="site-footer__link">
+                  PVC strip curtains
+                </Link>
+              </li>
+              <li>
+                <Link to={paths.flyKiller} className="site-footer__link">
+                  Fly killer &amp; fly catcher
+                </Link>
+              </li>
+              <li>
                 <a
                   href={catalogUrl}
                   className="site-footer__link"

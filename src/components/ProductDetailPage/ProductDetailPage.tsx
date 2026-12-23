@@ -2,6 +2,8 @@ import { useEffect } from "react";
 import "./ProductDetailPage.css";
 import type { Product } from "../../comms/types";
 import { strings } from "../../comms/strings";
+import { catalogData } from "../../comms/comms";
+import { useProductPageJsonLd } from "../../seo/useCatalogJsonLd";
 import { formatProductPrice } from "../../comms/productPricing";
 import type { EnquiryContext } from "../../lib/enquiry";
 import { ProductDetailsPanel } from "../ProductDetailsPanel/ProductDetailsPanel";
@@ -24,6 +26,9 @@ export function ProductDetailPage({
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: "smooth" });
   }, [product.id]);
+
+  const category = catalogData.categories.find((item) => item.id === product.categoryId);
+  useProductPageJsonLd(product, category);
 
   return (
     <section className="shell product-detail">

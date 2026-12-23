@@ -20,6 +20,7 @@ import { ProductDetailsPanel } from "../ProductDetailsPanel/ProductDetailsPanel"
 import { ProductMobileCard } from "./ProductMobileCard";
 import { ProductMobileDetail } from "./ProductMobileDetail";
 import { useMediaQuery } from "../../hooks/useMediaQuery";
+import { useCategoryPageJsonLd } from "../../seo/useCatalogJsonLd";
 
 const categoryIcons: Record<string, string> = {
   washroom: "🚰",
@@ -286,6 +287,12 @@ export function CategoryPage({
       }
     }
   };
+
+  useCategoryPageJsonLd(
+    category,
+    categoryProducts,
+    category && !afterContent ? categoryFaqs[category.id] : undefined,
+  );
 
   const openMobileDetail = (product: Product) => {
     mobileDetailOpenRef.current = true;

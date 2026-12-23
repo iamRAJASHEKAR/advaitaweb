@@ -126,11 +126,14 @@
         "Hand dryers (jet, compact, HEPA)",
         "Air freshener systems"
       ],
-      "lead": "Lead time: 3-5 days for standard orders",
-      "availability": "Wholesale pricing for bulk quantities"
-    },
-    {
-      "id": "waste",
+        "lead": "Lead time: 3-5 days for standard orders",
+        "availability": "Wholesale pricing for bulk quantities",
+        "seoTitle": "Washroom Hygiene Products Supplier in Bangalore | Advaita Hygiene",
+        "seoDescription": "Wholesale washroom supplies in Bengaluru: soap & sanitizer dispensers, jet hand dryers, tissue dispensers and refills. Bulk pricing for offices and hotels.",
+        "keywords": "washroom hygiene products supplier Bangalore, soap dispenser wholesale Bengaluru, automatic soap dispenser, hand sanitizer dispenser, jet hand dryer, tissue dispenser supplier, jumbo roll dispenser, washroom accessories wholesale, washroom refill supply"
+      },
+      {
+        "id": "waste",
       "name": "Waste Management",
       "tagline": "Supply of waste management solutions—dustbins, pedal bins, touchless bins, housekeeping trolleys, and more.",
       "items": [
@@ -139,9 +142,12 @@
         "Bio-waste containers",
         "Housekeeping trolleys & carts"
       ],
-      "lead": "Lead time: 5-7 days for bulk orders",
-      "availability": "Premium-grade materials for all"
-    },
+        "lead": "Lead time: 5-7 days for bulk orders",
+        "availability": "Premium-grade materials for all",
+        "seoTitle": "Stainless Steel Dustbins & Trolleys in Bangalore | Advaita Hygiene",
+        "seoDescription": "Wholesale stainless steel dustbins, pedal bins, swing bins and wringer trolleys in Bengaluru. Bulk supply for offices, hospitals, hotels and factories.",
+        "keywords": "stainless steel dustbin Bangalore, SS dustbin supplier Bengaluru, pedal dustbin wholesale, swing dustbin, perforated dustbin, wringer trolley, housekeeping trolley supplier Bangalore"
+      },
     {
       "id": "chemicals",
       "name": "Cleaning & Chemicals",
@@ -152,9 +158,12 @@
         "Floor care products",
         "Surface sanitizers"
       ],
-      "lead": "Lead time: 2-3 days stock availability",
-      "availability": "Bulk orders: custom packaging available"
-    },
+        "lead": "Lead time: 2-3 days stock availability",
+        "availability": "Bulk orders: custom packaging available",
+        "seoTitle": "Cleaning Chemicals Supplier in Bangalore | Advaita Hygiene",
+        "seoDescription": "Hospital-grade disinfectant, floor cleaner concentrate and glass & surface cleaner in 5L packs. Wholesale cleaning chemicals from Bengaluru.",
+        "keywords": "cleaning chemicals supplier Bangalore, hospital grade disinfectant Bengaluru, floor cleaner concentrate 5L, glass cleaner wholesale, housekeeping chemicals wholesale, surface cleaner supplier"
+      },
     {
       "id": "outdoor",
       "name": "Outdoor Dustbins & Trolleys",
@@ -165,9 +174,12 @@
         "Outdoor dustbins and housekeeping trolleys",
         "Custom colour coding, dimensions, and other specification changes"
       ],
-      "lead": "Lead time and configuration confirmed at quotation",
-      "availability": "Bulk supply; colour coding and other custom changes available on request"
-    },
+        "lead": "Lead time and configuration confirmed at quotation",
+        "availability": "Bulk supply; colour coding and other custom changes available on request",
+        "seoTitle": "Outdoor Segregation Dustbins in Bangalore | Advaita Hygiene",
+        "seoDescription": "Stainless steel and FRP 2-in-1 and 3-in-1 outdoor segregation bins. Custom colour coding, labels and sizes. Wholesale supply from Bengaluru.",
+        "keywords": "outdoor dustbin Bangalore, segregation bin supplier Bengaluru, 3 in 1 dustbin, 2 in 1 dustbin, stainless steel segregation bin, FRP dustbin, waste segregation dustbin outdoor"
+      },
     {
       "id": "feminine-hygiene",
       "name": "Feminine Hygiene Solutions",
@@ -178,11 +190,14 @@
         "Feminine hygiene incinerators",
         "Organic cotton sanitary pads"
       ],
-      "lead": "Lead time: 3-5 days for standard orders",
-      "availability": "Wholesale pricing for bulk quantities"
-    },
-    {
-      "id": "pvc-curtains",
+        "lead": "Lead time: 3-5 days for standard orders",
+        "availability": "Wholesale pricing for bulk quantities",
+        "seoTitle": "Sanitary Napkin Vending Machine in Bangalore | Advaita Hygiene",
+        "seoDescription": "Sanitary napkin vending machines, disposal bins, pad incinerators and organic cotton pads. Wholesale feminine hygiene supply in Bengaluru.",
+        "keywords": "sanitary napkin vending machine Bangalore, napkin vending machine supplier Bengaluru, sanitary napkin incinerator, sanitary pad disposal bin, feminine hygiene products wholesale, organic cotton sanitary pads bulk"
+      },
+      {
+        "id": "pvc-curtains",
       "name": "PVC Curtains, Air Curtains and Entry Hygiene",
       "tagline": "Manufacturer and wholesale trader of PVC strip curtains, PVC curtain rolls, cold storage and freezer polar PVC curtains, anti-insect PVC curtains and PVC strip doors in Bengaluru. Durable, low-maintenance curtains that cut temperature loss, dust, fumes and noise, at competitive prices.",
       "items": [

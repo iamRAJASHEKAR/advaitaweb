@@ -34,16 +34,30 @@ export function getProductSeo(productId: string): RouteSeo | null {
   }
 
   const canonicalPath = productUrl(productId);
+  const suffix = ` Wholesale pricing from Bengaluru. Call ${strings.header.phoneDisplay}.`;
+  const room = 160 - suffix.length;
   const description =
-    product.description.length > 155
-      ? `${product.description.slice(0, 152)}…`
+    product.description.length > room
+      ? `${product.description.slice(0, room - 1).trimEnd()}…`
       : product.description;
+  const imageUrl =
+    product.imagename && product.images[0]
+      ? new URL(product.images[0], siteUrl).href
+      : undefined;
 
   return {
-    title: `${product.name} | ${legalName}`,
-    description: `${description} Wholesale pricing from Bengaluru. Call ${strings.header.phoneDisplay}.`,
+    title: `${product.name} | Advaita Hygiene`,
+    description: `${description}${suffix}`,
     path: canonicalPath,
+    imageUrl,
   };
+}
+
+function categoryShareImage(categoryId: string): string | undefined {
+  const product = catalogData.products.find(
+    (item) => item.categoryId === categoryId && item.imagename && item.images[0],
+  );
+  return product ? new URL(product.images[0], siteUrl).href : undefined;
 }
 
 export function getCategorySeo(categoryId: string): RouteSeo | null {
@@ -59,6 +73,7 @@ export function getCategorySeo(categoryId: string): RouteSeo | null {
       `${category.tagline} ${category.lead}. Wholesale supply across Bengaluru and India.`,
     path: categoryUrl(categoryId),
     keywords: category.keywords,
+    imageUrl: categoryShareImage(categoryId),
   };
 }
 
@@ -116,6 +131,7 @@ const staticRouteSeo: Record<string, RouteSeo> = {
     description:
       "Wholesale bio medical waste bins for hospitals, clinics, and labs. Foot-pedal, color-coded, BMW Rules compliant. Yellow, red, and blue lids. Bengaluru dispatch.",
     path: paths.bioMedicalWasteBin,
+    imageUrl: new URL(assets.bmwbins[0], siteUrl).href,
   },
   [paths.bioMedicalWasteSolutions]: {
     title: `Bio Medical Waste Solutions | ${legalName}`,

@@ -9,7 +9,7 @@
     "validate-content": "tsx scripts/validate-content.ts",
     "generate-crawlable": "node --import tsx scripts/generate-crawlable-landers.mjs",
     "prebuild": "npm run validate-content && npm run generate-crawlable",
-    "build": "vite build",
+    "build": "vite build && node --import tsx scripts/inject-catalog-og-images.mjs",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
     "optimize-images": "node scripts/optimize-images.mjs --delete-originals",
