@@ -53,7 +53,7 @@ export const entryHygieneLandingPageList: readonly EntryHygieneLandingPage[] = [
     description:
       "Commercial air curtains in 2, 3, 5 and 6 ft for shops, restaurants, cold rooms and hospitals in Bengaluru. Metal body, centrifugal blower. Get a quote.",
     keywords:
-      "air curtain Bangalore, air curtain supplier Bengaluru, commercial air curtain, air curtain for shop door, air curtain for showroom, air curtain 3 ft price, air curtain 2 ft, air curtain 5 ft, air curtain 6 ft, air curtain for restaurant, air curtain for commercial kitchen, air curtain for cold room, air curtain for hospital, centrifugal air curtain, metal body air curtain, shoe cover dispenser Bangalore",
+      "air curtain Bangalore, air curtains in Bangalore, air curtain supplier Bengaluru, commercial air curtain, air curtain for shop door, air curtain for showroom, air curtain 3 ft price, air curtain 2 ft, air curtain 5 ft, air curtain 6 ft, air curtain for restaurant, air curtain for commercial kitchen, air curtain for cold room, air curtain for hospital, centrifugal air curtain, metal body air curtain, shoe cover dispenser Bangalore",
     eyebrow: "Air curtains & entry hygiene",
     h1: "Air Curtains in Bangalore for Shops, Restaurants and Cold Rooms",
     intro:
@@ -127,7 +127,7 @@ export const entryHygieneLandingPageList: readonly EntryHygieneLandingPage[] = [
     description:
       "PVC strip & industrial PVC curtains from ₹130/SFT, polar freezer grade from ₹160/SFT, rolls and SS hangers. 2 mm / 3 mm, cut to size in Bengaluru.",
     keywords:
-      "PVC strip curtain Bangalore, PVC strip curtain supplier Bengaluru, PVC curtain price per sq ft, PVC strip curtain price, industrial PVC strip curtain, warehouse PVC curtain, dock door PVC curtain, cold room PVC curtain, freezer PVC strip curtain, polar PVC curtain, anti-insect PVC curtain, yellow PVC strip curtain, welding PVC curtain, PVC curtain rolls, PVC strip roll 2 mm, PVC strip roll 3 mm, PVC curtain hanger, SS channel for PVC curtain",
+      "PVC strip curtain Bangalore, PVC curtains in Bangalore, PVC strip curtains in Bangalore, PVC strip curtain supplier Bengaluru, PVC curtain price per sq ft, PVC strip curtain price, industrial PVC strip curtain, warehouse PVC curtain, dock door PVC curtain, cold room PVC curtain, freezer PVC strip curtain, polar PVC curtain, anti-insect PVC curtain, yellow PVC strip curtain, welding PVC curtain, PVC curtain rolls, PVC strip roll 2 mm, PVC strip roll 3 mm, PVC curtain hanger, SS channel for PVC curtain",
     eyebrow: "PVC strip curtains",
     h1: "PVC Strip Curtains and Industrial PVC Curtains in Bangalore",
     intro:
