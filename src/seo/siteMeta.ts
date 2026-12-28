@@ -165,11 +165,13 @@ export function withCitySpellingVariants(keywords: string): string {
 }
 
 export function productKeywords(productName: string): string {
-  const name = productName
+  const [first, second] = productName
     .replace(/\s*\([^)]*\)/g, "")
-    .split(" / ")[0]
     .replace(/,/g, "")
-    .trim();
+    .trim()
+    .split(" / ");
+  // "Polar / Freezer Grade PVC Curtain" shares its tail; "A Curtain / B Curtain" lists two names.
+  const name = second && !first.includes(" ") ? second : first;
   return `${name}, ${name} Bangalore, ${name} supplier Bengaluru`;
 }
 
