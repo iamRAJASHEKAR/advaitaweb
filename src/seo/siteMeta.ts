@@ -1,4 +1,5 @@
 import { socialLinks, strings } from "../comms/strings";
+import { categoryUrl, paths } from "../routes/paths";
 
 export const siteUrl = "https://advaitahygiene.com";
 
@@ -41,6 +42,140 @@ export const siteMeta = {
     "Advaita Hygiene Solutions Private Limited, wholesale hygiene Bengaluru, hygiene products supplier, cutlery and kitchen equipment, housekeeping materials, washroom supplies, waste management, cleaning chemicals, PVC strip curtain Bangalore, air curtain supplier Bengaluru, electric fly killer, shoe cover dispenser, GST 29ABECA8426C1ZQ",
 };
 
+const localBusinessDescription =
+  "Wholesale supplier in Bengaluru of PVC strip curtains, polar freezer curtains, air curtains, electric fly killers, UV fly catchers, bio medical waste bins & SS trolleys, commercial kitchen equipment & cutlery, outdoor segregation dustbins, sanitary napkin vending machines & incinerators, washroom dispensers, stainless steel dustbins, and cleaning chemicals.";
+
+const offerCatalogLines: { name: string; path: string; items: { name: string; path: string }[] }[] = [
+  {
+    name: "PVC Curtains, Air Curtains & Entry Hygiene",
+    path: categoryUrl("pvc-curtains"),
+    items: [
+      { name: "PVC Strip Curtains & Polar Freezer Curtains", path: paths.pvcStripCurtain },
+      { name: "Commercial Air Curtains (2 ft, 3 ft, 5 ft, 6 ft)", path: paths.airCurtain },
+      { name: "Electric Fly Killers & UV Glue Pad Fly Catchers", path: paths.flyKiller },
+    ],
+  },
+  {
+    name: "Bio Medical Waste Solutions",
+    path: paths.bioMedicalWasteSolutions,
+    items: [
+      { name: "Foot-Operated Color-Coded Bio Medical Waste Bins", path: paths.bioMedicalWasteBin },
+      { name: "SS 304 Bio Medical Waste Segregation Trolleys & Sharps Containers", path: paths.bioMedicalWasteSolutions },
+    ],
+  },
+  {
+    name: "Commercial Kitchen Equipment & Cutlery",
+    path: paths.commercialKitchenSolutions,
+    items: [
+      { name: "Stainless Steel Commercial Kitchen Equipment & Dishwashers", path: paths.commercialKitchenSolutions },
+      { name: "Hotel Cutlery, Glassware & Kitchen Utensils", path: paths.commercialKitchenSolutions },
+    ],
+  },
+  {
+    name: "Outdoor Waste Segregation Bins",
+    path: paths.outdoorSegregationBins,
+    items: [
+      { name: "Stainless Steel & FRP 2-in-1 and 3-in-1 Outdoor Segregation Dustbins", path: paths.outdoorSegregationBins },
+    ],
+  },
+  {
+    name: "Feminine Hygiene Solutions",
+    path: categoryUrl("feminine-hygiene"),
+    items: [
+      { name: "Sanitary Napkin Vending Machines, Disposal Bins, Incinerators & Organic Pads", path: categoryUrl("feminine-hygiene") },
+    ],
+  },
+  {
+    name: "Washroom Supply Systems",
+    path: categoryUrl("washroom"),
+    items: [
+      { name: "Automatic Soap & Sanitizer Dispensers, Jet Hand Dryers & Tissue Dispensers", path: categoryUrl("washroom") },
+    ],
+  },
+  {
+    name: "Waste Management & Housekeeping",
+    path: categoryUrl("waste"),
+    items: [
+      { name: "Stainless Steel Pedal, Swing & Perforated Dustbins and Wringer Trolleys", path: categoryUrl("waste") },
+    ],
+  },
+  {
+    name: "Cleaning & Housekeeping Chemicals",
+    path: categoryUrl("chemicals"),
+    items: [
+      { name: "Hospital-Grade Disinfectants, Floor Cleaner Concentrates & Glass Cleaners", path: categoryUrl("chemicals") },
+    ],
+  },
+];
+
+const localOfferCatalog = {
+  "@type": "OfferCatalog" as const,
+  name: "Wholesale Hygiene, Entry Hygiene, Bio-Medical & Commercial Kitchen Supply",
+  itemListElement: offerCatalogLines.map((line) => ({
+    "@type": "OfferCatalog" as const,
+    name: line.name,
+    url: `${siteUrl}${line.path}`,
+    itemListElement: line.items.map((item) => ({
+      "@type": "Offer" as const,
+      itemOffered: {
+        "@type": "Service" as const,
+        name: item.name,
+        url: `${siteUrl}${item.path}`,
+      },
+    })),
+  })),
+};
+
+const knowsAbout = [
+  "PVC Strip Curtains",
+  "Polar Freezer PVC Curtains",
+  "Commercial Air Curtains",
+  "Electric Fly Killers & UV Fly Catchers",
+  "Bio Medical Waste Bins & SS Trolleys",
+  "Commercial Kitchen Equipment & Stainless Steel Cutlery",
+  "Outdoor Waste Segregation Dustbins",
+  "Sanitary Napkin Vending Machines & Incinerators",
+  "Washroom Hygiene Dispensers & Jet Hand Dryers",
+  "Stainless Steel Dustbins & Housekeeping Trolleys",
+  "Commercial Cleaning Chemicals & Disinfectants",
+];
+
+const areaServed = ["Bengaluru", "Bangalore", "Karnataka", "India"];
+
+const CITY_PATTERN = /\b(Bengaluru|Bangalore)\b/gi;
+
+/** Adds the common "Banglore" misspelling for each Bengaluru / Bangalore keyword. */
+export function withCitySpellingVariants(keywords: string): string {
+  const terms = keywords
+    .split(",")
+    .map((term) => term.trim())
+    .filter(Boolean);
+  const seen = new Set(terms.map((term) => term.toLowerCase()));
+
+  for (const term of [...terms]) {
+    const variant = term.replace(CITY_PATTERN, "Banglore");
+    const key = variant.toLowerCase();
+    if (variant !== term && !seen.has(key)) {
+      seen.add(key);
+      terms.push(variant);
+    }
+  }
+
+  return terms.join(", ");
+}
+
+export function productKeywords(productName: string): string {
+  const name = productName
+    .replace(/\s*\([^)]*\)/g, "")
+    .split(" / ")[0]
+    .replace(/,/g, "")
+    .trim();
+  return `${name}, ${name} Bangalore, ${name} supplier Bengaluru`;
+}
+
+export const commercialKitchenKeywords =
+  "cutlery supplier in Bangalore, cutlery supplier in Bengaluru, commercial kitchen equipment supplier in Bangalore, kitchen equipment supplier Bengaluru, kitchen utility products supplier Bangalore, stainless steel cutlery Bangalore, SS304 kitchen work table, commercial kitchen sinks, hotel tableware supplier Bangalore, wholesale kitchen equipment Bengaluru";
+
 export function buildOrganizationJsonLd() {
   return {
     "@context": "https://schema.org",
@@ -57,19 +192,19 @@ export function buildOrganizationJsonLd() {
           name: "CIN",
           value: strings.company.cinNumber,
         },
-        url: siteUrl,
+        url: `${siteUrl}/`,
         logo: defaultOgImageUrl,
         image: defaultOgImageUrl,
         sameAs: organizationSameAs,
         email: strings.header.mail,
         telephone: strings.header.phone,
         address: postalAddress,
-        areaServed: ["Bengaluru", "Karnataka", "India"],
+        areaServed,
       },
       {
         "@type": "WebSite",
         "@id": `${siteUrl}/#website`,
-        url: siteUrl,
+        url: `${siteUrl}/`,
         name: strings.company.legalName,
         alternateName: strings.brand.name,
         publisher: { "@id": `${siteUrl}/#organization` },
@@ -79,13 +214,14 @@ export function buildOrganizationJsonLd() {
         "@id": `${siteUrl}/#localbusiness`,
         name: strings.company.legalName,
         alternateName: strings.brand.name,
-        description: strings.businessOverview.intro,
-        url: siteUrl,
+        description: localBusinessDescription,
+        url: `${siteUrl}/`,
         logo: defaultOgImageUrl,
         image: defaultOgImageUrl,
         sameAs: organizationSameAs,
         telephone: strings.header.phone,
         email: strings.header.mail,
+        priceRange: "₹₹",
         taxID: strings.company.gstNumber,
         identifier: {
           "@type": "PropertyValue",
@@ -96,7 +232,9 @@ export function buildOrganizationJsonLd() {
         geo,
         hasMap: strings.header.mapsUrl,
         openingHoursSpecification,
-        areaServed: ["Bengaluru", "Karnataka", "India"],
+        areaServed,
+        knowsAbout,
+        hasOfferCatalog: localOfferCatalog,
         parentOrganization: { "@id": `${siteUrl}/#organization` },
       },
     ],

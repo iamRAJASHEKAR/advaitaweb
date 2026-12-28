@@ -13,7 +13,13 @@ import { entryHygieneLandingPageList } from "../comms/entryHygieneLandingPages";
 import { assets } from "../assets/assets";
 import { strings } from "../comms/strings";
 import { categoryUrl, paths, productUrl } from "../routes/paths";
-import { defaultOgImageUrl, siteMeta, siteUrl } from "./siteMeta";
+import {
+  commercialKitchenKeywords,
+  defaultOgImageUrl,
+  productKeywords,
+  siteMeta,
+  siteUrl,
+} from "./siteMeta";
 
 export type RouteSeo = {
   title: string;
@@ -49,6 +55,7 @@ export function getProductSeo(productId: string): RouteSeo | null {
     title: `${product.name} | Advaita Hygiene`,
     description: `${description}${suffix}`,
     path: canonicalPath,
+    keywords: productKeywords(product.name),
     imageUrl,
   };
 }
@@ -124,6 +131,7 @@ const staticRouteSeo: Record<string, RouteSeo> = {
     title: `Wholesale Hygiene Products Catalogue | ${legalName}`,
     description: strings.productsPage.metaDescription,
     path: paths.products,
+    keywords: productKeywords("Wholesale Hygiene Products"),
     imageUrl: defaultOgImageUrl,
   },
   [paths.bioMedicalWasteBin]: {
@@ -131,6 +139,7 @@ const staticRouteSeo: Record<string, RouteSeo> = {
     description:
       "Wholesale bio medical waste bins for hospitals, clinics, and labs. Foot-pedal, color-coded, BMW Rules compliant. Yellow, red, and blue lids. Bengaluru dispatch.",
     path: paths.bioMedicalWasteBin,
+    keywords: productKeywords("Bio Medical Waste Bins"),
     imageUrl: new URL(assets.bmwbins[0], siteUrl).href,
   },
   [paths.bioMedicalWasteSolutions]: {
@@ -138,14 +147,14 @@ const staticRouteSeo: Record<string, RouteSeo> = {
     description:
       "Bio medical waste solutions — color-coded waste bins, foot-pedal biohazard containers, and hospital-grade disposal units. Wholesale pricing from Bengaluru.",
     path: paths.bioMedicalWasteSolutions,
+    keywords: productKeywords("Bio Medical Waste Solutions"),
   },
   [paths.commercialKitchenSolutions]: {
     title: "Commercial Kitchen Equipment & Cutlery Supplier | Advaita Hygiene Solutions",
     description:
       "Kitchen equipment & cutlery for Bangalore / Bengaluru hotels and canteens, plus pan-India wholesale. SS tables, sinks, utilities and tableware. Get a quote.",
     path: paths.commercialKitchenSolutions,
-    keywords:
-      "cutlery supplier in Bangalore, cutlery supplier in Bengaluru, commercial kitchen equipment supplier in Bangalore, kitchen equipment supplier Bengaluru, kitchen utility products supplier Bangalore, stainless steel cutlery Bangalore, SS304 kitchen work table, commercial kitchen sinks, hotel tableware supplier Bangalore, wholesale kitchen equipment Bengaluru",
+    keywords: commercialKitchenKeywords,
     imageUrl: `${siteUrl}/images/commercial-kitchen/ss-kitchen-equipment.jpg`,
   },
   [paths.outdoorSegregationBins]: {

@@ -11,7 +11,15 @@ import { fileURLToPath } from "url";
 
 const { bioMedicalSeoRoutes } = await import("../src/comms/seoRoutesData.ts");
 const { kitchenLandingPageList } = await import("../src/comms/kitchenLandingPages.ts");
-const { siteMeta, siteUrl, defaultOgImageUrl } = await import("../src/seo/siteMeta.ts");
+const {
+  siteMeta,
+  siteUrl,
+  defaultOgImageUrl,
+  buildOrganizationJsonLd,
+  withCitySpellingVariants,
+  productKeywords,
+  commercialKitchenKeywords,
+} = await import("../src/seo/siteMeta.ts");
 const { strings } = await import("../src/comms/strings.ts");
 const { paths, categoryUrl, productUrl } = await import("../src/routes/paths.ts");
 const { default: catalog } = await import("../src/comms/catalog.json", {
@@ -59,6 +67,7 @@ const seoMap = {
   [paths.products]: {
     title: `Wholesale Hygiene Products Catalogue | ${strings.company.legalName}`,
     description: strings.productsPage.metaDescription,
+    keywords: productKeywords("Wholesale Hygiene Products"),
     imageUrl: defaultOgImageUrl,
   },
   [paths.privacyPolicy]: {
@@ -77,18 +86,21 @@ const seoMap = {
     title: `Bio Medical Waste Bin | ${strings.company.legalName}`,
     description:
       "Wholesale bio medical waste bins for hospitals, clinics, and labs. Foot-pedal, color-coded, BMW Rules compliant. Yellow, red, and blue lids. Bengaluru dispatch.",
+    keywords: productKeywords("Bio Medical Waste Bins"),
     imageUrl: defaultOgImageUrl,
   },
   [paths.bioMedicalWasteSolutions]: {
     title: `Bio Medical Waste Solutions | ${strings.company.legalName}`,
     description:
       "Bio medical waste solutions — color-coded waste bins, foot-pedal biohazard containers, and hospital-grade disposal units. Wholesale pricing from Bengaluru.",
+    keywords: productKeywords("Bio Medical Waste Solutions"),
     imageUrl: defaultOgImageUrl,
   },
   [paths.commercialKitchenSolutions]: {
     title: "Commercial Kitchen Equipment & Cutlery Supplier | Advaita Hygiene Solutions",
     description:
       "Kitchen equipment & cutlery for Bangalore / Bengaluru hotels and canteens, plus pan-India wholesale. SS tables, sinks, utilities and tableware. Get a quote.",
+    keywords: commercialKitchenKeywords,
     imageUrl: `${siteUrl}/images/commercial-kitchen/ss-kitchen-equipment.jpg`,
   },
 };
@@ -155,8 +167,13 @@ for (const product of catalog.products) {
   seoMap[productPath] = {
     title: `${product.name} | Advaita Hygiene`,
     description: `${short}${suffix}`,
+    keywords: productKeywords(product.name),
     imageUrl: defaultOgImageUrl,
   };
+}
+
+for (const meta of Object.values(seoMap)) {
+  if (meta.keywords) meta.keywords = withCitySpellingVariants(meta.keywords);
 }
 
 function buildHeadMetaScript() {
@@ -334,6 +351,25 @@ function replaceBetween(source, startMarker, endMarker, replacement) {
   }
   return source.slice(0, start) + replacement + source.slice(end + endMarker.length);
 }
+
+const orgJsonLdBlock = `<!-- ORG_JSONLD_START -->
+    <script type="application/ld+json">
+${JSON.stringify(buildOrganizationJsonLd(), null, 2)
+  .split("\n")
+  .map((line) => `      ${line}`)
+  .join("\n")}
+    </script>
+    <!-- ORG_JSONLD_END -->`;
+
+if (!html.includes("<!-- ORG_JSONLD_START -->")) {
+  throw new Error("ORG_JSONLD_START marker missing in index.html");
+}
+html = replaceBetween(
+  html,
+  "<!-- ORG_JSONLD_START -->",
+  "<!-- ORG_JSONLD_END -->",
+  orgJsonLdBlock,
+);
 
 // Ensure markers exist; if first run, insert them
 if (!html.includes("<!-- SEO_ROUTE_META_START -->")) {

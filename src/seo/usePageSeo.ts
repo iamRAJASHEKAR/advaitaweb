@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { defaultOgImageUrl, siteMeta, siteUrl } from "./siteMeta";
+import { defaultOgImageUrl, siteMeta, siteUrl, withCitySpellingVariants } from "./siteMeta";
 
 function upsertMeta(attr: "name" | "property", key: string, content: string) {
   let el = document.querySelector(`meta[${attr}="${key}"]`);
@@ -51,7 +51,7 @@ export function usePageSeo({
     upsertMeta("name", "description", pageDescription);
 
     if (keywords) {
-      upsertMeta("name", "keywords", keywords);
+      upsertMeta("name", "keywords", withCitySpellingVariants(keywords));
     } else {
       removeMeta("name", "keywords");
     }
