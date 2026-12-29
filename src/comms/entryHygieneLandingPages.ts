@@ -53,7 +53,7 @@ export const entryHygieneLandingPageList: readonly EntryHygieneLandingPage[] = [
     description:
       "Commercial air curtains in 2, 3, 5 and 6 ft for shops, restaurants, cold rooms and hospitals in Bengaluru. Metal body, centrifugal blower. Get a quote.",
     keywords:
-      "air curtain Bangalore, air curtains in Bangalore, air curtain supplier Bengaluru, commercial air curtain, air curtain for shop door, air curtain for showroom, air curtain 3 ft price, air curtain 2 ft, air curtain 5 ft, air curtain 6 ft, air curtain for restaurant, air curtain for commercial kitchen, air curtain for cold room, air curtain for hospital, centrifugal air curtain, metal body air curtain, shoe cover dispenser Bangalore",
+      "air curtain Bangalore, air curtains in Bangalore, air curtain supplier Bengaluru, air curtain trader Bangalore, air curtain price in Bangalore, commercial air curtain, air curtain for shop door, air curtain for showroom, air curtain 3 ft price, air curtain 2 ft, air curtain 5 ft, air curtain 6 ft, air curtain for restaurant, air curtain for commercial kitchen, air curtain for cold room, air curtain for hospital, centrifugal air curtain, metal body air curtain, shoe cover dispenser Bangalore, automatic shoe cover dispenser price",
     eyebrow: "Air curtains & entry hygiene",
     h1: "Air Curtains in Bangalore for Shops, Restaurants and Cold Rooms",
     intro:
@@ -127,7 +127,7 @@ export const entryHygieneLandingPageList: readonly EntryHygieneLandingPage[] = [
     description:
       "PVC strip & industrial PVC curtains from ₹130/SFT, polar freezer grade from ₹160/SFT, rolls and SS hangers. 2 mm / 3 mm, cut to size in Bengaluru.",
     keywords:
-      "PVC strip curtain Bangalore, PVC curtains in Bangalore, PVC strip curtains in Bangalore, PVC strip curtain supplier Bengaluru, PVC curtain price per sq ft, PVC strip curtain price, industrial PVC strip curtain, warehouse PVC curtain, dock door PVC curtain, cold room PVC curtain, freezer PVC strip curtain, polar PVC curtain, anti-insect PVC curtain, yellow PVC strip curtain, welding PVC curtain, PVC curtain rolls, PVC strip roll 2 mm, PVC strip roll 3 mm, PVC curtain hanger, SS channel for PVC curtain",
+      "PVC strip curtain Bangalore, PVC curtains in Bangalore, PVC strip curtains in Bangalore, PVC strip curtain supplier Bengaluru, PVC strip curtain trader Bangalore, PVC strip curtain manufacturers in Bangalore, PVC curtain price per sq ft, PVC strip curtain price, industrial PVC strip curtain, warehouse PVC curtain, dock door PVC curtain, cold room PVC curtain, freezer PVC strip curtain, polar PVC curtain, anti-insect PVC curtain, yellow PVC strip curtain, welding PVC curtain, welding grade PVC strip curtain manufacturers in Bangalore, PVC curtain rolls, PVC strip roll 2 mm, PVC strip roll 3 mm, PVC curtain hanger, SS channel for PVC curtain",
     eyebrow: "PVC strip curtains",
     h1: "PVC Strip Curtains and Industrial PVC Curtains in Bangalore",
     intro:
@@ -190,15 +190,15 @@ export const entryHygieneLandingPageList: readonly EntryHygieneLandingPage[] = [
   {
     id: "fly-killer",
     path: paths.flyKiller,
-    title: "Electric Fly Killer & UV Fly Catcher in Bangalore | Advaita Hygiene",
+    title: "Insect Killer Machine in Bangalore | Advaita Hygiene",
     description:
-      "Electric fly killers and 2 & 3 tube UV fly catchers from ₹4,350 for restaurants, kitchens, food units and hospitals in Bengaluru. Wholesale quotes.",
+      "Insect killer machines and UV fly catchers from ₹4,350 for restaurants, kitchens, food units and hospitals in Bangalore / Bengaluru. Wholesale quotes.",
     keywords:
-      "electric fly killer Bangalore, fly killer machine, electric fly killer for restaurant, insect killer machine Bangalore, fly killer for kitchen, UV fly catcher, glue pad fly catcher, glue board fly catcher, fly catcher for food industry, stainless steel fly catcher, 2 tube fly catcher, 3 tube fly catcher",
+      "insect killer machine Bangalore, fly catcher machine Bangalore, insect killer machine in Bangalore, fly catcher machine dealers in Bangalore, electric fly killer Bangalore, fly killer machine, electric fly killer for restaurant, fly killer trader Bengaluru, fly killer for kitchen, UV fly catcher, glue pad fly catcher, glue board fly catcher, fly catcher for food industry, stainless steel fly catcher, 2 tube fly catcher, 3 tube fly catcher",
     eyebrow: "Fly control",
-    h1: "Electric Fly Killers and UV Fly Catchers in Bangalore",
+    h1: "Insect Killer and Fly Catcher Machines in Bangalore",
     intro:
-      "Advaita Hygiene Solutions supplies electric fly killers and UV glue board fly catchers in Bengaluru from about ₹4,350. Both use UV light to attract flies and mosquitoes, with no chemicals, sprays or fumes. Electric fly killers use a high-voltage grid and suit entrances, stores and back-of-house areas. Our brushed stainless steel 2-tube and 3-tube UV fly catchers trap insects silently on a replaceable glue board, so they are the preferred choice near food preparation, packing areas and hospitals.",
+      "Advaita Hygiene Solutions is an insect killer machine and fly catcher supplier and trader in Bangalore / Bengaluru. We supply electric fly killers and UV glue board fly catchers from about ₹4,350. Both use UV light to attract flies and mosquitoes, with no chemicals, sprays or fumes. Electric fly killers use a high-voltage grid and suit entrances, stores and back-of-house areas. Our brushed stainless steel 2-tube and 3-tube UV fly catchers trap insects silently on a replaceable glue board, so they are the preferred choice near food preparation, packing areas and hospitals.",
     heroImage: "flykiller",
     heroAlt: "Wall-mounted electric fly killer with blue UV tubes",
     productsTitle: "Electric Fly Killers and UV Fly Catchers",

@@ -317,7 +317,7 @@ export const kitchenLandingPages: Record<string, KitchenLandingPage> = {
       { to: paths.commercialKitchenSolutions, label: "Commercial kitchen solutions hub" },
     ],
     keywords:
-      "commercial kitchen equipment supplier Bengaluru, commercial kitchen equipment Bangalore, hotel kitchen equipment supplier Bengaluru, restaurant kitchen equipment supplier Bengaluru, commercial kitchen supplies Bengaluru, industrial kitchen equipment supplier, commercial kitchen equipment wholesaler India, SS work tables supplier Bengaluru, commercial kitchen sinks, stainless steel kitchen racks, kitchen trolleys supplier, canteen kitchen equipment Bangalore, institutional kitchen equipment supplier",
+      "commercial kitchen equipment supplier Bengaluru, commercial kitchen equipment Bangalore, commercial kitchen equipment trader Bangalore, restaurant kitchen equipment bangalore, hotel kitchen equipment supplier Bengaluru, restaurant kitchen equipment supplier Bengaluru, commercial kitchen supplies Bengaluru, industrial kitchen equipment supplier, commercial kitchen equipment wholesaler India, SS work tables supplier Bengaluru, commercial kitchen sinks, stainless steel kitchen racks, kitchen trolleys supplier, canteen kitchen equipment Bangalore, institutional kitchen equipment supplier",
   },
 
   "stainless-steel-kitchen-equipment-bengaluru": {
@@ -1158,7 +1158,7 @@ export const kitchenLandingPages: Record<string, KitchenLandingPage> = {
       { to: paths.commercialKitchenSolutions, label: "Commercial kitchen solutions hub" },
     ],
     keywords:
-      "stainless steel cutlery supplier Bengaluru, hotel cutlery supplier Bangalore, restaurant cutlery supplier Bengaluru, bulk cutlery supplier India, stainless steel spoons supplier, stainless steel forks supplier, stainless steel knives supplier, hotel tableware supplier, wholesale cutlery Bangalore, banquet cutlery supplier, canteen cutlery bulk, stainless steel cutlery wholesale India",
+      "stainless steel cutlery supplier Bengaluru, hotel cutlery supplier Bangalore, hotel crockery suppliers in bangalore, restaurant cutlery supplier Bengaluru, cutlery trader Bangalore, bulk cutlery supplier India, stainless steel spoons supplier, stainless steel forks supplier, stainless steel knives supplier, hotel tableware supplier, wholesale cutlery Bangalore, banquet cutlery supplier, canteen cutlery bulk, stainless steel cutlery wholesale India",
   },
 
   "hotel-glassware-supplier-bengaluru": {

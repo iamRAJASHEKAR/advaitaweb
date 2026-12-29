@@ -31,7 +31,7 @@ building dedicated landers, titles, meta descriptions and FAQ JSON-LD in the SEO
 
 | Primary | Supporting |
 | --- | --- |
-| electric fly killer for restaurant | insect killer machine Bangalore |
+| insect killer machine Bangalore | fly catcher machine Bangalore, electric fly killer |
 | glue pad fly catcher | glue board fly catcher, UV fly catcher |
 | fly killer for kitchen | fly catcher for food industry |
 | shoe cover dispenser Bangalore | automatic shoe cover machine |
@@ -44,4 +44,6 @@ JSON-LD, a crawlable block in `index.html` and a sitemap entry.
 
 - `/pvc-strip-curtain.html` — strip / industrial PVC (₹130 / SFT), polar (₹160 / SFT), rolls, hangers, buying guide
 - `/air-curtain.html` — air curtain sizes 2/3/5/6 ft, specs, installation; shoe cover dispenser
-- `/fly-killer.html` — electric fly killer vs UV glue board fly catcher
+- `/fly-killer.html` — insect killer machine / fly catcher machine vs UV glue board fly catcher
+
+City spellings used in keyword meta: Bangalore, Bengaluru, and Banglore. Role variants: supplier and trader. Keep one ranking URL per intent; do not add new clone pages for each spelling.
