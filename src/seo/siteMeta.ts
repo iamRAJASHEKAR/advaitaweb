@@ -39,7 +39,7 @@ export const siteMeta = {
   description:
     "Leading wholesaler, trader, dealer and supplier of hygiene products, cutlery and kitchen equipment, and housekeeping materials from Bengaluru, India. Call +91 90360 56006.",
   keywords:
-    "Advaita Hygiene Solutions Private Limited, wholesale hygiene Bengaluru, hygiene products supplier, cutlery and kitchen equipment, housekeeping materials, washroom supplies, waste management, cleaning chemicals, PVC strip curtain Bangalore, air curtain supplier Bengaluru, electric fly killer, shoe cover dispenser, GST 29ABECA8426C1ZQ",
+    "Advaita Hygiene Solutions Private Limited, wholesale hygiene Bengaluru, hygiene products supplier Bangalore, hygiene products trader Bengaluru, cutlery and kitchen equipment, housekeeping materials, washroom supplies, waste management, cleaning chemicals, PVC strip curtain Bangalore, air curtain supplier Bengaluru, insect killer machine Bangalore, shoe cover dispenser, GST 29ABECA8426C1ZQ",
 };
 
 const localBusinessDescription =
@@ -143,8 +143,22 @@ const knowsAbout = [
 const areaServed = ["Bengaluru", "Bangalore", "Karnataka", "India"];
 
 const CITY_PATTERN = /\b(Bengaluru|Bangalore)\b/gi;
+const ROLE_PATTERN = /\b(supplier|trader)\b/gi;
 
-/** Adds the common "Banglore" misspelling for each Bengaluru / Bangalore keyword. */
+function pushUnique(terms: string[], seen: Set<string>, value: string) {
+  const key = value.toLowerCase();
+  if (!seen.has(key)) {
+    seen.add(key);
+    terms.push(value);
+  }
+}
+
+/**
+ * Expands local SEO keywords:
+ * - Bangalore ↔ Bengaluru spelling twins
+ * - supplier ↔ trader role twins
+ * - Banglore misspelling for each city keyword
+ */
 export function withCitySpellingVariants(keywords: string): string {
   const terms = keywords
     .split(",")
@@ -153,11 +167,27 @@ export function withCitySpellingVariants(keywords: string): string {
   const seen = new Set(terms.map((term) => term.toLowerCase()));
 
   for (const term of [...terms]) {
+    if (/\bBangalore\b/i.test(term) && !/\bBengaluru\b/i.test(term)) {
+      pushUnique(terms, seen, term.replace(/\bBangalore\b/gi, "Bengaluru"));
+    }
+    if (/\bBengaluru\b/i.test(term) && !/\bBangalore\b/i.test(term)) {
+      pushUnique(terms, seen, term.replace(/\bBengaluru\b/gi, "Bangalore"));
+    }
+  }
+
+  for (const term of [...terms]) {
+    if (/\bsupplier\b/i.test(term)) {
+      pushUnique(terms, seen, term.replace(ROLE_PATTERN, "trader"));
+    }
+    if (/\btrader\b/i.test(term)) {
+      pushUnique(terms, seen, term.replace(ROLE_PATTERN, "supplier"));
+    }
+  }
+
+  for (const term of [...terms]) {
     const variant = term.replace(CITY_PATTERN, "Banglore");
-    const key = variant.toLowerCase();
-    if (variant !== term && !seen.has(key)) {
-      seen.add(key);
-      terms.push(variant);
+    if (variant !== term) {
+      pushUnique(terms, seen, variant);
     }
   }
 
@@ -172,11 +202,11 @@ export function productKeywords(productName: string): string {
     .split(" / ");
   // "Polar / Freezer Grade PVC Curtain" shares its tail; "A Curtain / B Curtain" lists two names.
   const name = second && !first.includes(" ") ? second : first;
-  return `${name}, ${name} Bangalore, ${name} supplier Bengaluru`;
+  return `${name}, ${name} Bangalore, ${name} Bengaluru, ${name} supplier Bangalore, ${name} supplier Bengaluru, ${name} trader Bangalore, ${name} trader Bengaluru`;
 }
 
 export const commercialKitchenKeywords =
-  "cutlery supplier in Bangalore, cutlery supplier in Bengaluru, commercial kitchen equipment supplier in Bangalore, kitchen equipment supplier Bengaluru, kitchen utility products supplier Bangalore, stainless steel cutlery Bangalore, SS304 kitchen work table, commercial kitchen sinks, hotel tableware supplier Bangalore, wholesale kitchen equipment Bengaluru";
+  "cutlery supplier in Bangalore, cutlery trader in Bengaluru, hotel crockery suppliers in Bangalore, commercial kitchen equipment supplier in Bangalore, commercial kitchen equipment trader Bengaluru, kitchen equipment supplier Bengaluru, kitchen utility products supplier Bangalore, stainless steel cutlery Bangalore, SS304 kitchen work table, commercial kitchen sinks, hotel tableware supplier Bangalore, wholesale kitchen equipment Bengaluru";
 
 export function buildOrganizationJsonLd() {
   return {

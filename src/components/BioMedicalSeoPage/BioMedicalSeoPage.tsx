@@ -42,14 +42,14 @@ const rankingRouteFallback: BioMedicalSeoRoute = {
   id: "bio-medical-waste-solutions-ranking",
   path: paths.bioMedicalWasteSolutions,
   navLabel: "Bio Medical Waste Solutions",
-  primaryKeyword: "Bio Medical Waste Solutions",
+  primaryKeyword: "Bio Medical Waste Bins Bangalore",
   title: getRouteSeo(paths.bioMedicalWasteSolutions).title,
   description: getRouteSeo(paths.bioMedicalWasteSolutions).description,
-  h1: "Bio Medical Waste Solutions",
+  h1: "Bio Medical Waste Bins and Trolleys in Bangalore",
   intro:
-    "We are a leading Wholesale Trader, Dealer, and Supplier of HDPE Bio Medical Waste Bins, Bio Medical Waste Bin Trolleys, Bio Medical Waste Bins, and Biomedical Sharps Containers from Bengaluru, India, offering premium-quality products at competitive wholesale prices.",
+    "We are a wholesale trader, dealer, and supplier of HDPE bio medical waste bins, bio medical waste bin trolleys, and biomedical sharps containers for hospitals in Bangalore / Bengaluru, with pan-India dispatch on confirmed orders.",
   keywords:
-    "bio medical waste solutions, bio medical waste bins, bio medical waste trolley, biomedical sharps container, BMW Rules bins Bengaluru",
+    "bio medical waste bins Bangalore, bio medical waste bins manufacturer Bengaluru, biomedical waste trolley Bangalore, bio medical waste trolley trader Bengaluru, hospital waste trolley Bangalore, colour coded BMW bins, bio medical waste bins supplier Bangalore",
   areaServed: ["Bengaluru", "Bangalore", "Karnataka", "India"],
   faqs: [
     {

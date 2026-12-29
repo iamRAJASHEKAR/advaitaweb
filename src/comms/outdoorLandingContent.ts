@@ -3,14 +3,14 @@ import { paths } from "../routes/paths";
 export const outdoorLandingContent = {
   id: "outdoor-segregation-bins",
   path: paths.outdoorSegregationBins,
-  title: "Outdoor Waste Segregation Bins | Advaita Hygiene",
+  title: "Outdoor Segregation Bins in Bangalore | Advaita Hygiene",
   description:
-    "Explore SS 202, SS 304 and FRP outdoor segregation bins. Request custom sizes, colour coding and wholesale quotes from Advaita Hygiene.",
+    "SS 202, SS 304 and FRP outdoor segregation bins in Bangalore / Bengaluru. Custom sizes, colour coding and wholesale quotes from Advaita Hygiene.",
   keywords:
-    "outdoor segregation bins, outdoor dustbin supplier Bengaluru, stainless steel segregation bin manufacturer, SS 202 dustbin, SS 304 dustbin, custom waste bins, FRP duo bin, FRP trio dustbin",
-  h1: "Outdoor Waste Segregation Bins",
+    "outdoor segregation bins Bangalore, outdoor waste segregation bins Bangalore, outdoor dustbin supplier Bengaluru, outdoor dustbin trader Bangalore, stainless steel segregation bin manufacturer, SS 202 dustbin, SS 304 dustbin, custom waste bins, FRP duo bin, FRP trio dustbin, 3 in 1 dustbin Bangalore",
+  h1: "Outdoor Waste Segregation Bins in Bangalore",
   intro:
-    "Advaita Hygiene Solutions is a Bengaluru-based supplier, trader and dealer of outdoor waste segregation bins, working with manufacturers to meet commercial and institutional requirements. Our range includes stainless steel bins in SS 202 and SS 304, as well as FRP duo and trio bins for offices, campuses, hospitals and public spaces. Ask us about custom bins, sizes, colour coding and labels; material grade, specifications and availability are confirmed at quotation.",
+    "Advaita Hygiene Solutions is a Bangalore / Bengaluru supplier, trader and dealer of outdoor waste segregation bins, working with manufacturers to meet commercial and institutional requirements. Our range includes stainless steel bins in SS 202 and SS 304, as well as FRP duo and trio bins for offices, campuses, hospitals and public spaces. Ask us about custom bins, sizes, colour coding and labels; material grade, specifications and availability are confirmed at quotation.",
   productIds: ["ss-trio-bin", "ss-duo-bin", "frp-trio-bin", "frp-duo-bin"],
   industries: [
     "Offices & Corporate Campuses",

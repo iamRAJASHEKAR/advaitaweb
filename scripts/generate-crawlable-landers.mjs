@@ -83,17 +83,19 @@ const seoMap = {
     imageUrl: defaultOgImageUrl,
   },
   [paths.bioMedicalWasteBin]: {
-    title: `Bio Medical Waste Bin | ${strings.company.legalName}`,
+    title: "Colour Coded Bio Medical Waste Bins Bangalore | Advaita Hygiene",
     description:
-      "Wholesale bio medical waste bins for hospitals, clinics, and labs. Foot-pedal, color-coded, BMW Rules compliant. Yellow, red, and blue lids. Bengaluru dispatch.",
-    keywords: productKeywords("Bio Medical Waste Bins"),
+      "Wholesale colour-coded bio medical waste bins for hospitals, clinics and labs in Bangalore / Bengaluru. Foot-pedal, BMW Rules compliant. Get a quote.",
+    keywords:
+      "bio medical waste bins Bangalore, biomedical waste bins Bengaluru, colour coded bio medical waste bins, bio medical waste bins manufacturer Bangalore, bio medical waste bins trader Bengaluru, foot operated biomedical waste bins, BMW bins supplier Bangalore",
     imageUrl: defaultOgImageUrl,
   },
   [paths.bioMedicalWasteSolutions]: {
-    title: `Bio Medical Waste Solutions | ${strings.company.legalName}`,
+    title: "Bio Medical Waste Bins & Trolleys Bangalore | Advaita Hygiene",
     description:
-      "Bio medical waste solutions — color-coded waste bins, foot-pedal biohazard containers, and hospital-grade disposal units. Wholesale pricing from Bengaluru.",
-    keywords: productKeywords("Bio Medical Waste Solutions"),
+      "Colour-coded bio medical waste bins and trolleys for hospitals in Bangalore / Bengaluru. Wholesale trader, dealer and supplier. Pan-India dispatch.",
+    keywords:
+      "bio medical waste bins Bangalore, bio medical waste bins manufacturer Bengaluru, biomedical waste trolley Bangalore, bio medical waste trolley trader Bengaluru, hospital waste trolley Bangalore, colour coded BMW bins, bio medical waste bins supplier Bangalore",
     imageUrl: defaultOgImageUrl,
   },
   [paths.commercialKitchenSolutions]: {

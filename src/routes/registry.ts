@@ -190,6 +190,30 @@ const staticRoutes: RegisteredRoute[] = [
     sitemap: false,
     redirectTo: paths.commercialKitchenSolutions,
   },
+  {
+    id: "redirect-pvc-strip-curtain-short",
+    path: "/pvc-strip-curtain",
+    pageType: "redirect",
+    seoKey: "/pvc-strip-curtain",
+    sitemap: false,
+    redirectTo: paths.pvcStripCurtain,
+  },
+  {
+    id: "redirect-pvc-curtains",
+    path: "/pvc-curtains",
+    pageType: "redirect",
+    seoKey: "/pvc-curtains",
+    sitemap: false,
+    redirectTo: paths.pvcStripCurtain,
+  },
+  {
+    id: "redirect-pvc-curtains-html",
+    path: "/pvc-curtains.html",
+    pageType: "redirect",
+    seoKey: "/pvc-curtains.html",
+    sitemap: false,
+    redirectTo: paths.pvcStripCurtain,
+  },
 ];
 
 const kitchenLanderRoutes: RegisteredRoute[] = kitchenLandingPageList.map(
