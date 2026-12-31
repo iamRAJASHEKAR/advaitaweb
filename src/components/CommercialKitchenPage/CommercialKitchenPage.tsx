@@ -1,25 +1,25 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, type ReactNode } from "react";
 import { Link } from "react-router-dom";
 import "./CommercialKitchenPage.css";
-import "../HeroSlider/HeroSlider.css";
-import "../WhyChooseSection/WhyChooseSection.css";
-import "../IndustriesSection/IndustriesSection.css";
 import "../ClosingCtaSection/ClosingCtaSection.css";
 import { strings } from "../../comms/strings";
+import { catalogData, catalogUrl } from "../../comms/comms";
+import { clients } from "../../comms/clients";
 import { paths, categoryUrl } from "../../routes/paths";
 import {
   commercialKitchenFaqs,
   useCommercialKitchenJsonLd,
 } from "../../seo/useCommercialKitchenJsonLd";
 import { buildWhatsAppUrl } from "../../lib/whatsapp";
-import slideCommercialImg from "../../assets/cutlery-commercial.webp";
-import slideProfessionalImg from "../../assets/cutlery-proffesiona.webp";
-import slideUtilityImg from "../../assets/cutlery_utility.webp";
-
-/** List thumbnails matched to each category’s product range */
-const equipmentImg = slideCommercialImg;
-const utilityImg = slideUtilityImg;
-const cutleryImg = slideProfessionalImg;
+import equipmentImg from "../../assets/cutlery-commercial.webp";
+import cutleryImg from "../../assets/cutlery-proffesiona.webp";
+import utilityImg from "../../assets/cutlery_utility.webp";
+import worktableImg from "../../assets/images/commercial-kitchen/kitchen-worktable.jpg";
+import prepTableImg from "../../assets/images/commercial-kitchen/prep-kitchen.jpg";
+import racksImg from "../../assets/images/commercial-kitchen/ss-storage-racks.jpg";
+import utensilsImg from "../../assets/images/commercial-kitchen/ss-utensils.jpg";
+import dishwashingImg from "../../assets/images/commercial-kitchen/gn-pans-accessories.jpg";
+import cookingImg from "../../assets/images/commercial-kitchen/category-card.jpg";
 
 type CommercialKitchenPageProps = {
   onEnquire: (context?: { categoryId?: string; productId?: string }) => void;
@@ -27,52 +27,80 @@ type CommercialKitchenPageProps = {
 
 const kitchenEnquiryContext = { categoryId: "commercial-kitchen-solutions" } as const;
 
-/** Match home HeroSlider timing ..*/
-const HERO_INTERVAL_MS = 8000;
-
-const heroSlides = [
+/** Product carousel cards — ids ss-equipment / utility / cutlery are JSON-LD anchors. */
+const productCards = [
   {
-    id: "complete",
-    title: "Commercial Kitchen Equipment & Solutions",
-    subtitle:
-      "Wholesale SS304 kitchen equipment, utilities and tableware for hotels, hospitals, restaurants and institutional kitchens in Bangalore / Bengaluru, with pan-India dispatch on confirmed orders.",
-    image: slideCommercialImg,
-    imageAlt:
-      "Complete kitchen and cutlery solutions — stainless steel kitchen equipment, utensils, cutlery and tableware",
-    imageClass: "cks-hero-image--kitchen",
+    id: "ss-equipment",
+    title: "Stainless Steel Kitchen Equipment",
+    image: equipmentImg,
+    imageAlt: "Commercial kitchen with stainless steel work tables, racks and cooking line",
+    to: paths.stainlessSteelKitchenEquipmentBengaluru,
   },
   {
-    id: "cutlery",
-    title: "Cutlery Items for Professional Dining",
-    subtitle:
-      "Glassware, fancy plates, spoons, custom trays, juice jars and hotel tableware — supplied for bulk dining and institutional service.",
-    image: slideProfessionalImg,
-    imageAlt:
-      "Cutlery items for professional dining — glassware, fancy plates, spoons, custom trays and juice jars",
-    imageClass: "cks-hero-image--cutlery",
+    id: "work-tables",
+    title: "SS304 Work Tables",
+    image: worktableImg,
+    imageAlt: "Stainless steel SS304 commercial kitchen work table with undershelf",
+    to: paths.customCommercialKitchenEquipment,
+  },
+  {
+    id: "prep-tables",
+    title: "Preparation Tables",
+    image: prepTableImg,
+    imageAlt: "Stainless steel preparation table with backsplash",
+    to: paths.commercialKitchenEquipmentBengaluru,
+  },
+  {
+    id: "storage-racks",
+    title: "SS Storage Racks & Shelves",
+    image: racksImg,
+    imageAlt: "Stainless steel storage rack on wheels and wall shelves",
+    to: paths.hotelKitchenEquipmentBengaluru,
   },
   {
     id: "utility",
     title: "Kitchen Utility Products",
-    subtitle:
-      "Commercial fridges, dishwashers, food containers and utility bins — practical back-of-house products for busy institutional kitchens.",
-    image: slideUtilityImg,
-    imageAlt:
-      "Kitchen utility products — commercial fridge, dishwasher, food containers and utility bins",
-    imageClass: "cks-hero-image--utility",
+    image: utilityImg,
+    imageAlt: "Kitchen utility products — food containers, GN pans and storage bins",
+    to: paths.commercialKitchenUtilityEquipment,
+  },
+  {
+    id: "dishwashers",
+    title: "Commercial Dishwashers",
+    image: dishwashingImg,
+    imageAlt: "Commercial kitchen dishwashing station",
+    to: paths.commercialDishwasherSupplierBengaluru,
+  },
+  {
+    id: "utensils",
+    title: "Commercial Kitchen Utensils",
+    image: cookingImg,
+    imageAlt: "Stainless steel pots and utensils on a commercial cooking range",
+    to: paths.commercialKitchenUtensilsSupplier,
+  },
+  {
+    id: "cutlery",
+    title: "Cutlery & Tableware",
+    image: utensilsImg,
+    imageAlt: "Stainless steel spoons, forks and knives in GN pans",
+    to: paths.stainlessSteelCutlerySupplierBengaluru,
+  },
+  {
+    id: "glassware",
+    title: "Hotel Glassware & Dining",
+    image: cutleryImg,
+    imageAlt: "Hotel dining table set with glassware, plates and cutlery",
+    to: paths.hotelGlasswareSupplierBengaluru,
   },
 ] as const;
 
-const productCategories = [
+const productRanges = [
   {
-    id: "ss-equipment",
+    id: "range-equipment",
     title: "Stainless Steel Commercial Kitchen Equipment",
     whatsappInterest: "Kitchen equipment",
     description:
       "Kitchen equipment supplier in Bangalore for SS304 work tables, sinks, racks and fabrication products used in professional food preparation areas.",
-    image: equipmentImg,
-    imageAlt:
-      "Commercial kitchen equipment — stainless steel prep tables, cooking range, refrigerators and storage racks",
     products: [
       "SS304 Work Tables",
       "Stainless Steel Preparation Tables",
@@ -87,14 +115,11 @@ const productCategories = [
     ],
   },
   {
-    id: "utility",
+    id: "range-utility",
     title: "Kitchen Utility Products & Accessories",
     whatsappInterest: "Kitchen utility products",
     description:
       "Kitchen utility products supplier in Bengaluru for food containers, GN pans, trays, bins and accessories used in prep, storage and serving workflows.",
-    image: utilityImg,
-    imageAlt:
-      "Kitchen utility products — food containers, GN pans, storage bins, prep tables and dishwashing station",
     products: [
       "Food Storage Containers",
       "Stainless Steel GN Pans",
@@ -109,14 +134,11 @@ const productCategories = [
     ],
   },
   {
-    id: "cutlery",
+    id: "range-cutlery",
     title: "Cutlery & Tableware",
     whatsappInterest: "Cutlery and tableware",
     description:
       "Cutlery supplier in Bangalore & Bengaluru for stainless steel plates, bowls, spoons, forks, glassware, trays and hotel tableware.",
-    image: cutleryImg,
-    imageAlt:
-      "Cutlery and tableware — plates, bowls, spoons, forks, glassware, trays and juice jars",
     products: [
       "Stainless Steel Plates",
       "Stainless Steel Bowls",
@@ -130,6 +152,95 @@ const productCategories = [
   },
 ] as const;
 
+function IndustryIcon({ children }: { children: ReactNode }) {
+  return (
+    <span className="cks-industry__icon" aria-hidden="true">
+      <svg
+        viewBox="0 0 24 24"
+        width="26"
+        height="26"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.8"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      >
+        {children}
+      </svg>
+    </span>
+  );
+}
+
+const industries: { title: string; description: string; icon: ReactNode }[] = [
+  {
+    title: "Hotels & Resorts",
+    description:
+      "Work tables, sinks, storage and hotel tableware for guest kitchens, banquets and room service.",
+    icon: (
+      <>
+        <path d="M3 21V8l9-5 9 5v13" />
+        <path d="M9 21v-6h6v6" />
+        <path d="M7 10h.01M17 10h.01" />
+      </>
+    ),
+  },
+  {
+    title: "Hospitals & Healthcare",
+    description:
+      "Hygienic stainless steel equipment, GN pans and serving trays for hospital kitchens and patient dining.",
+    icon: (
+      <>
+        <rect x="3" y="3" width="18" height="18" rx="3" />
+        <path d="M12 8v8M8 12h8" />
+      </>
+    ),
+  },
+  {
+    title: "Restaurants & Cafeterias",
+    description:
+      "Preparation tables, dishwashing stations and cutlery that keep busy kitchens and dining halls running.",
+    icon: (
+      <>
+        <path d="M7 3v8M5 3v5a2 2 0 0 0 4 0V3M7 11v10" />
+        <path d="M17 3c-2 2-2 6 0 8v10" />
+      </>
+    ),
+  },
+  {
+    title: "Corporate Offices",
+    description:
+      "Cafeteria equipment, food containers and tableware for staff canteens and corporate dining.",
+    icon: (
+      <>
+        <rect x="4" y="3" width="16" height="18" rx="1" />
+        <path d="M8 7h2M14 7h2M8 11h2M14 11h2M10 21v-4h4v4" />
+      </>
+    ),
+  },
+  {
+    title: "Educational Institutions",
+    description:
+      "Durable mess and canteen supplies for schools, colleges and hostels, available in bulk quantities.",
+    icon: (
+      <>
+        <path d="M2 9l10-5 10 5-10 5z" />
+        <path d="M6 11v5c3 2 9 2 12 0v-5" />
+      </>
+    ),
+  },
+  {
+    title: "Industrial Canteens & Catering",
+    description:
+      "High-volume kitchen equipment, trolleys and serving ware for factories and catering operations.",
+    icon: (
+      <>
+        <path d="M3 21V10l6 4V10l6 4V6h6v15z" />
+        <path d="M7 17h2M12 17h2" />
+      </>
+    ),
+  },
+];
+
 const whyChoose = [
   {
     title: "Quality Materials",
@@ -138,8 +249,7 @@ const whyChoose = [
   },
   {
     title: "B2B Supply Solutions",
-    description:
-      "Focused on bulk requirements, institutional procurement and commercial projects.",
+    description: "Focused on bulk requirements, institutional procurement and commercial projects.",
   },
   {
     title: "Multiple Product Categories",
@@ -148,62 +258,21 @@ const whyChoose = [
   },
   {
     title: "Reliable Coordination",
-    description:
-      "Support with product selection, quotations, order coordination and delivery.",
+    description: "Support with product selection, quotations, order coordination and delivery.",
   },
-] as const;
-
-const industries = [
-  "Hotels & Resorts",
-  "Hospitals & Healthcare",
-  "Restaurants & Cafeterias",
-  "Corporate Offices",
-  "Educational Institutions",
-  "Industrial Canteens",
-  "Catering Services",
 ] as const;
 
 const relatedSolutions = [
-  {
-    label: "Commercial Kitchen Equipment Bengaluru",
-    to: paths.commercialKitchenEquipmentBengaluru,
-  },
-  {
-    label: "Stainless Steel Kitchen Equipment",
-    to: paths.stainlessSteelKitchenEquipmentBengaluru,
-  },
-  {
-    label: "Custom Commercial Kitchen Equipment",
-    to: paths.customCommercialKitchenEquipment,
-  },
-  {
-    label: "Hotel Kitchen Equipment Bengaluru",
-    to: paths.hotelKitchenEquipmentBengaluru,
-  },
-  {
-    label: "Stainless Steel Cutlery Supplier",
-    to: paths.stainlessSteelCutlerySupplierBengaluru,
-  },
-  {
-    label: "Hotel Glassware Supplier",
-    to: paths.hotelGlasswareSupplierBengaluru,
-  },
-  {
-    label: "Kitchen Utility Equipment",
-    to: paths.commercialKitchenUtilityEquipment,
-  },
-  {
-    label: "Commercial Dishwasher Supplier",
-    to: paths.commercialDishwasherSupplierBengaluru,
-  },
-  {
-    label: "Spoon Sterilizer Supplier",
-    to: paths.spoonSterilizerSupplierBengaluru,
-  },
-  {
-    label: "Commercial Kitchen Utensils",
-    to: paths.commercialKitchenUtensilsSupplier,
-  },
+  { label: "Commercial Kitchen Equipment Bengaluru", to: paths.commercialKitchenEquipmentBengaluru },
+  { label: "Stainless Steel Kitchen Equipment", to: paths.stainlessSteelKitchenEquipmentBengaluru },
+  { label: "Custom Commercial Kitchen Equipment", to: paths.customCommercialKitchenEquipment },
+  { label: "Hotel Kitchen Equipment Bengaluru", to: paths.hotelKitchenEquipmentBengaluru },
+  { label: "Stainless Steel Cutlery Supplier", to: paths.stainlessSteelCutlerySupplierBengaluru },
+  { label: "Hotel Glassware Supplier", to: paths.hotelGlasswareSupplierBengaluru },
+  { label: "Kitchen Utility Equipment", to: paths.commercialKitchenUtilityEquipment },
+  { label: "Commercial Dishwasher Supplier", to: paths.commercialDishwasherSupplierBengaluru },
+  { label: "Spoon Sterilizer Supplier", to: paths.spoonSterilizerSupplierBengaluru },
+  { label: "Commercial Kitchen Utensils", to: paths.commercialKitchenUtensilsSupplier },
   { label: "Dustbins & Waste Management", to: categoryUrl("waste") },
   { label: "Washroom Hygiene Solutions", to: categoryUrl("washroom") },
   { label: "Bio-Medical Waste Management", to: paths.bioMedicalWasteSolutions },
@@ -211,8 +280,20 @@ const relatedSolutions = [
 
 const faqs = commercialKitchenFaqs;
 
-function categoryWhatsAppUrl(interest: string) {
-  return buildWhatsAppUrl(interest);
+function DiscoverArrow() {
+  return (
+    <span className="cks-discover__arrow" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M5 12h14M13 6l6 6-6 6" />
+      </svg>
+    </span>
+  );
+}
+
+function splitMetric(value: string) {
+  const match = value.match(/^(\d+(?:\.\d+)?)(.*)$/);
+  if (!match) return { number: value, suffix: "" };
+  return { number: match[1], suffix: match[2].trim() };
 }
 
 export function CommercialKitchenPage({ onEnquire }: CommercialKitchenPageProps) {
@@ -220,166 +301,164 @@ export function CommercialKitchenPage({ onEnquire }: CommercialKitchenPageProps)
   useCommercialKitchenJsonLd();
 
   const whatsappUrl = buildWhatsAppUrl("Kitchen equipment");
-  const [currentSlide, setCurrentSlide] = useState(0);
-  const [isPaused, setIsPaused] = useState(false);
+  const carouselRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    window.scrollTo(0, 0);
+    if (!window.location.hash) window.scrollTo(0, 0);
   }, []);
 
-  useEffect(() => {
-    if (isPaused) return;
-    const interval = window.setInterval(() => {
-      setCurrentSlide((prev) => (prev + 1) % heroSlides.length);
-    }, HERO_INTERVAL_MS);
-    return () => window.clearInterval(interval);
-  }, [isPaused]);
-
-
-  const scrollToProducts = () => {
-    document.getElementById("cks-products")?.scrollIntoView({ behavior: "smooth" });
+  const scrollCarousel = (direction: 1 | -1) => {
+    const track = carouselRef.current;
+    if (!track) return;
+    const card = track.querySelector<HTMLElement>(".cks-product-card");
+    const step = card ? card.offsetWidth + 24 : track.clientWidth * 0.8;
+    const maxScroll = track.scrollWidth - track.clientWidth;
+    let target = track.scrollLeft + direction * step;
+    if (target > maxScroll + 4) target = 0;
+    if (target < -4) target = maxScroll;
+    track.scrollTo({ left: target, behavior: "smooth" });
   };
-
-  const nextSlide = () =>
-    setCurrentSlide((prev) => (prev + 1) % heroSlides.length);
-  const prevSlide = () =>
-    setCurrentSlide((prev) => (prev - 1 + heroSlides.length) % heroSlides.length);
 
   return (
     <article className="cks-page">
-      {/* Same layout/behavior as home HeroSlider */}
-      <section
-        className="hero shell cks-hero"
-        aria-roledescription="carousel"
-        aria-label="Commercial kitchen solutions highlights"
-      >
-        <div
-          className="hero-slider-container"
-          onMouseEnter={() => setIsPaused(true)}
-          onMouseLeave={() => setIsPaused(false)}
-        >
-          {heroSlides.map((slide, index) => {
-            const isActive = index === currentSlide;
-            return (
-              <div
-                key={slide.id}
-                className={`hero-slide${isActive ? " hero-slide--active" : ""}`}
-                aria-hidden={!isActive}
+      {/* Hero — split intro */}
+      <section className="cks-band cks-hero" aria-labelledby="cks-hero-title">
+        <div className="cks-container cks-hero__grid">
+          <div className="cks-hero__copy">
+            <h1 id="cks-hero-title" className="cks-hero__title">
+              Kitchen Equipment &amp; Cutlery Supplier
+            </h1>
+            <p className="cks-hero__subtitle">
+              Wholesale SS304 kitchen equipment, utilities and tableware for hotels, hospitals,
+              restaurants and institutional kitchens in Bangalore / Bengaluru, with pan-India
+              dispatch on confirmed orders.
+            </p>
+            <div className="cks-hero__actions">
+              <button
+                type="button"
+                className="btn btn--primary cks-btn"
+                onClick={() => onEnquire(kitchenEnquiryContext)}
               >
-                <div className="hero-wrapper">
-                  <div className={`hero-image ${slide.imageClass}`}>
-                    <img
-                      src={slide.image}
-                      alt={isActive ? slide.imageAlt : ""}
-                      width={1600}
-                      height={900}
-                      fetchPriority={index === 0 ? "high" : "low"}
-                      loading={index === 0 ? "eager" : "lazy"}
-                    />
-                  </div>
-                  <div className="hero-content">
-                    {/* One stable H1 for SEO; other slides use h2 */}
-                    {index === 0 ? (
-                      <h1 id="cks-hero-title" className="hero__title">
-                        Kitchen Equipment &amp; Cutlery Supplier
-                      </h1>
-                    ) : (
-                      <h2 className="hero__title">{slide.title}</h2>
-                    )}
-                    <p className="hero__subtitle">{slide.subtitle}</p>
-                    <div className="hero__cta">
-                      <button
-                        type="button"
-                        className="btn btn--primary btn--lg"
-                        onClick={() => onEnquire(kitchenEnquiryContext)}
-                        tabIndex={isActive ? 0 : -1}
-                      >
-                        Enquire Now
-                      </button>
-                      <button
-                        type="button"
-                        className="btn btn--outline btn--lg"
-                        onClick={scrollToProducts}
-                        tabIndex={isActive ? 0 : -1}
-                      >
-                        Explore Products
-                      </button>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            );
-          })}
-          <div className="hero-controls">
-            <button
-              type="button"
-              className="hero-arrow hero-arrow--prev"
-              onClick={prevSlide}
-              aria-label={strings.hero.ariaPrev}
-            >
-              ‹
-            </button>
-            <button
-              type="button"
-              className="hero-arrow hero-arrow--next"
-              onClick={nextSlide}
-              aria-label={strings.hero.ariaNext}
-            >
-              ›
-            </button>
+                Enquire Now
+              </button>
+              <a
+                className="btn btn--whatsapp cks-btn"
+                href={whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                WhatsApp Us
+              </a>
+            </div>
+          </div>
+          <div className="cks-hero__media">
+            <img
+              src={equipmentImg}
+              alt="Complete commercial kitchen solutions — stainless steel kitchen equipment, utensils and storage"
+              width={1280}
+              height={720}
+              fetchPriority="high"
+              loading="eager"
+            />
           </div>
         </div>
       </section>
 
-      {/* Categories — catalogue rows, not shop cards */}
+      {/* Who we are */}
+      <section className="cks-band cks-about" aria-labelledby="cks-about-title">
+        <div className="cks-container cks-center cks-about__inner">
+          <p className="cks-kicker">Who we are</p>
+          <h2 id="cks-about-title" className="cks-heading">
+            Complete Commercial Kitchen Solutions.
+          </h2>
+          <p className="cks-lead">
+            <strong>A trusted kitchen supply partner for more than 15 years</strong>
+            <br />
+            Advaita Hygiene Solutions supplies stainless steel kitchen equipment, kitchen utility
+            products, cutlery and tableware for hotels, hospitals, restaurants, canteens and
+            catering businesses across Bengaluru and India.
+          </p>
+          <a href="#cks-products" className="cks-discover">
+            <DiscoverArrow />
+            Explore our kitchen products
+          </a>
+        </div>
+      </section>
+
+      {/* Our products */}
       <section
         id="cks-products"
-        className="shell section section--alt cks-categories"
-        aria-labelledby="cks-categories-title"
+        className="cks-band cks-band--warm cks-products"
+        aria-labelledby="cks-products-title"
       >
-        <div className="section__header">
-          <div>
-            <p className="eyebrow">Product categories</p>
-            <h2 id="cks-categories-title" className="section__title">
-              Kitchen Equipment, Utility Products &amp; Cutlery Supply
+        <div className="cks-container">
+          <div className="cks-center cks-section-head">
+            <p className="cks-kicker">Our product range</p>
+            <h2 id="cks-products-title" className="cks-heading">
+              Our Products
             </h2>
-            <p className="section__body">
-              Three wholesale ranges from a Bangalore / Bengaluru supplier — kitchen equipment,
-              kitchen utility products and cutlery &amp; tableware. Share your requirement list for a
-              written quotation.
+            <p className="cks-lead">
+              Kitchen equipment, utility products and cutlery &amp; tableware from one Bangalore /
+              Bengaluru supplier. Share your requirement list for a written quotation.
             </p>
           </div>
-        </div>
 
-        <div className="cks-category-list">
-          {productCategories.map((category) => (
-            <section
-              key={category.id}
-              id={category.id}
-              className="cks-category"
-              aria-labelledby={`cks-cat-${category.id}`}
-            >
-              <div className="cks-category__thumb">
-                <img
-                  src={category.image}
-                  alt={category.imageAlt}
-                  width={640}
-                  height={480}
-                  loading="eager"
-                  decoding="async"
-                />
-              </div>
-              <div className="cks-category__body">
-                <h3 id={`cks-cat-${category.id}`} className="cks-category__title">
-                  {category.title}
+          <div className="cks-carousel" aria-roledescription="carousel" aria-label="Kitchen products">
+            <div className="cks-carousel__track" ref={carouselRef}>
+              {productCards.map((card) => (
+                <article key={card.id} id={card.id} className="cks-product-card">
+                  <Link to={card.to} className="cks-product-card__media" tabIndex={-1} aria-hidden="true">
+                    <img
+                      src={card.image}
+                      alt={card.imageAlt}
+                      width={640}
+                      height={420}
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </Link>
+                  <h3 className="cks-product-card__title">{card.title}</h3>
+                  <Link to={card.to} className="cks-discover">
+                    <DiscoverArrow />
+                    Discover
+                    <span className="cks-sr-only"> {card.title}</span>
+                  </Link>
+                </article>
+              ))}
+            </div>
+            <div className="cks-carousel__controls">
+              <button
+                type="button"
+                className="cks-carousel__btn"
+                onClick={() => scrollCarousel(-1)}
+                aria-label="Previous products"
+              >
+                ‹
+              </button>
+              <button
+                type="button"
+                className="cks-carousel__btn"
+                onClick={() => scrollCarousel(1)}
+                aria-label="Next products"
+              >
+                ›
+              </button>
+            </div>
+          </div>
+
+          <div className="cks-ranges">
+            {productRanges.map((range) => (
+              <section key={range.id} className="cks-range" aria-labelledby={range.id}>
+                <h3 id={range.id} className="cks-range__title">
+                  {range.title}
                 </h3>
-                <p className="cks-category__desc">{category.description}</p>
-                <ul className="list list--bullets cks-product-list">
-                  {category.products.map((product) => (
+                <p className="cks-range__desc">{range.description}</p>
+                <ul className="cks-range__list">
+                  {range.products.map((product) => (
                     <li key={product}>{product}</li>
                   ))}
                 </ul>
-                <div className="cks-category__actions">
+                <div className="cks-range__actions">
                   <button
                     type="button"
                     className="btn btn--ghost btn--sm"
@@ -389,133 +468,187 @@ export function CommercialKitchenPage({ onEnquire }: CommercialKitchenPageProps)
                   </button>
                   <a
                     className="btn btn--whatsapp btn--sm"
-                    href={categoryWhatsAppUrl(category.whatsappInterest)}
+                    href={buildWhatsAppUrl(range.whatsappInterest)}
                     target="_blank"
                     rel="noopener noreferrer"
                   >
                     Chat on WhatsApp
                   </a>
                 </div>
+              </section>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Industries */}
+      <section className="cks-band cks-industries" aria-labelledby="cks-industries-title">
+        <div className="cks-container">
+          <div className="cks-center cks-section-head">
+            <h2 id="cks-industries-title" className="cks-heading cks-heading--inverse">
+              Industries We Serve
+            </h2>
+          </div>
+          <div className="cks-industries__grid">
+            {industries.map((industry) => (
+              <div key={industry.title} className="cks-industry">
+                <div className="cks-industry__head">
+                  <IndustryIcon>{industry.icon}</IndustryIcon>
+                  <h3 className="cks-industry__title">{industry.title}</h3>
+                </div>
+                <p className="cks-industry__desc">{industry.description}</p>
               </div>
-            </section>
-          ))}
-        </div>
-      </section>
-
-      {/* Why — reuse differentiator card language */}
-      <section className="shell section cks-why" aria-labelledby="cks-why-title">
-        <div className="section__header">
-          <div>
-            <p className="eyebrow">Why Advaita Hygiene Solutions</p>
-            <h2 id="cks-why-title" className="section__title">
-              Why Choose Advaita Hygiene Solutions for Commercial Kitchen Solutions?
-            </h2>
+            ))}
           </div>
         </div>
-        <div className="grid grid--2 cks-why__grid">
-          {whyChoose.map((item) => (
-            <article key={item.title} className="card card--differentiator">
-              <h3 className="diff-title">{item.title}</h3>
-              <p className="diff-description">{item.description}</p>
-            </article>
-          ))}
-        </div>
       </section>
 
-      {/* Industries — same badge system as home */}
-      <section
-        className="shell section section--alt industries-section cks-industries"
-        aria-labelledby="cks-industries-title"
-      >
-        <div className="section__header">
-          <div>
-            <p className="eyebrow">Industries we serve</p>
-            <h2 id="cks-industries-title" className="section__title">
-              Built for Commercial &amp; Institutional Kitchens
+      {/* Why choose */}
+      <section className="cks-band cks-band--warm cks-why" aria-labelledby="cks-why-title">
+        <div className="cks-container">
+          <div className="cks-center cks-section-head">
+            <p className="cks-kicker">Why Advaita Hygiene Solutions</p>
+            <h2 id="cks-why-title" className="cks-heading">
+              Why Choose Advaita Hygiene Solutions
             </h2>
-          </div>
-        </div>
-        <div className="grid grid--industry">
-          {industries.map((name) => (
-            <div key={name} className="industry-badge">
-              <p className="industry-name">{name}</p>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* Bulk enquiry — navy closing block (site pattern) */}
-      <section className="cks-enquiry-wrap" aria-labelledby="cks-enquiry-title">
-        <div className="shell section section--closing cks-enquiry">
-          <div className="closing-cta-block">
-            <h2 id="cks-enquiry-title">Looking for Reliable Commercial Kitchen Equipment?</h2>
-            <p className="closing-subtext">
-              Whether you are setting up a new commercial kitchen, upgrading an existing facility or
-              sourcing kitchen utility products in bulk, Advaita Hygiene Solutions can help with suitable product
-              options and supply requirements.
+            <p className="cks-lead">
+              We support commercial and institutional kitchens with dependable supply, competitive
+              wholesale pricing and clear written quotations — from a single work table to a full
+              kitchen setup.
             </p>
-            <div className="closing-cta">
-              <button
-                type="button"
-                className="btn btn--primary btn--lg"
-                onClick={() => onEnquire(kitchenEnquiryContext)}
-              >
-                Request a Quote
-              </button>
-              <a
-                className="btn btn--whatsapp btn--lg"
-                href={whatsappUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                WhatsApp Enquiry
-              </a>
-              <a className="btn btn--outline btn--lg cks-enquiry__call" href={`tel:${strings.header.phone}`}>
-                Call {strings.header.phoneDisplay}
-              </a>
+          </div>
+
+          <div className="cks-stats">
+            {catalogData.trustMetrics.map((metric) => {
+              const { number, suffix } = splitMetric(metric.value);
+              return (
+                <div key={metric.label} className="cks-stat">
+                  <p className="cks-stat__value">
+                    {number}
+                    {suffix ? <span className="cks-stat__suffix">{suffix}</span> : null}
+                  </p>
+                  <p className="cks-stat__label">{metric.label}</p>
+                </div>
+              );
+            })}
+          </div>
+
+          <div className="cks-why__grid">
+            {whyChoose.map((item) => (
+              <div key={item.title} className="cks-why__item">
+                <h3 className="cks-why__title">{item.title}</h3>
+                <p className="cks-why__desc">{item.description}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Clients */}
+      {clients.length > 0 ? (
+        <section className="cks-band cks-clients" aria-labelledby="cks-clients-title">
+          <div className="cks-container">
+            <div className="cks-center cks-section-head">
+              <h2 id="cks-clients-title" className="cks-heading">
+                Our Clients
+              </h2>
             </div>
+            <ul className="cks-clients__grid">
+              {clients.map((client) => (
+                <li key={client.id} className="cks-client">
+                  {client.logo ? (
+                    <img
+                      src={client.logo}
+                      alt={client.name}
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  ) : (
+                    <span className="cks-client__name">{client.name}</span>
+                  )}
+                  {client.logo && client.showName ? (
+                    <span className="cks-client__name">{client.name}</span>
+                  ) : null}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      ) : null}
+
+      {/* CTA bar */}
+      <section className="cks-cta-bar" aria-labelledby="cks-cta-title">
+        <div className="cks-container cks-cta-bar__inner">
+          <div>
+            <h2 id="cks-cta-title" className="cks-cta-bar__title">
+              Need more information about our commercial kitchen products?
+            </h2>
+            <p className="cks-cta-bar__sub">
+              Setting up a new kitchen or sourcing in bulk — we will help with suitable options
+              and a written quotation.
+            </p>
+          </div>
+          <div className="cks-cta-bar__actions">
+            <a
+              className="btn btn--primary cks-btn"
+              href={catalogUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Download Catalogue
+            </a>
+            <button
+              type="button"
+              className="btn cks-btn cks-btn--inverse"
+              onClick={() => onEnquire(kitchenEnquiryContext)}
+            >
+              Request a Quote
+            </button>
+            <a className="cks-cta-bar__call" href={`tel:${strings.header.phone}`}>
+              Call {strings.header.phoneDisplay}
+            </a>
           </div>
         </div>
       </section>
 
       {/* Related */}
-      <section className="shell section cks-related" aria-labelledby="cks-related-title">
-        <div className="section__header">
-          <div>
-            <p className="eyebrow">Related solutions</p>
-            <h2 id="cks-related-title" className="section__title">
+      <section className="cks-band cks-related" aria-labelledby="cks-related-title">
+        <div className="cks-container">
+          <div className="cks-center cks-section-head">
+            <p className="cks-kicker">Related solutions</p>
+            <h2 id="cks-related-title" className="cks-heading">
               Explore Kitchen Categories &amp; Facility Solutions
             </h2>
           </div>
+          <ul className="cks-related__list">
+            {relatedSolutions.map((item) => (
+              <li key={item.label}>
+                <Link to={item.to} className="cks-related__link">
+                  {item.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
         </div>
-        <ul className="cks-related__list">
-          {relatedSolutions.map((item) => (
-            <li key={item.label}>
-              <Link to={item.to} className="cks-related__link">
-                {item.label}
-              </Link>
-            </li>
-          ))}
-        </ul>
       </section>
 
       {/* FAQ */}
-      <section className="shell section section--alt cks-faq" aria-labelledby="cks-faq-title">
-        <div className="section__header">
-          <div>
-            <p className="eyebrow">FAQ</p>
-            <h2 id="cks-faq-title" className="section__title">
+      <section className="cks-band cks-band--warm cks-faq" aria-labelledby="cks-faq-title">
+        <div className="cks-container">
+          <div className="cks-center cks-section-head">
+            <p className="cks-kicker">FAQ</p>
+            <h2 id="cks-faq-title" className="cks-heading">
               Commercial kitchen equipment — FAQs
             </h2>
           </div>
-        </div>
-        <div className="cks-faq__list">
-          {faqs.map((faq) => (
-            <details key={faq.question} className="cks-faq__item">
-              <summary className="cks-faq__question">{faq.question}</summary>
-              <p className="cks-faq__answer">{faq.answer}</p>
-            </details>
-          ))}
+          <div className="cks-faq__list">
+            {faqs.map((faq) => (
+              <details key={faq.question} className="cks-faq__item">
+                <summary className="cks-faq__question">{faq.question}</summary>
+                <p className="cks-faq__answer">{faq.answer}</p>
+              </details>
+            ))}
+          </div>
         </div>
       </section>
     </article>
