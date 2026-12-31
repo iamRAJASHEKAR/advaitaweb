@@ -20,6 +20,7 @@ export type PageType =
   | "about"
   | "contact"
   | "products"
+  | "catalogue"
   | "privacy"
   | "terms"
   | "coming-soon"
@@ -89,6 +90,15 @@ const staticRoutes: RegisteredRoute[] = [
     sitemap: true,
     priority: 0.9,
     changefreq: "weekly",
+  },
+  {
+    id: "catalogue",
+    path: paths.catalogue,
+    pageType: "catalogue",
+    seoKey: paths.catalogue,
+    sitemap: true,
+    priority: 0.8,
+    changefreq: "monthly",
   },
   {
     id: "privacy-policy",
@@ -329,13 +339,46 @@ assertUniqueRouterPaths([
   ...bmwLanderRoutes,
 ]);
 
+const routerBaseRoutes: RegisteredRoute[] = [
+  ...staticRoutes,
+  ...kitchenLanderRoutes,
+  ...entryLanderRoutes,
+  ...bmwLanderRoutes,
+];
+
+/** Netlify pretty URLs serve `/page` for `/page.html`; send those aliases to the ranking URL. */
+function prettyHtmlRedirects(routes: RegisteredRoute[]): RegisteredRoute[] {
+  const existing = new Set(routes.map((route) => route.path));
+  const redirects: RegisteredRoute[] = [];
+
+  for (const route of routes) {
+    if (!route.path.endsWith(".html") || route.pageType === "redirect") continue;
+    const prettyPath = route.path.slice(0, -".html".length);
+    if (!prettyPath || prettyPath === "/" || existing.has(prettyPath)) continue;
+    redirects.push({
+      id: `redirect-pretty-${route.id}`,
+      path: prettyPath,
+      pageType: "redirect",
+      seoKey: prettyPath,
+      sitemap: false,
+      redirectTo: route.path,
+    });
+    existing.add(prettyPath);
+  }
+
+  return redirects;
+}
+
+const prettyHtmlRedirectRoutes = prettyHtmlRedirects(routerBaseRoutes);
+assertUniqueRouterPaths([...routerBaseRoutes, ...prettyHtmlRedirectRoutes]);
+
 export function getRoutesByPageType(pageType: PageType): RegisteredRoute[] {
   return appRoutes.filter((route) => route.pageType === pageType);
 }
 
 /** Routes that become React Router `<Route>` entries (not concrete catalog duplicates). */
 export function getRouterRoutes(): RegisteredRoute[] {
-  return [...staticRoutes, ...kitchenLanderRoutes, ...entryLanderRoutes, ...bmwLanderRoutes];
+  return [...routerBaseRoutes, ...prettyHtmlRedirectRoutes];
 }
 
 export function getRedirectRoutes(): RegisteredRoute[] {

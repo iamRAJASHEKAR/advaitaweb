@@ -134,6 +134,14 @@ const staticRouteSeo: Record<string, RouteSeo> = {
     keywords: productKeywords("Wholesale Hygiene Products"),
     imageUrl: defaultOgImageUrl,
   },
+  [paths.catalogue]: {
+    title: `Product Catalogue Flipbook | ${legalName}`,
+    description:
+      "Turn the pages of the Advaita Hygiene Solutions product catalogue and download the PDF. Wholesale hygiene supply from Bengaluru.",
+    path: paths.catalogue,
+    keywords: productKeywords("Product Catalogue"),
+    imageUrl: defaultOgImageUrl,
+  },
   [paths.bioMedicalWasteBin]: {
     title: "Colour Coded Bio Medical Waste Bins Bangalore | Advaita Hygiene",
     description:

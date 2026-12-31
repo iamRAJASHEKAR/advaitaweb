@@ -4,6 +4,7 @@ export const paths = {
   about: "/about",
   contact: "/contact",
   products: "/products",
+  catalogue: "/catalogue",
   privacyPolicy: "/privacy-policy",
   termsAndConditions: "/terms-and-conditions",
   comingSoon: "/coming-soon",

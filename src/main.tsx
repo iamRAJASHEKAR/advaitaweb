@@ -36,6 +36,10 @@ document.querySelectorAll("[data-crawlable-entry-path]").forEach((el) => {
   el.classList.add("crawlable-legal-page--mounted");
 });
 
+document.querySelectorAll("[data-crawlable-fallback-path]").forEach((el) => {
+  el.classList.add("crawlable-legal-page--mounted");
+});
+
 document
   .getElementById("crawlable-bio-medical-waste-bin-page")
   ?.classList.add("crawlable-legal-page--mounted");
@@ -47,6 +51,12 @@ document
 document
   .getElementById("crawlable-products-page")
   ?.classList.add("crawlable-legal-page--mounted");
+
+document
+  .getElementById("crawlable-catalogue-page")
+  ?.classList.add("crawlable-legal-page--mounted");
+
+document.documentElement.classList.add("catalogue-ready");
 
 const rootElement = document.getElementById("root");
 

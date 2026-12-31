@@ -272,6 +272,16 @@ export const strings = {
     closeMenu: "Close menu",
     cancel: "Cancel",
   },
+  cataloguePage: {
+    eyebrow: "Printed catalogue · Bengaluru",
+    title: "Advaita Hygiene Product Catalogue",
+    body: "Turn the pages of our wholesale hygiene catalogue like a printed book. Download the PDF to keep a copy for quotations and site visits.",
+    download: "Download PDF",
+    allPages: "All pages",
+    loading: "Loading catalogue…",
+    resetZoom: "Reset",
+    resetZoomLabel: "Reset zoom",
+  },
   productsPage: {
     eyebrow: "Wholesale catalogue · Bengaluru",
     title: "Wholesale Hygiene Products for Business Buyers",

@@ -1,6 +1,5 @@
 import { Link } from "react-router-dom";
 import "./Footer.css";
-import { catalogUrl } from "../../comms/comms";
 import { strings } from "../../comms/strings";
 import { paths } from "../../routes/paths";
 import { LegalIdentityNotice } from "../LegalIdentityNotice/LegalIdentityNotice";
@@ -69,7 +68,7 @@ export function Footer() {
               </li>
               <li>
                 <a
-                  href={catalogUrl}
+                  href={paths.catalogue}
                   className="site-footer__link"
                   target="_blank"
                   rel="noopener noreferrer"

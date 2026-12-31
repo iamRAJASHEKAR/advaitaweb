@@ -15,6 +15,8 @@ import kdLogisticsLogo from "../assets/clients/kd-logistics.png";
 import bhuyantraLogo from "../assets/clients/bhuyantra.jpg";
 import mabshcLogo from "../assets/clients/mabshc.png";
 import avmLabsLogo from "../assets/clients/avm-labs.png";
+import bisonLifeLogo from "../assets/clients/bison-life.png";
+import luluLogo from "../assets/clients/lulu.png";
 
 /**
  * Successful clients / companies Advaita has worked with.
@@ -53,4 +55,6 @@ export const clients: ClientLogo[] = [
   { id: "bhuyantra", name: "Bhuyantra", logo: bhuyantraLogo },
   { id: "mabshc", name: "MABSHC", logo: mabshcLogo },
   { id: "avm-labs", name: "AVM Labs", logo: avmLabsLogo },
+  { id: "bison-life", name: "Bison Life", logo: bisonLifeLogo },
+  { id: "lulu", name: "LuLu", logo: luluLogo },
 ];

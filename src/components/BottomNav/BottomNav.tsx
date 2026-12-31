@@ -77,6 +77,7 @@ export function BottomNav({
   const isContact = pathname === paths.contact;
   const isProducts =
     pathname === paths.products ||
+    pathname === paths.catalogue ||
     pathname.startsWith("/category/") ||
     pathname.startsWith("/product/") ||
     pathname === paths.bioMedicalWasteSolutions ||
