@@ -70,6 +70,13 @@ const seoMap = {
     keywords: productKeywords("Wholesale Hygiene Products"),
     imageUrl: defaultOgImageUrl,
   },
+  [paths.catalogue]: {
+    title: `Product Catalogue Flipbook | ${strings.company.legalName}`,
+    description:
+      "Turn the pages of the Advaita Hygiene Solutions product catalogue and download the PDF. Wholesale hygiene supply from Bengaluru.",
+    keywords: productKeywords("Product Catalogue"),
+    imageUrl: defaultOgImageUrl,
+  },
   [paths.privacyPolicy]: {
     title: `Privacy Policy | ${strings.company.legalName}`,
     description:

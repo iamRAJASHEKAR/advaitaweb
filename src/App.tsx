@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { lazy, Suspense, useState, useEffect } from "react";
 import { Routes, Route, Navigate, useNavigate, useParams, useLocation } from "react-router-dom";
 import "./App.css";
 import { catalogData } from "./comms/comms";
@@ -42,6 +42,12 @@ import { getRouteSeo } from "./seo/pageSeo";
 import { usePageSeo } from "./seo/usePageSeo";
 import type { EnquiryContext } from "./lib/enquiry";
 import { buildWhatsAppUrl, whatsappTopicFromPath } from "./lib/whatsapp";
+
+const CatalogueFlipbookPage = lazy(() =>
+  import("./components/CatalogueFlipbookPage/CatalogueFlipbookPage").then(
+    (module) => ({ default: module.CatalogueFlipbookPage }),
+  ),
+);
 
 type ProductPageProps = {
   onGetQuote: (context?: EnquiryContext) => void;
@@ -115,6 +121,7 @@ function App() {
   };
   const isProductPage = isProductDetailPath(location.pathname);
   const isComingSoonPage = isComingSoonPath(location.pathname);
+  const isCataloguePage = location.pathname === paths.catalogue;
   const [showScrollTop, setShowScrollTop] = useState(false);
   const pageSeo = getRouteSeo(location.pathname);
   const kitchenLanderRoutes = getRoutesByPageType("kitchen-lander");
@@ -164,9 +171,9 @@ function App() {
 
   return (
     <div
-      className={`page${isProductPage ? " page--product-detail" : ""}${!isComingSoonPage ? " page--with-bottom-nav" : ""}`}
+      className={`page${isProductPage ? " page--product-detail" : ""}${isCataloguePage ? " page--catalogue" : ""}${!isComingSoonPage && !isCataloguePage ? " page--with-bottom-nav" : ""}`}
     >
-      {!isComingSoonPage && (
+      {!isComingSoonPage && !isCataloguePage && (
         <Header
           onHome={() => goTo("/")}
           onContactUs={() => goTo("/contact")}
@@ -176,7 +183,7 @@ function App() {
         />
       )}
 
-      <main className={isComingSoonPage ? "main--coming-soon" : ""}>
+      <main className={isComingSoonPage ? "main--coming-soon" : isCataloguePage ? "main--catalogue" : ""}>
         <Routes>
           <Route
             path="/"
@@ -294,6 +301,23 @@ function App() {
               />
             }
           />
+          <Route
+            path={paths.catalogue}
+            element={
+              <Suspense
+                fallback={
+                  <div className="catalogue-flipbook-page catalogue-flipbook-page--loading">
+                    <p className="catalogue-flipbook-page__brand">{strings.brand.name}</p>
+                    <p className="catalogue-flipbook-page__status">
+                      {strings.cataloguePage.loading}
+                    </p>
+                  </div>
+                }
+              >
+                <CatalogueFlipbookPage />
+              </Suspense>
+            }
+          />
           <Route path={paths.about} element={<AboutUsPage />} />
           <Route path={paths.contact} element={<ContactPage />} />
           <Route path={paths.privacyPolicy} element={<PrivacyPolicyPage />} />
@@ -303,11 +327,11 @@ function App() {
         </Routes>
       </main>
 
-      {!isComingSoonPage && (
+      {!isComingSoonPage && !isCataloguePage && (
         <Footer />
       )}
 
-      {!isComingSoonPage && (
+      {!isComingSoonPage && !isCataloguePage && (
         <BottomNav
           onHome={() => goTo("/")}
           onAbout={() => goTo(paths.about)}
@@ -328,7 +352,7 @@ function App() {
         </Modal>
       )}
 
-      {!isComingSoonPage && (
+      {!isComingSoonPage && !isCataloguePage && (
         <>
           <a
             href={buildWhatsAppUrl(whatsappTopicFromPath(location.pathname))}

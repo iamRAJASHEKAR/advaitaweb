@@ -58,6 +58,7 @@ export function Header({
 
   const isProductsActive =
     location.pathname === "/products" ||
+    location.pathname === "/catalogue" ||
     location.pathname.startsWith("/category/") ||
     location.pathname.startsWith("/product/") ||
     (location.pathname === "/" && activeHomeSection === "solutions");

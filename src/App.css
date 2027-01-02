@@ -27,6 +27,29 @@ main {
   max-width: 100%;
 }
 
+.page--catalogue {
+  min-height: 100dvh;
+  height: 100dvh;
+  overflow: hidden;
+}
+
+.page--catalogue main {
+  overflow: hidden;
+}
+
+.main--catalogue {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  padding: 0;
+}
+
+.main--catalogue > * {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+}
+
 .main--coming-soon {
   display: flex;
   align-items: stretch;

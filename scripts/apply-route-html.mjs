@@ -9,6 +9,7 @@ const CRAWLABLE_IDS = {
   "/terms-and-conditions": "crawlable-terms-page",
   "/about": "crawlable-about-page",
   "/products": "crawlable-products-page",
+  "/catalogue": "crawlable-catalogue-page",
   "/bio-medical-waste-bin.html": "crawlable-bio-medical-waste-bin-page",
   "/bio-medical-waste-solutions.html": "crawlable-bio-medical-waste-solutions-page",
   "/commercial-kitchen-solutions.html": "crawlable-commercial-kitchen-solutions-page",
